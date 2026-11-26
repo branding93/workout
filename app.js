@@ -165,6 +165,10 @@ function escapeAttr(s) { return escapeHtml(s).replace(/"/g, '&quot;'); }
     if (merged.other.kraft['Klimmzüge (optional)']) merged.other.kraft['Klimmzüge'] = true;
     delete merged.other.kraft['Klimmzüge (optional)'];
 
+    // Migration: "Pistol Squat" ist jetzt als Variante unter "Kniebeuge" integriert
+    if (merged.other.kraft['Pistol Squat']) merged.other.kraft['Kniebeuge'] = true;
+    delete merged.other.kraft['Pistol Squat'];
+
     HYONGS.forEach(function (h) {
       if (!merged.tkd.hyongs[h.id]) merged.tkd.hyongs[h.id] = defaultHyongSelection();
       if (!merged.tkd.hyongs[h.id].variations) merged.tkd.hyongs[h.id].variations = defaultHyongSelection().variations;
@@ -273,6 +277,7 @@ function escapeAttr(s) { return escapeHtml(s).replace(/"/g, '&quot;'); }
     'Pike-Pushups': { f: 'Hüfte sinkt nach unten; Ellbogen zu weit gespreizt; Kopf kippt nach vorn statt zwischen die Hände; Handgelenke überstreckt oder schmerzhaft belastet.', c: 'Hüfte hoch lassen, Blick zwischen die Hände, Ellenbogen leicht nach außen führen. Range klein beginnen und kontrolliert steigern, bei Bedarf Füße erhöht ablegen.' },
     'Compression-Slide (bridge, L-Sit, with heels on ground)': { f: 'Fersen verlieren Bodenkontakt; zu schnell und schwungvoll gleiten; Becken kippt unkontrolliert; Schultern einklappen, Atmung stockt.', c: 'Sehr langsam und bewusst arbeiten, Fersen kontinuierlich am Boden führen, Schultern aktiv halten. Kleine Wiederholungen mit Fokus auf Kompression aus der Hüfte.' },
     'Farmers Carry': { f: 'Schultern hochgezogen oder einfallend; Oberkörper kippt oder rotiert; zu große/ungleichmäßige Schritte; Gewichte ungleich getragen; Luft angehalten.', c: 'Schultern aktiv tief, Rippen über dem Becken, Blick gerade. Kurze kontrollierte Schritte, gleichmäßig atmen. Steigerung über Distanz/Zeit, dann über Last.' },
+    'Kniebeuge': { f: 'Knie kippen nach innen (Valgus); Fersen heben vom Boden ab; unterer Rücken rundet in der Tiefe; Oberkörper klappt zu stark nach vorn; zu schnelles Absinken ohne Spannung.', c: 'Gewicht gleichmäßig über den ganzen Fuß verteilen (Ferse, Groß- und Kleinzehenballen), Knie aktiv Richtung Zehen führen, Rumpf leicht anspannen. Varianten nach Tagesziel wählen (z. B. Sumo/Cossack für Mobilität, Jump für Explosivität, Pistol für einbeinige Kraft).' },
     'Pistol Squat': { f: 'Ferse hebt ab oder das Knie kippt nach innen; das freie Bein sinkt ab; Schwung aus dem Oberkörper; das Standbein knickt ein; zu schnell in die Tiefe.', c: 'Mit Festhalten an einer Stange oder einem Türrahmen starten, das Standbein auf eine kleine Erhöhung stellen und die freie Ferse leicht anheben. Langsam ablassen (3–4 s), kurz unten halten, kontrolliert hochdrücken. Pro Seite 3–5 saubere Wiederholungen; bei Knieschmerzen abbrechen und eine Regression wählen.' },
   };
 
@@ -399,6 +404,22 @@ function escapeAttr(s) { return escapeHtml(s).replace(/"/g, '&quot;'); }
   addGloss('Pike-Pushups', { ctx: 'Weiteres', t: 'Pike-Pushups (Pike Push-up)', m: 'Aus dem Vierfüßler in die nach unten gerichtete Hundesstellung: Hüfte hoch, Beine fast gestreckt, Hände etwas vor den Schultern. Ellenbogen leicht nach außen beugen, Kopf kontrolliert zwischen die Hände senken und hochdrücken.', z: 'Schulter- und Trizepskraft, Grundlage für Handstand und Pressbewegungen.', p: 'Hüfte bleibt hoch, Blick zwischen die Hände, Fersen Richtung Boden. Langsam senken, kraftvoll ausdrücken, Handgelenk nicht überstrecken.' });
   addGloss('Compression-Slide (bridge, L-Sit, with heels on ground)', { ctx: 'Weiteres', t: 'Compression-Slide (Brücke → L-Sit, Fersen am Boden)', m: 'Aus der Brücke mit Händen hinter den Schultern und Fersen am Boden das Becken hochdrücken, dann mit aktiver Hüftbeugung und nach vorn gleitenden Fersen in die L-Sit-Kompression gehen. Fersen bleiben am Boden, Beine geschlossen.', z: 'Verbindung von Extension und Flexion: Hüftbeuger, Core und hintere Kette, aktive Kompression und Übergangskontrolle.', p: 'Sehr langsam gleiten, Fersen bleiben in Kontakt, Becken kontrolliert kippen, Schultern aktiv, Atem gleichmäßig. Die Kompression kommt aus der Hüfte, nicht aus dem Oberkörper.' });
   addGloss('Farmers Carry', { ctx: 'Weiteres', t: 'Farmers Carry (Farmer\'s Walk)', m: 'Gewichte (z. B. Kettlebells oder Kurzhanteln) beidseitig greifen, aufrichten und mit aufrechtem Oberkörper kontrolliert gehen; Schultern tief, Rumpf gespannt, Arme gestreckt an den Seiten.', z: 'Griffkraft, Rumpf- und Schulterstabilität, Haltungskontrolle im Gehen und Ganzkörper-Spannung.', p: 'Kurze, gleichmäßige Schritte, Blick gerade, Rippen über dem Becken, gleichmäßig atmen. Last zuerst moderat wählen und Distanz/Zeit sauber steigern.' });
+  addGloss('Kniebeuge', {
+    ctx: 'Weiteres',
+    t: 'Squat (Kniebeuge)',
+    m: 'Hüfte nach hinten/unten, Knie über Zehen, Fersen am Boden.',
+    variants: [
+      { name: 'Klassisch', desc: 'Schulterbreit, universelle Basis.' },
+      { name: 'Sumo', desc: 'Weiter Stand, Zehen außen – Adduktoren & Hüfte.' },
+      { name: 'Eng', desc: 'Füße schmal – Quadrizeps & Sprunggelenk.' },
+      { name: 'Cossack', desc: 'Seitlich tief auf ein Bein – Hüftmobilität.' },
+      { name: 'Split / Bulgarian', desc: 'Ausfallschritt (hinten ggf. erhöht) – Balance.' },
+      { name: 'Pistol Squat', desc: 'Einbeinig tief, freies Bein vorn gestreckt.' },
+      { name: 'Jump Squat', desc: 'Explosiv abspringen, weich landen.' }
+    ],
+    z: 'Beinkraft, Hüft-/Knöchelmobilität, Stabilität und Explosivität.',
+    p: 'Beinachse stabil, Dreipunkt-Stand, neutraler Rücken – Qualität vor Tiefe.'
+  });
   addGloss('Pistol Squat', { ctx: 'Weiteres', t: 'Pistol Squat (einseitige Kniebeuge)', m: 'Auf einem Bein stehen und das andere Bein gestreckt nach vorn anheben. Kontrolliert in die tiefe Hocke auf dem Standbein absenken – die Ferse bleibt am Boden, das Knie folgt der Fußachse – und ohne Schwung wieder aufrichten. Das freie Bein bleibt möglichst gestreckt und dient als Gegengewicht.', z: 'Einbeinige Beinkraft, Balance und Knöchel-/Hüftmobilität; verbessert Knie- und Hüftstabilität sowie die Kontrolle über die Körpermitte.', p: 'Qualität vor Tiefe: Ferse am Boden, Knie über dem Fuß, Rumpf aufrecht. Erst mit Zielhilfe (Stange/Türrahmen) oder auf einer Erhöhung arbeiten, dann Tiefe und freie Ausführung steigern.' });
 
   function tkdKickEntry(term) {
@@ -563,7 +584,36 @@ function escapeAttr(s) { return escapeHtml(s).replace(/"/g, '&quot;'); }
     document.getElementById('glossTitle').textContent = raw;
     document.getElementById('glossSub').textContent = 'Kontext: ' + (entry.ctx || ctxHint || '—');
     document.getElementById('glossT').textContent = entry.t || '—';
-    document.getElementById('glossM').textContent = entry.m || '—';
+    const _mEl = document.getElementById('glossM');
+    if (_mEl) {
+      _mEl.textContent = '';
+      if (Array.isArray(entry.variants) && entry.variants.length) {
+        if (entry.m) {
+          const intro = document.createElement('div');
+          intro.className = 'glossMoveIntro';
+          intro.textContent = entry.m;
+          _mEl.appendChild(intro);
+        }
+        const head = document.createElement('div');
+        head.className = 'glossVariantsHead';
+        head.textContent = 'Varianten';
+        _mEl.appendChild(head);
+
+        const ul = document.createElement('ul');
+        ul.className = 'glossVariantList';
+        entry.variants.forEach(function (v) {
+          const li = document.createElement('li');
+          const strong = document.createElement('strong');
+          strong.textContent = (v.name || '') + ': ';
+          li.appendChild(strong);
+          li.appendChild(document.createTextNode(v.desc || ''));
+          ul.appendChild(li);
+        });
+        _mEl.appendChild(ul);
+      } else {
+        _mEl.textContent = entry.m || '—';
+      }
+    }
     document.getElementById('glossZ').textContent = entry.z || '—';
     document.getElementById('glossP').textContent = entry.p || '—';
 

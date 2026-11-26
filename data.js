@@ -269,8 +269,7 @@ const TKD_SPARRING_GROUPS = [
         { t: 'Leg raises (Klimmzugstange)', d: 'Unterbauch · Hüftbeuger · Kontrolle', g: 'Core / Rumpf' },
         { t: 'Compression-Slide (bridge, L-Sit, with heels on ground)', d: 'Hüfte · Core · Brücke & Compression', g: 'Core / Rumpf' },
         // Beine
-        { t: 'Kniebeuge', d: 'Beine · Hüfte · Stabilität', g: 'Beine' },
-        { t: 'Pistol Squat', d: 'Beine · Balance · Mobilität', g: 'Beine' }
+        { t: 'Kniebeuge', d: 'Beine · Hüfte · Stabilität', g: 'Beine' }
       ];
       const OTHER_BOXEN = [
         { t: 'Jab-Cross', d: 'Grundkombination · Rhythmus' },
