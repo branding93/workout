@@ -558,14 +558,10 @@
         <button id="glossClose" class="btn" type="button">Schließen</button>
       </div>
       <div class="modalBody">
-
-        <div class="glossMedia">
-          <img id="glossImg" src="" alt="Erklärungsbild" loading="lazy" />
-          <div id="glossAudioWrap" class="glossAudioWrap" style="display:none">
-            <audio id="glossAudio" controls preload="metadata" style="width:100%">
-              Ihr Browser unterstützt kein Audio.
-            </audio>
-          </div>
+        <div id="glossAudioWrap" class="glossAudioWrap" style="display:none">
+          <audio id="glossAudio" controls preload="metadata" style="width:100%">
+            Ihr Browser unterstützt kein Audio.
+          </audio>
         </div>
         <div class="grid2">
           <details class="miniCard" open>
@@ -592,6 +588,9 @@
             <summary class="k">6) Coach Hinweise</summary>
             <div class="v" id="glossC">—</div>
           </details>
+        </div>
+        <div class="glossMedia">
+          <img id="glossImg" src="" alt="Erklärungsbild" loading="lazy" />
         </div>
       </div>
       <div class="modalFoot">
