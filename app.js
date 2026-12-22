@@ -927,6 +927,7 @@ function escapeAttr(s) { return escapeHtml(s).replace(/"/g, '&quot;'); }
       pickTkd: document.getElementById('quiz-pick-tkd'),
       pickWc: document.getElementById('quiz-pick-wc'),
       pickMa: document.getElementById('quiz-pick-ma'),
+      pickKraft: document.getElementById('quiz-pick-kraft'),
       restart: document.getElementById('quiz-restart'),
       again: document.getElementById('quiz-again'),
       resultText: document.getElementById('quiz-resultText'),
@@ -937,7 +938,10 @@ function escapeAttr(s) { return escapeHtml(s).replace(/"/g, '&quot;'); }
     let el = quizEls();
     if (!el.mode) return;
     if (!quizState.discipline) el.mode.textContent = 'Modus: Auswahl';
-    else { var _lbl = (quizState.discipline === 'tkd') ? 'Taekwondo' : ((quizState.discipline === 'wc') ? 'Wing Chun' : 'Martial Arts'); el.mode.textContent = 'Modus: ' + _lbl; }
+    else {
+      var _labels = { tkd: 'Taekwondo', wc: 'Wing Chun', ma: 'Martial Arts', kraft: 'Kraft' };
+      el.mode.textContent = 'Modus: ' + (_labels[quizState.discipline] || 'Martial Arts');
+    }
   }
 
   function quizUpdateMeta() {
@@ -959,6 +963,12 @@ function escapeAttr(s) { return escapeHtml(s).replace(/"/g, '&quot;'); }
     el.setup.classList.remove('hidden');
     el.play.classList.add('hidden');
     el.result.classList.add('hidden');
+    if (all) {
+      if (el.pickTkd) el.pickTkd.classList.remove('primary');
+      if (el.pickWc) el.pickWc.classList.remove('primary');
+      if (el.pickMa) el.pickMa.classList.remove('primary');
+      if (el.pickKraft) el.pickKraft.classList.remove('primary');
+    }
     if (el.start) el.start.disabled = !quizState.discipline;
     if (el.feedback) el.feedback.textContent = '—';
     quizUpdateMeta();
@@ -966,12 +976,13 @@ function escapeAttr(s) { return escapeHtml(s).replace(/"/g, '&quot;'); }
 
   function quizPick(d) {
     quizState.discipline = d;
-    quizState.bank = (typeof QUIZ_BANKS !== 'undefined' && QUIZ_BANKS) ? (d === 'tkd' ? QUIZ_BANKS.tkd : (d === 'wc' ? QUIZ_BANKS.wc : QUIZ_BANKS.ma)) : [];
+    quizState.bank = (typeof QUIZ_BANKS !== 'undefined' && QUIZ_BANKS && QUIZ_BANKS[d]) ? QUIZ_BANKS[d] : [];
     let el = quizEls();
     if (el.start) el.start.disabled = !(quizState.bank && quizState.bank.length >= 10);
     if (el.pickTkd) el.pickTkd.classList.toggle('primary', d === 'tkd');
     if (el.pickWc) el.pickWc.classList.toggle('primary', d === 'wc');
     if (el.pickMa) el.pickMa.classList.toggle('primary', d === 'ma');
+    if (el.pickKraft) el.pickKraft.classList.toggle('primary', d === 'kraft');
     quizSetModeLabel();
   }
 
@@ -1057,6 +1068,7 @@ function escapeAttr(s) { return escapeHtml(s).replace(/"/g, '&quot;'); }
     if (el.pickTkd) el.pickTkd.addEventListener('click', function () { quizPick('tkd'); });
     if (el.pickWc) el.pickWc.addEventListener('click', function () { quizPick('wc'); });
     if (el.pickMa) el.pickMa.addEventListener('click', function () { quizPick('ma'); });
+    if (el.pickKraft) el.pickKraft.addEventListener('click', function () { quizPick('kraft'); });
     if (el.start) el.start.addEventListener('click', quizStart);
     if (el.next) el.next.addEventListener('click', quizNext);
     if (el.restart) el.restart.addEventListener('click', function () { quizReset(true); });

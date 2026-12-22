@@ -3,6 +3,7 @@
 - TKD: 200 (100 MCQ + 100 Lückentext)
 - Wing Chun: 200 (100 MCQ + 100 Lückentext)
 - Martial Arts: 200 (100 MCQ + 100 Lückentext)
+- Kraft: 100 (50 MCQ + 50 Lückentext)
 - Jede Frage (q) ist eindeutig und so formuliert, dass nur 1 Antwort logisch richtig ist.
 - Pro Frage genau 1 richtige Antwort (Index a).
 - Antwortpositionen sind gemischt (A/B/C/D).
@@ -6633,6 +6634,1113 @@
   const MA_QUESTIONS = MA_MCQ.concat(MA_CLOZE);
 
 
-  window.QUIZ_BANKS = { tkd: TKD_QUESTIONS, wc: WC_QUESTIONS, ma: MA_QUESTIONS };
+  // ===== Kraft (Krafttraining & Strength Side) =====
+  const KRAFT_MCQ = [
+  {
+    "type": "mcq",
+    "q": "„Bewegung ist ein Katalysator, kein Selbstzweck“ – wofür bildet körperliche Freiheit laut dieser Philosophie das Fundament?",
+    "options": [
+      "Ausschließliche Körperfettreduktion in kurzer Zeit",
+      "Möglichst hohe Maximalgewichte im Wettkampf",
+      "Mentale Klarheit, Kreativität und Lebensqualität",
+      "Perfekte Symmetrie vor dem Spiegel"
+    ],
+    "a": 2
+  },
+  {
+    "type": "mcq",
+    "q": "Warum schlägt im Kraft- und Bewegungstraining „Einfachheit“ die „Perfektion“?",
+    "options": [
+      "Ein simples Prinzip lässt sich über Jahre im Alltag durchhalten, während überkomplexe Pläne oft schnell abbrechen",
+      "Komplexe Trainingspläne funktionieren nur bei Leistungssportlern",
+      "Saubere Technik ist bei einfachen Übungen nicht notwendig",
+      "Einfache Übungen beanspruchen grundsätzlich weniger Muskeln als komplexe"
+    ],
+    "a": 0
+  },
+  {
+    "type": "mcq",
+    "q": "Warum gilt in der Strength-Side-Philosophie „Frequenz schlägt Intensität“?",
+    "options": [
+      "Hohe Intensität führt grundsätzlich zum sofortigen Muskelabbau",
+      "Körper und Nervensystem passen sich am nachhaltigsten an regelmäßige, dosierte Reize statt an seltene Extrembelastungen an",
+      "Erholungstage zwischen den Einheiten verhindern jeden Fortschritt",
+      "Das Nervensystem reagiert ausschließlich auf leichtes Ausdauertraining"
+    ],
+    "a": 1
+  },
+  {
+    "type": "mcq",
+    "q": "Was bedeutet der Grundsatz „Mobilität ist aktive Kontrolle“?",
+    "options": [
+      "An den eigenen Bewegungsgrenzen stabil, ruhig und handlungsfähig bleiben – nicht sich passiv hineinzwingen",
+      "Beweglichkeit nur ohne jede Muskelanspannung trainieren",
+      "Dehnbewegungen möglichst schnell und schwungvoll ausführen",
+      "Gelenke mit fremder Hilfe möglichst weit passiv überdehnen"
+    ],
+    "a": 0
+  },
+  {
+    "type": "mcq",
+    "q": "Welches Ziel verfolgt das Prinzip „Langlebigkeit vor Kurzfristigkeit“?",
+    "options": [
+      "Gelenke durch dauerhafte Maximalbelastung möglichst unbeweglich zu machen",
+      "Den Körper über Jahrzehnte hinweg belastbar, geschmeidig und schmerzfrei zu halten",
+      "Jede Trainingseinheit bis zum absoluten Muskelversagen auszureizen",
+      "In wenigen Wochen maximale optische Effekte durch Verschleiß zu erzwingen"
+    ],
+    "a": 1
+  },
+  {
+    "type": "mcq",
+    "q": "Warum werden „Bewegungsmuster vor Isolation“ bevorzugt?",
+    "options": [
+      "Weil einzelne Muskeln isoliert überhaupt keine Kraft entwickeln können",
+      "Weil der Körper als zusammenhängendes System funktioniert und Übergänge sowie Koordination im Alltag wertvoller sind",
+      "Weil Ganzkörperübungen ohne jede Rumpfspannung auskommen",
+      "Weil isolierte Bewegungen das Nervensystem nicht beanspruchen"
+    ],
+    "a": 1
+  },
+  {
+    "type": "mcq",
+    "q": "Wie werden körperliche Einschränkungen laut dem Prinzip „Geduld schlägt Ego“ verstanden?",
+    "options": [
+      "Als Beweis, dass kein Fortschritt mehr möglich ist",
+      "Als Grund, den betroffenen Körperbereich dauerhaft ruhigzustellen",
+      "Als ehrliches Feedback für schrittweises, schmerzfreies Anpassen statt als Schwäche",
+      "Als Zeichen, die Belastung sofort sprunghaft zu erhöhen"
+    ],
+    "a": 2
+  },
+  {
+    "type": "mcq",
+    "q": "Warum schafft „Minimalismus“ im Training laut Philosophie mehr Konstanz?",
+    "options": [
+      "Weniger Ausrüstung, Vorbereitung und Reibung senken die Wahrscheinlichkeit, dass die Gewohnheit ausfällt",
+      "Ohne Geräte verkürzt sich jede Trainingswoche automatisch auf einen Tag",
+      "Minimalistisches Training setzt zwingend ein voll ausgestattetes Studio voraus",
+      "Minimalismus ersetzt jede bewusste Bewegungskontrolle"
+    ],
+    "a": 0
+  },
+  {
+    "type": "mcq",
+    "q": "Welcher Grundsatz beschreibt: „Ein simples Prinzip, das über Jahre durchgehalten wird, schlägt jeden theoretisch perfekten Plan“?",
+    "options": [
+      "Frequenz schlägt Intensität",
+      "Geduld schlägt Ego",
+      "Einfachheit schlägt Perfektion",
+      "Bewegungsmuster vor Isolation"
+    ],
+    "a": 2
+  },
+  {
+    "type": "mcq",
+    "q": "Welcher Grundsatz betont, dass seltene Extrembelastungen zwischen langen Passivitätsphasen weniger nachhaltig sind als regelmäßige Reize?",
+    "options": [
+      "Minimalismus schafft Konstanz",
+      "Mobilität ist aktive Kontrolle",
+      "Langlebigkeit vor Kurzfristigkeit",
+      "Frequenz schlägt Intensität"
+    ],
+    "a": 3
+  },
+  {
+    "type": "mcq",
+    "q": "Welches Prinzip betont, dass man sich nicht passiv in Positionen zwingen, sondern an den eigenen Grenzen stabil bleiben sollte?",
+    "options": [
+      "Einfachheit schlägt Perfektion",
+      "Bewegungsmuster vor Isolation",
+      "Minimalismus schafft Konstanz",
+      "Mobilität ist aktive Kontrolle"
+    ],
+    "a": 3
+  },
+  {
+    "type": "mcq",
+    "q": "Welches Prinzip warnt davor, den Körper für schnelle optische Effekte zu verschleißen?",
+    "options": [
+      "Frequenz schlägt Intensität",
+      "Mobilität ist aktive Kontrolle",
+      "Langlebigkeit vor Kurzfristigkeit",
+      "Geduld schlägt Ego"
+    ],
+    "a": 2
+  },
+  {
+    "type": "mcq",
+    "q": "Welches Prinzip stellt Übergänge, Koordination und das Zusammenspiel des gesamten Körpers über isolierte Einzelwerte?",
+    "options": [
+      "Minimalismus schafft Konstanz",
+      "Einfachheit schlägt Perfektion",
+      "Frequenz schlägt Intensität",
+      "Bewegungsmuster vor Isolation"
+    ],
+    "a": 3
+  },
+  {
+    "type": "mcq",
+    "q": "Welches Prinzip fordert schrittweises, schmerzfreies Anpassen statt Erzwingen?",
+    "options": [
+      "Frequenz schlägt Intensität",
+      "Geduld schlägt Ego",
+      "Bewegungsmuster vor Isolation",
+      "Minimalismus schafft Konstanz"
+    ],
+    "a": 1
+  },
+  {
+    "type": "mcq",
+    "q": "Welches Prinzip setzt auf wenig Ausrüstung und geringe Reibung, damit eine Gewohnheit nicht ausfällt?",
+    "options": [
+      "Langlebigkeit vor Kurzfristigkeit",
+      "Minimalismus schafft Konstanz",
+      "Mobilität ist aktive Kontrolle",
+      "Geduld schlägt Ego"
+    ],
+    "a": 1
+  },
+  {
+    "type": "mcq",
+    "q": "Welches Prinzip ordnet körperliche Freiheit als Fundament für mentale Klarheit, Kreativität und Lebensqualität ein?",
+    "options": [
+      "Einfachheit schlägt Perfektion",
+      "Minimalismus schafft Konstanz",
+      "Frequenz schlägt Intensität",
+      "Bewegung ist ein Katalysator, kein Selbstzweck"
+    ],
+    "a": 3
+  },
+  {
+    "type": "mcq",
+    "q": "Was beschreibt den Nutzen „Körperliche Unabhängigkeit“ am treffendsten?",
+    "options": [
+      "Beschränkung auf reine Ausdauereinheiten ohne Kraftreize",
+      "Verzicht auf jegliche Technik-Korrektur beim Training",
+      "Training ausschließlich an geführten Maschinen im Fitnessstudio",
+      "Vertrauen in den eigenen Körper im Alltag – ohne Abhängigkeit von Geräten, Studios oder starren Rahmenbedingungen"
+    ],
+    "a": 3
+  },
+  {
+    "type": "mcq",
+    "q": "Wovor schützt eine verbesserte „Gelenk- und Geweberesilienz“ besonders?",
+    "options": [
+      "Vor Flüssigkeitsverlust bei warmem Wetter",
+      "Vor jeder Form von Ermüdung nach langen Trainingseinheiten",
+      "Vor typischen Zivilisations- und Überlastungsbeschwerden an Sehnen, Bändern und Gelenken",
+      "Vor dem Bedarf an ausreichend Schlaf"
+    ],
+    "a": 2
+  },
+  {
+    "type": "mcq",
+    "q": "Wie wirkt bewusste Bewegung laut dem Nutzen „Mentale Entlastung“?",
+    "options": [
+      "Sie blendet das Körpergefühl vollständig aus",
+      "Sie steigert gezielt den Dauerstress für höhere Wettkampfleistung",
+      "Sie macht nächtliche Regeneration überflüssig",
+      "Als direkter Reset für das Nervensystem, baut Stress ab und löst geistige Starre"
+    ],
+    "a": 3
+  },
+  {
+    "type": "mcq",
+    "q": "Wodurch wird Bewegung laut dem Nutzen „Nachhaltige Gewohnheiten“ zu einer selbstverständlichen täglichen Wartung?",
+    "options": [
+      "Durch niedrige Einstiegshürden statt einer lästigen Pflicht",
+      "Durch extrem lange, erschöpfende Einheiten am Wochenende",
+      "Durch ständigen Vergleich mit anderen Sportlern",
+      "Durch möglichst komplizierte Trainingspläne und Spezialgeräte"
+    ],
+    "a": 0
+  },
+  {
+    "type": "mcq",
+    "q": "Welche einseitigen Belastungen gleicht das Training als „Gegenmittel zum modernen Alltag“ aus?",
+    "options": [
+      "Häufiges Abwechseln zwischen Stehen, Gehen und Hocken",
+      "Langes Sitzen, Bildschirmarbeit und monotone Abläufe",
+      "Zu viel tägliche Bewegungsvielfalt im Freien",
+      "Regelmäßige Mobilisationspausen über den Tag verteilt"
+    ],
+    "a": 1
+  },
+  {
+    "type": "mcq",
+    "q": "Wohin führt eine „Gesunde Beziehung zum Training“?",
+    "options": [
+      "Weg von Körpergefühl – hin zu starren Schönheitsidealen",
+      "Weg von Leistungsdruck, Vergleich und Ästhetik-Zwang – hin zu Neugier, Körpergefühl und langfristiger Gesundheit",
+      "Zu striktem Weitertrainieren trotz akuter Gelenkschmerzen",
+      "Hin zu täglichem Vergleichen von Körpermaßen und Bestwerten"
+    ],
+    "a": 1
+  },
+  {
+    "type": "mcq",
+    "q": "Wann „gehört“ dir eine Position laut Merksatz wirklich?",
+    "options": [
+      "Erst wenn du sie ruhig halten und kontrolliert verlassen kannst",
+      "Sobald ein starkes Ziehen im Gelenk spürbar wird",
+      "Wenn dich ein Partner passiv in die Endposition drückt",
+      "Sobald du sie einmal kurz mit Schwung erreichst"
+    ],
+    "a": 0
+  },
+  {
+    "type": "mcq",
+    "q": "Welche Rolle spielt die Optik laut dem passenden Merksatz für den Alltag?",
+    "options": [
+      "Sie schließt echte Leistungsfähigkeit grundsätzlich aus",
+      "Sie ist ein Nebeneffekt von Leistungsfähigkeit und Gesundheit, nicht das Ziel",
+      "Sie entsteht ausschließlich durch isoliertes Gerätetraining",
+      "Sie ist das einzige zuverlässige Maß für körperliche Gesundheit"
+    ],
+    "a": 1
+  },
+  {
+    "type": "mcq",
+    "q": "Welchen Zeithorizont nennt der Merksatz „Trainiere für den Körper, den du in … noch haben willst“?",
+    "options": [
+      "In 30 Jahren",
+      "In 30 Tagen",
+      "In 3 Jahren",
+      "In 6 Monaten"
+    ],
+    "a": 0
+  },
+  {
+    "type": "mcq",
+    "q": "Was schlagen „Qualität und Kontrolle“ laut dem Merksatz immer?",
+    "options": [
+      "Mobilität und Balance",
+      "Atmung und Körperspannung",
+      "Kontinuität und Geduld",
+      "Ego und Geschwindigkeit"
+    ],
+    "a": 3
+  },
+  {
+    "type": "mcq",
+    "q": "Was bewirken „kleine, tägliche Reize“ laut dem Merksatz für den Alltag?",
+    "options": [
+      "Sie verhindern jede langfristige Kraftsteigerung",
+      "Sie ersetzen saubere Technik bei schweren Belastungen",
+      "Sie sind nur für komplette Anfänger sinnvoll",
+      "Sie bauen das Fundament, auf dem große Belastungen sicher stehen"
+    ],
+    "a": 3
+  },
+  {
+    "type": "mcq",
+    "q": "Wann ist laut dem Merksatz der beste Zeitpunkt für Bewegung?",
+    "options": [
+      "Nicht die perfekte Stunde, sondern die fünf Minuten, die du jetzt hast",
+      "Nur an Tagen, an denen man komplett ausgeschlafen ist",
+      "Erst wenn mindestens 90 Minuten freie Zeit im Kalender stehen",
+      "Ausschließlich morgens vor der ersten Mahlzeit"
+    ],
+    "a": 0
+  },
+  {
+    "type": "mcq",
+    "q": "Wie beschreibt ein Merksatz für den Alltag die Rolle von Bewegung für Körper und Kopf?",
+    "options": [
+      "Eine lästige Pflicht, die man einmal pro Woche abhakt",
+      "Kein notwendiges Übel – sondern Wartung für Körper und Kopf",
+      "Ein reiner Wettbewerb um möglichst hohe Zahlen",
+      "Eine Ausnahme für freie Wochenenden"
+    ],
+    "a": 1
+  },
+  {
+    "type": "mcq",
+    "q": "Welcher Zusammenhang besteht laut Merksatz zwischen der Einfachheit eines Plans und Ausreden?",
+    "options": [
+      "Je komplexer der Plan, desto seltener fällt er aus",
+      "Je einfacher der Plan, desto schwächer der Trainingseffekt",
+      "Je einfacher der Plan, desto geringer die Ausrede",
+      "Je mehr Ausrüstung nötig ist, desto geringer die Ausrede"
+    ],
+    "a": 2
+  },
+  {
+    "type": "mcq",
+    "q": "Welche Muskelgruppen werden bei sauberen Liegestützen vorrangig beansprucht?",
+    "options": [
+      "Bizeps, unterer Rücken und Waden",
+      "Nur die Unterarmbeuger und Nackenmuskulatur",
+      "Ausschließlich die Oberschenkelrückseite",
+      "Brust, Trizeps, vordere Schulter und stabilisierender Rumpf"
+    ],
+    "a": 3
+  },
+  {
+    "type": "mcq",
+    "q": "Wofür sind Pike-Pushups im Körpergewichtstraining besonders geeignet?",
+    "options": [
+      "Zur isolierten Kräftigung der Wadenmuskulatur",
+      "Als passive Dehnübung für die Hüftbeuger",
+      "Für Schultern, Trizeps und als Vorstufe zum Handstand-Drücken",
+      "Als reine Zugübung für den oberen Rücken"
+    ],
+    "a": 2
+  },
+  {
+    "type": "mcq",
+    "q": "Welche Zugübung trainiert vor allem den breiten Rückenmuskel (Latissimus), Bizeps und die Griffkraft?",
+    "options": [
+      "Plank",
+      "Klimmzüge",
+      "Kniebeugen",
+      "Liegestütze"
+    ],
+    "a": 1
+  },
+  {
+    "type": "mcq",
+    "q": "Was trainiert das aktive Hängen an der Klimmzugstange vorrangig?",
+    "options": [
+      "Isolierte Bauchbeugung in Rückenlage",
+      "Beweglichkeit der Sprunggelenke",
+      "Maximale Sprungkraft der Beine",
+      "Griffkraft, Schulterstabilität und aktive Schulterblattkontrolle"
+    ],
+    "a": 3
+  },
+  {
+    "type": "mcq",
+    "q": "Worauf liegt beim Farmers Carry der Schwerpunkt?",
+    "options": [
+      "Auf einbeinigen Sprüngen ohne Zusatzlast",
+      "Auf möglichst schnellem Sprinten mit runder Wirbelsäule",
+      "Auf Griffkraft, Rumpfspannung, Schulterstabilität und aufrechter Haltung im Gehen",
+      "Auf passiver Dehnung der Handgelenke im Sitzen"
+    ],
+    "a": 2
+  },
+  {
+    "type": "mcq",
+    "q": "Was ist ein häufiger Technikfehler beim Plank (Unterarmstütz)?",
+    "options": [
+      "Durchhängendes Becken im Hohlkreuz oder angehaltene Atmung",
+      "Gleichmäßiges ruhiges Atmen bei angespanntem Rumpf",
+      "Aktives Wegdrücken der Schultern vom Boden",
+      "Neutrale gerade Linie von Kopf bis Fersen"
+    ],
+    "a": 0
+  },
+  {
+    "type": "mcq",
+    "q": "Worauf kommt es beim L-Sit besonders an?",
+    "options": [
+      "Schultern passiv zu den Ohren hochziehen und nach hinten lehnen",
+      "Den Atem während der gesamten Haltezeit anhalten",
+      "Schultern aktiv nach unten drücken, Core anspannen und Beine kontrolliert anheben",
+      "Mit möglichst viel Schwung in die Halteposition springen"
+    ],
+    "a": 2
+  },
+  {
+    "type": "mcq",
+    "q": "Was kennzeichnet eine saubere Planche-Progression (z. B. Tuck → Advanced Tuck → Straddle)?",
+    "options": [
+      "Sofort ohne Vorstufen in die volle Planche zwingen",
+      "Ellenbogen stark beugen und das Becken durchhängen lassen",
+      "Gewicht konsequent nach vorn verlagern, gestreckte Arme und stabile Körperlinie halten",
+      "Gewicht möglichst weit hinter den Handgelenken lassen"
+    ],
+    "a": 2
+  },
+  {
+    "type": "mcq",
+    "q": "Welcher Technikfehler sollte bei Kniebeugen (Squats) vermieden werden?",
+    "options": [
+      "Nach innen kippende Knie (Valgus) und abhebende Fersen",
+      "Kontrollierte, stabile Rumpfspannung",
+      "Knie aktiv in Richtung der Zehen führen",
+      "Gleichmäßige Gewichtsverteilung über den gesamten Fuß"
+    ],
+    "a": 0
+  },
+  {
+    "type": "mcq",
+    "q": "Welche Übung beschreibt eine einbeinige tiefe Kniebeuge mit gestrecktem freien Bein nach vorn?",
+    "options": [
+      "Compression-Slide",
+      "Pistol Squat",
+      "Pike-Pushup",
+      "Farmers Carry"
+    ],
+    "a": 1
+  },
+  {
+    "type": "mcq",
+    "q": "Was wird bei „Get-Ups“ (Aufstehen vom Boden in verschiedenen Levels) primär geschult?",
+    "options": [
+      "Möglichst schnelles Laufen auf der Stelle",
+      "Isolierte Bizepskraft im Sitzen",
+      "Vom Boden aufstehen, Mobilität, Balance und fließende Übergänge",
+      "Maximale isometrische Griffkraft an der Stange"
+    ],
+    "a": 2
+  },
+  {
+    "type": "mcq",
+    "q": "Welche beiden Bewegungsrichtungen verbindet der „Compression-Slide (Brücke → L-Sit, Fersen am Boden)“?",
+    "options": [
+      "Extension (Brücke) und aktive Flexion/Kompression (L-Sit) in einem kontrollierten Übergang",
+      "Passives Hängen und explosive Liegestütze",
+      "Maximale Zugkraft und einbeiniges Balancieren",
+      "Seitliche Rotation und vertikales Springen"
+    ],
+    "a": 0
+  },
+  {
+    "type": "mcq",
+    "q": "Zu welcher Hauptgruppe zählt man Klimmzüge, Hängen und Farmers Carry im Trainingsplan?",
+    "options": [
+      "Oberkörper – Zug & Griff",
+      "Core / Rumpf",
+      "Oberkörper – Druck",
+      "Beine"
+    ],
+    "a": 0
+  },
+  {
+    "type": "mcq",
+    "q": "Zu welcher Hauptgruppe gehören Liegestütz, Pike-Pushups und Planche?",
+    "options": [
+      "Oberkörper – Druck",
+      "Core / Rumpf",
+      "Oberkörper – Zug & Griff",
+      "Beine"
+    ],
+    "a": 0
+  },
+  {
+    "type": "mcq",
+    "q": "Was bedeutet „progressive Überlastung“ im Krafttraining?",
+    "options": [
+      "Reize über Zeit schrittweise und kontrolliert steigern (z. B. Wiederholungen, Hebel, Tempo oder Last)",
+      "Muskeln täglich bis zur schmerzhaften Überlastung belasten",
+      "Übungen jede Woche zufällig wechseln, ohne Kontrolle aufzubauen",
+      "In jeder Einheit ohne Aufwärmen das maximale Gewicht testen"
+    ],
+    "a": 0
+  },
+  {
+    "type": "mcq",
+    "q": "Warum ist ruhiges, gleichmäßiges Atmen bei Kraft- und Halteübungen wichtig?",
+    "options": [
+      "Es ersetzt die aktive Aktivierung der Rumpfmuskulatur vollständig",
+      "Es unterstützt stabile Rumpfspannung ohne unnötige Pressatmung und hält das Nervensystem kontrolliert",
+      "Es macht das Aufwärmen vor dem Training überflüssig",
+      "Es verkürzt die nötige Regenerationszeit automatisch auf null"
+    ],
+    "a": 1
+  },
+  {
+    "type": "mcq",
+    "q": "Wann finden die eigentlichen Anpassungs- und Aufbauprozesse im Muskel- und Bindegewebe statt?",
+    "options": [
+      "Unabhängig von Schlaf und Erholung allein durch mehr Sätze",
+      "In den Erholungs- und Regenerationsphasen zwischen den Trainingsreizen",
+      "Nur während einer Übung bis zum akuten Gelenkschmerz",
+      "Ausschließlich während der ersten fünf Minuten des Aufwärmens"
+    ],
+    "a": 1
+  },
+  {
+    "type": "mcq",
+    "q": "Welcher Unterschied besteht bei der Anpassung von Muskeln gegenüber Sehnen und Bändern?",
+    "options": [
+      "Sehnen und Bänder reagieren überhaupt nicht auf mechanische Reize",
+      "Nur Muskeln, nicht aber das Bindegewebe, werden durch Training belastbarer",
+      "Sehnen und Bänder passen sich deutlich schneller an als Muskeln",
+      "Sehnen und Bänder passen sich langsamer an als Muskeln, weshalb geduldige Steigerung wichtig ist"
+    ],
+    "a": 3
+  },
+  {
+    "type": "mcq",
+    "q": "Was versteht man unter der exzentrischen Phase einer Kraftübung (z. B. Absenken beim Klimmzug)?",
+    "options": [
+      "Das kontrollierte Nachgeben bzw. Absenken gegen die Schwerkraft unter Muskelspannung",
+      "Die vollständige Entspannung während der Satzpause",
+      "Das statische Halten ohne jede Längenänderung des Muskels",
+      "Das schnelle, unkontrollierte Fallenlassen in die Ausgangsposition"
+    ],
+    "a": 0
+  },
+  {
+    "type": "mcq",
+    "q": "Was beschreibt eine isometrische Muskelarbeit wie beim Plank, L-Sit oder Planche Hold?",
+    "options": [
+      "Maximales Beschleunigen einer leichten Hantel",
+      "Kraftentwicklung und Spannung halten, ohne dass sich der Gelenkwinkel verändert",
+      "Explosives Abdrücken mit deutlicher Flugphase",
+      "Passives Dehnen ohne eigene Muskelspannung"
+    ],
+    "a": 1
+  }
+];
+  const KRAFT_CLOZE = [
+  {
+    "type": "cloze",
+    "q": "„Konsistenz schlägt ____ – jeden Tag ein bisschen verändert mehr als einmal pro Woche alles.“",
+    "options": [
+      "Beweglichkeit",
+      "Technik",
+      "Intensität",
+      "Balance"
+    ],
+    "a": 2
+  },
+  {
+    "type": "cloze",
+    "q": "„Wenn du eine Position nicht ruhig halten und kontrolliert verlassen kannst, ____ sie dir noch nicht.“",
+    "options": [
+      "genügt",
+      "hilft",
+      "schadet",
+      "gehört"
+    ],
+    "a": 3
+  },
+  {
+    "type": "cloze",
+    "q": "„Je einfacher der Plan, desto geringer die ____.“",
+    "options": [
+      "Ausrede",
+      "Anpassung",
+      "Wirkung",
+      "Stabilität"
+    ],
+    "a": 0
+  },
+  {
+    "type": "cloze",
+    "q": "„Bewegung ist kein notwendiges Übel – sie ist ____ für Körper und Kopf.“",
+    "options": [
+      "Verschleiß",
+      "Strafe",
+      "Wartung",
+      "Zwang"
+    ],
+    "a": 2
+  },
+  {
+    "type": "cloze",
+    "q": "„Optik ist ein ____ von Leistungsfähigkeit und Gesundheit, nicht das Ziel.“",
+    "options": [
+      "Ersatz",
+      "Widerspruch",
+      "Hindernis",
+      "Nebeneffekt"
+    ],
+    "a": 3
+  },
+  {
+    "type": "cloze",
+    "q": "„Trainiere für den Körper, den du in ____ Jahren noch haben willst.“",
+    "options": [
+      "30",
+      "5",
+      "10",
+      "3"
+    ],
+    "a": 0
+  },
+  {
+    "type": "cloze",
+    "q": "„Qualität und Kontrolle schlagen immer Ego und ____.“",
+    "options": [
+      "Kontinuität",
+      "Geduld",
+      "Achtsamkeit",
+      "Geschwindigkeit"
+    ],
+    "a": 3
+  },
+  {
+    "type": "cloze",
+    "q": "„Ein beweglicher Körper schafft einen beweglichen ____.“",
+    "options": [
+      "Plan",
+      "Hebel",
+      "Geist",
+      "Puls"
+    ],
+    "a": 2
+  },
+  {
+    "type": "cloze",
+    "q": "„Kleine, tägliche Reize bauen das ____, auf dem große Belastungen sicher stehen.“",
+    "options": [
+      "Tempo",
+      "Fundament",
+      "Hindernis",
+      "Risiko"
+    ],
+    "a": 1
+  },
+  {
+    "type": "cloze",
+    "q": "„Der beste Zeitpunkt für Bewegung ist nicht die perfekte Stunde, sondern die ____ Minuten, die du jetzt hast.“",
+    "options": [
+      "sechzig",
+      "fünf",
+      "dreißig",
+      "neunzig"
+    ],
+    "a": 1
+  },
+  {
+    "type": "cloze",
+    "q": "Kern-Weisheit: Bewegung ist ein ____, kein Selbstzweck.",
+    "options": [
+      "Wettbewerb",
+      "Ersatz",
+      "Zwang",
+      "Katalysator"
+    ],
+    "a": 3
+  },
+  {
+    "type": "cloze",
+    "q": "Kern-Weisheit: ____ schlägt Perfektion.",
+    "options": [
+      "Einfachheit",
+      "Geschwindigkeit",
+      "Komplexität",
+      "Erschöpfung"
+    ],
+    "a": 0
+  },
+  {
+    "type": "cloze",
+    "q": "Kern-Weisheit: ____ schlägt Intensität.",
+    "options": [
+      "Passivität",
+      "Frequenz",
+      "Druck",
+      "Zufall"
+    ],
+    "a": 1
+  },
+  {
+    "type": "cloze",
+    "q": "Kern-Weisheit: Mobilität ist aktive ____.",
+    "options": [
+      "Passivität",
+      "Überdehnung",
+      "Kontrolle",
+      "Geschwindigkeit"
+    ],
+    "a": 2
+  },
+  {
+    "type": "cloze",
+    "q": "Kern-Weisheit: ____ vor Kurzfristigkeit.",
+    "options": [
+      "Langlebigkeit",
+      "Optik",
+      "Erschöpfung",
+      "Risiko"
+    ],
+    "a": 0
+  },
+  {
+    "type": "cloze",
+    "q": "Kern-Weisheit: ____ vor Isolation.",
+    "options": [
+      "Gerätezwang",
+      "Einzelwerte",
+      "Bewegungsmuster",
+      "Stillstand"
+    ],
+    "a": 2
+  },
+  {
+    "type": "cloze",
+    "q": "Kern-Weisheit: ____ schlägt Ego.",
+    "options": [
+      "Härte",
+      "Geduld",
+      "Druck",
+      "Hektik"
+    ],
+    "a": 1
+  },
+  {
+    "type": "cloze",
+    "q": "Kern-Weisheit: ____ schafft Konstanz.",
+    "options": [
+      "Komplexität",
+      "Perfektionismus",
+      "Vergleich",
+      "Minimalismus"
+    ],
+    "a": 3
+  },
+  {
+    "type": "cloze",
+    "q": "Körperliche Freiheit ist das Fundament für mentale Klarheit, Kreativität und ____.",
+    "options": [
+      "Dauerstress",
+      "Leistungsdruck",
+      "Lebensqualität",
+      "Überlastung"
+    ],
+    "a": 2
+  },
+  {
+    "type": "cloze",
+    "q": "Einschränkungen sind keine Schwäche, sondern ehrliches ____.",
+    "options": [
+      "Versagen",
+      "Risiko",
+      "Urteil",
+      "Feedback"
+    ],
+    "a": 3
+  },
+  {
+    "type": "cloze",
+    "q": "Nachhaltiger Fortschritt entsteht durch schrittweises, schmerzfreies Anpassen – niemals durch ____.",
+    "options": [
+      "Wiederholung",
+      "Kontinuität",
+      "Erzwingen",
+      "Geduld"
+    ],
+    "a": 2
+  },
+  {
+    "type": "cloze",
+    "q": "Der Körper funktioniert als zusammenhängendes ____, nicht als Sammlung getrennter Einzelteile.",
+    "options": [
+      "System",
+      "Programm",
+      "Hindernis",
+      "Gerät"
+    ],
+    "a": 0
+  },
+  {
+    "type": "cloze",
+    "q": "Je weniger Ausrüstung, Vorbereitung und ____ eine Gewohnheit braucht, desto stabiler bleibt sie.",
+    "options": [
+      "Reibung",
+      "Kontrolle",
+      "Spannung",
+      "Qualität"
+    ],
+    "a": 0
+  },
+  {
+    "type": "cloze",
+    "q": "Eine gute Gelenk- und Geweberesilienz stärkt die Belastbarkeit von Sehnen, Bändern und ____.",
+    "options": [
+      "Bildschirmen",
+      "Geräten",
+      "Kalendern",
+      "Gelenken"
+    ],
+    "a": 3
+  },
+  {
+    "type": "cloze",
+    "q": "Bewusste Bewegung wirkt als direkter ____ für das Nervensystem und baut Stress ab.",
+    "options": [
+      "Zwang",
+      "Reset",
+      "Stillstand",
+      "Schock"
+    ],
+    "a": 1
+  },
+  {
+    "type": "cloze",
+    "q": "Durch niedrige Einstiegshürden wird Bewegung von einer lästigen Pflicht zu einer selbstverständlichen täglichen ____.",
+    "options": [
+      "Ausnahme",
+      "Prüfung",
+      "Qual",
+      "Wartung"
+    ],
+    "a": 3
+  },
+  {
+    "type": "cloze",
+    "q": "Eine gesunde Beziehung zum Training führt weg von Leistungsdruck und Vergleich – hin zu Neugier, Körpergefühl und langfristiger ____.",
+    "options": [
+      "Abhängigkeit",
+      "Gesundheit",
+      "Eile",
+      "Erschöpfung"
+    ],
+    "a": 1
+  },
+  {
+    "type": "cloze",
+    "q": "Als Gegenmittel zum modernen Alltag gleicht Bewegung vor allem die einseitige Belastung durch langes ____ aus.",
+    "options": [
+      "Atmen",
+      "Gehen",
+      "Sitzen",
+      "Schlafen"
+    ],
+    "a": 2
+  },
+  {
+    "type": "cloze",
+    "q": "Bei der Kniebeuge sollte die ____ während der gesamten Bewegung stabil am Boden bleiben.",
+    "options": [
+      "Ferse",
+      "Handfläche",
+      "Schulter",
+      "Hüfte"
+    ],
+    "a": 0
+  },
+  {
+    "type": "cloze",
+    "q": "Beim Nach-innen-Kippen der Knie in der Kniebeuge spricht man von ____.",
+    "options": [
+      "Resilienz",
+      "Valgus",
+      "Extension",
+      "Kompression"
+    ],
+    "a": 1
+  },
+  {
+    "type": "cloze",
+    "q": "Beim L-Sit werden die Schultern aktiv nach ____ gedrückt, statt passiv hochgezogen.",
+    "options": [
+      "oben",
+      "innen",
+      "unten",
+      "hinten"
+    ],
+    "a": 2
+  },
+  {
+    "type": "cloze",
+    "q": "Beim Farmers Carry bleiben die Rippen über dem ____ und die Schritte kurz und kontrolliert.",
+    "options": [
+      "Sprunggelenk",
+      "Boden",
+      "Knie",
+      "Becken"
+    ],
+    "a": 3
+  },
+  {
+    "type": "cloze",
+    "q": "Bei der Planche-Progression verlagert man das Gewicht konsequent nach ____ über die Handgelenke.",
+    "options": [
+      "hinten",
+      "unten",
+      "vorn",
+      "außen"
+    ],
+    "a": 2
+  },
+  {
+    "type": "cloze",
+    "q": "Beim Compression-Slide bleiben die ____ kontinuierlich am Boden, während das Becken in den L-Sit gleitet.",
+    "options": [
+      "Ellenbogen",
+      "Fersen",
+      "Knie",
+      "Schultern"
+    ],
+    "a": 1
+  },
+  {
+    "type": "cloze",
+    "q": "Beim Plank (Unterarmstütz) bilden Kopf, Rumpf und Beine eine stabile, ____ Linie.",
+    "options": [
+      "gerade",
+      "verdrehte",
+      "durchhängende",
+      "geknickte"
+    ],
+    "a": 0
+  },
+  {
+    "type": "cloze",
+    "q": "Die englische Bezeichnung für Liegestütze lautet ____.",
+    "options": [
+      "Push-ups",
+      "Crunches",
+      "Squats",
+      "Pull-ups"
+    ],
+    "a": 0
+  },
+  {
+    "type": "cloze",
+    "q": "Die englische Bezeichnung für Klimmzüge lautet ____.",
+    "options": [
+      "Pull-ups",
+      "Lunges",
+      "Dips",
+      "Push-ups"
+    ],
+    "a": 0
+  },
+  {
+    "type": "cloze",
+    "q": "Die englische Bezeichnung für Kniebeugen lautet ____.",
+    "options": [
+      "Squats",
+      "Planks",
+      "Rows",
+      "Curls"
+    ],
+    "a": 0
+  },
+  {
+    "type": "cloze",
+    "q": "Beim Pistol Squat dient das gestreckte freie Bein nach vorn als ____.",
+    "options": [
+      "Stütze",
+      "Gegengewicht",
+      "Bremse",
+      "Blockade"
+    ],
+    "a": 1
+  },
+  {
+    "type": "cloze",
+    "q": "Bei Get-Ups entspricht Level A dem Aufstehen vom Boden ganz ohne ____.",
+    "options": [
+      "Beine",
+      "Füße",
+      "Hände",
+      "Rumpfspannung"
+    ],
+    "a": 2
+  },
+  {
+    "type": "cloze",
+    "q": "Bei Leg raises an der Klimmzugstange liegt der Fokus auf Unterbauch, Hüftbeuger und sauberer ____.",
+    "options": [
+      "Kontrolle",
+      "Rückenrundung",
+      "Schwungnutzung",
+      "Pressatmung"
+    ],
+    "a": 0
+  },
+  {
+    "type": "cloze",
+    "q": "Pike-Pushups gelten im Körpergewichtstraining als wichtige Vorstufe für den ____.",
+    "options": [
+      "Klimmzug",
+      "Sprint",
+      "Spagat",
+      "Handstand"
+    ],
+    "a": 3
+  },
+  {
+    "type": "cloze",
+    "q": "Beim aktiven Hängen an der Stange zieht man die Schulterblätter leicht nach unten, statt ____ durchzuhängen.",
+    "options": [
+      "passiv",
+      "ruhig",
+      "stabil",
+      "aufrecht"
+    ],
+    "a": 0
+  },
+  {
+    "type": "cloze",
+    "q": "Spannung ohne Veränderung des Gelenkwinkels (z. B. beim Plank) nennt man ____ Muskelarbeit.",
+    "options": [
+      "passive",
+      "explosive",
+      "isometrische",
+      "ballistische"
+    ],
+    "a": 2
+  },
+  {
+    "type": "cloze",
+    "q": "Das kontrollierte Absenken gegen die Schwerkraft (z. B. beim Liegestütz) ist die ____ Phase.",
+    "options": [
+      "statische",
+      "passive",
+      "exzentrische",
+      "entspannte"
+    ],
+    "a": 2
+  },
+  {
+    "type": "cloze",
+    "q": "Das aktive Überwinden des Widerstands (z. B. Hochdrücken beim Liegestütz) ist die ____ Phase.",
+    "options": [
+      "konzentrische",
+      "exzentrische",
+      "passive",
+      "isometrische"
+    ],
+    "a": 0
+  },
+  {
+    "type": "cloze",
+    "q": "Die schrittweise Erhöhung von Trainingsreizen über die Zeit heißt progressive ____.",
+    "options": [
+      "Überlastung",
+      "Verkürzung",
+      "Isolation",
+      "Erschöpfung"
+    ],
+    "a": 0
+  },
+  {
+    "type": "cloze",
+    "q": "Die Körpermitte aus Bauch-, Rücken- und Hüftmuskulatur bezeichnet man im Training kurz als ____.",
+    "options": [
+      "Core",
+      "Valgus",
+      "Grip",
+      "Tempo"
+    ],
+    "a": 0
+  },
+  {
+    "type": "cloze",
+    "q": "Im Krafttraining gilt für sichere Fortschritte stets das Prinzip: ____ vor Gewicht.",
+    "options": [
+      "Tempo",
+      "Hektik",
+      "Ego",
+      "Technik"
+    ],
+    "a": 3
+  },
+  {
+    "type": "cloze",
+    "q": "Körpergewichtstraining mit Übungen wie Klimmzügen, Liegestützen, L-Sit und Planche wird oft als ____ bezeichnet.",
+    "options": [
+      "Marathon",
+      "Bodybuilding",
+      "Calisthenics",
+      "Powerlifting"
+    ],
+    "a": 2
+  }
+];
+  const KRAFT_QUESTIONS = KRAFT_MCQ.concat(KRAFT_CLOZE);
+
+  window.QUIZ_BANKS = { tkd: TKD_QUESTIONS, wc: WC_QUESTIONS, ma: MA_QUESTIONS, kraft: KRAFT_QUESTIONS };
   try { var QUIZ_BANKS = window.QUIZ_BANKS; } catch(e) {}
 })();
