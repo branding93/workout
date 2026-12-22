@@ -281,7 +281,8 @@ const TKD_SPARRING_GROUPS = [
       const OTHER_SONST = [
         { t: 'Mobility (Hüfte/Schulter)', d: 'Beweglichkeit · Gelenke' },
         { t: 'Seilspringen', d: 'Warm-up · Kondition' },
-        { t: 'Dehnen (Cooldown)', d: 'Regeneration · Range' }
+        { t: 'Dehnen (Cooldown)', d: 'Regeneration · Range' },
+        { t: 'Get-Ups', d: 'Vom Boden aufstehen · Mobilität · Balance' }
       ];
       const OTHER_KICKBOXEN = [
         { t: 'Flow 1', d: 'Front-Kick → High-Roundhouse → Seitenwechsel → Repeat' },

@@ -279,6 +279,7 @@ function escapeAttr(s) { return escapeHtml(s).replace(/"/g, '&quot;'); }
     'Farmers Carry': { f: 'Schultern hochgezogen oder einfallend; Oberkörper kippt oder rotiert; zu große/ungleichmäßige Schritte; Gewichte ungleich getragen; Luft angehalten.', c: 'Schultern aktiv tief, Rippen über dem Becken, Blick gerade. Kurze kontrollierte Schritte, gleichmäßig atmen. Steigerung über Distanz/Zeit, dann über Last.' },
     'Kniebeuge': { f: 'Knie kippen nach innen (Valgus); Fersen heben vom Boden ab; unterer Rücken rundet in der Tiefe; Oberkörper klappt zu stark nach vorn; zu schnelles Absinken ohne Spannung.', c: 'Gewicht gleichmäßig über den ganzen Fuß verteilen (Ferse, Groß- und Kleinzehenballen), Knie aktiv Richtung Zehen führen, Rumpf leicht anspannen. Varianten nach Tagesziel wählen (z. B. Sumo/Cossack für Mobilität, Jump für Explosivität, Pistol für einbeinige Kraft).' },
     'Pistol Squat': { f: 'Ferse hebt ab oder das Knie kippt nach innen; das freie Bein sinkt ab; Schwung aus dem Oberkörper; das Standbein knickt ein; zu schnell in die Tiefe.', c: 'Mit Festhalten an einer Stange oder einem Türrahmen starten, das Standbein auf eine kleine Erhöhung stellen und die freie Ferse leicht anheben. Langsam ablassen (3–4 s), kurz unten halten, kontrolliert hochdrücken. Pro Seite 3–5 saubere Wiederholungen; bei Knieschmerzen abbrechen und eine Regression wählen.' },
+    'Get-Ups': { f: 'Mit zu viel Schwung oder Ego arbeiten; zu schweres Level wählen; Bewegungen ruckartig statt flüssig ausführen; harte Unterlage ohne Knieschutz.', c: 'Im Sitzen (Beine gestreckt) das passende Level wählen: C (>1 Hand/Hilfe), B (1 Hand), A (ohne Hände). Für die Knie möglichst auf Teppich oder Gras üben.' },
   };
 
 
@@ -421,6 +422,26 @@ function escapeAttr(s) { return escapeHtml(s).replace(/"/g, '&quot;'); }
     p: 'Beinachse stabil, Dreipunkt-Stand, neutraler Rücken – Qualität vor Tiefe.'
   });
   addGloss('Pistol Squat', { ctx: 'Weiteres', t: 'Pistol Squat (einseitige Kniebeuge)', m: 'Auf einem Bein stehen und das andere Bein gestreckt nach vorn anheben. Kontrolliert in die tiefe Hocke auf dem Standbein absenken – die Ferse bleibt am Boden, das Knie folgt der Fußachse – und ohne Schwung wieder aufrichten. Das freie Bein bleibt möglichst gestreckt und dient als Gegengewicht.', z: 'Einbeinige Beinkraft, Balance und Knöchel-/Hüftmobilität; verbessert Knie- und Hüftstabilität sowie die Kontrolle über die Körpermitte.', p: 'Qualität vor Tiefe: Ferse am Boden, Knie über dem Fuß, Rumpf aufrecht. Erst mit Zielhilfe (Stange/Türrahmen) oder auf einer Erhöhung arbeiten, dann Tiefe und freie Ausführung steigern.' });
+  addGloss('Get-Ups', {
+    ctx: 'Weiteres',
+    t: 'Vom Boden aufstehen',
+    m: 'Vom Sitzen kontrolliert aufstehen (und wieder hinunter). Stufen: C (>1 Hand/Hilfe), B (1 Hand), A (ohne Hände).',
+    variantsTitle: 'Übungen (Level 1–10)',
+    variants: [
+      { name: 'L1 Rollover (C)', desc: 'Über Hände/Seite in Vierfüßler & Ausfallschritt hoch.' },
+      { name: 'L2 Two-Handed Rock (C)', desc: '1 Bein anziehen, mit 2 Händen über Hüfte aufstehen.' },
+      { name: 'L3 One-Hand Thread (B)', desc: '1 Hand + Gegenfuß stützen, anderes Bein durchfädeln.' },
+      { name: 'L4 Tactical Get-Up (B)', desc: 'Bein unterlagern, gleiche Hand stützt, Ausfallschritt.' },
+      { name: 'L5 Z-Sit Stand-Up (B)', desc: 'Z-Sitz, mit 1 Hand abdrücken & aufstehen (Hüftmobilität).' },
+      { name: 'L6 Push to Squat (B)', desc: 'Fersen ans Gesäß, mit 1 Hand in tiefen Squat drücken.' },
+      { name: 'L7 Fisherman Get-Up (A)', desc: 'Ohne Hände über Rumpf/Hüfte (leicht wippen) hoch.' },
+      { name: 'L8 Z-Sit Get-Up (A)', desc: 'Aus dem Z-Sitz ohne Hände aufstehen.' },
+      { name: 'L9 Cross-Legged (A)', desc: 'Knöchel kreuzen, Fersen anziehen und frei aufstehen.' },
+      { name: 'L10 Squat Stand-Up (A)', desc: 'Direkt aus tiefem Squat ohne Hände aufstehen.' }
+    ],
+    z: 'Aktive Mobilität, Kraft, Balance und sicheres Aufstehen im Alltag.',
+    p: 'Aktive Beweglichkeit statt nur passivem Dehnen – Bewegungsqualität vor Ego, Stufen C → B → A steigern.'
+  });
 
   function tkdKickEntry(term) {
     let t = canonicalTerm(term);
@@ -582,7 +603,8 @@ function escapeAttr(s) { return escapeHtml(s).replace(/"/g, '&quot;'); }
 
     let back = document.getElementById('glossaryBack');
     document.getElementById('glossTitle').textContent = raw;
-    document.getElementById('glossSub').textContent = 'Kontext: ' + (entry.ctx || ctxHint || '—');
+    const _ctxLabel = entry.ctx || ctxHint || '—';
+    document.getElementById('glossSub').textContent = 'Kontext: ' + (_ctxLabel === 'Weiteres' ? 'Kraft' : _ctxLabel);
     document.getElementById('glossT').textContent = entry.t || '—';
     const _mEl = document.getElementById('glossM');
     if (_mEl) {
@@ -596,7 +618,7 @@ function escapeAttr(s) { return escapeHtml(s).replace(/"/g, '&quot;'); }
         }
         const head = document.createElement('div');
         head.className = 'glossVariantsHead';
-        head.textContent = 'Varianten';
+        head.textContent = entry.variantsTitle || 'Varianten';
         _mEl.appendChild(head);
 
         const ul = document.createElement('ul');
@@ -702,7 +724,7 @@ function escapeAttr(s) { return escapeHtml(s).replace(/"/g, '&quot;'); }
   function navLabelFor(view) {
     if (view === 'tkd') return 'TKD';
     if (view === 'wc') return 'Wing Chun';
-    if (view === 'other') return 'Weiteres';
+    if (view === 'other') return 'Kraft';
     if (view === 'training') return 'Training';
     if (view === 'timer') return 'Timer';
     if (view === 'quiz') return 'Quiz';
@@ -1821,12 +1843,12 @@ function escapeAttr(s) { return escapeHtml(s).replace(/"/g, '&quot;'); }
       if (data.other.sonstiges.length) innerO += sectionCard('Sonstiges', '🧘', data.other.sonstiges.length, simpleList(data.other.sonstiges, 'Weiteres', '🧘'));
       if (data.other.kickboxen.length) innerO += sectionCard('Kickboxen', '🥊', data.other.kickboxen.length, simpleList(data.other.kickboxen, 'Weiteres', '🥊'));
       if (data.other.animals.length) innerO += sectionCard('Animal Movements', '🐾', data.other.animals.length, simpleList(data.other.animals, 'Weiteres', '🐾'));
-      if (data.other.note) innerO += sectionCard('Notiz (Weiteres)', '📝', 1, '<div class="summaryBox" style="border-style:solid">' + escapeHtml(data.other.note) + '</div>');
-      sections.push(sectionCard('Weiteres', '🏋️', otherCount, innerO));
+      if (data.other.note) innerO += sectionCard('Notiz (Kraft)', '📝', 1, '<div class="summaryBox" style="border-style:solid">' + escapeHtml(data.other.note) + '</div>');
+      sections.push(sectionCard('Kraft', '🏋️', otherCount, innerO));
     }
 
     if (!sections.length) {
-      sections.push('<div class="summaryBox">Noch keine Übungen ausgewählt. Gehe zu TKD / Wing Chun / Weiteres und wähle etwas aus.</div>');
+      sections.push('<div class="summaryBox">Noch keine Übungen ausgewählt. Gehe zu TKD / Wing Chun / Kraft und wähle etwas aus.</div>');
     }
 
     let host = document.getElementById('train-sections');
@@ -1887,7 +1909,7 @@ function escapeAttr(s) { return escapeHtml(s).replace(/"/g, '&quot;'); }
       if (data.wc.note) { lines.push('Notiz:'); lines.push(data.wc.note); lines.push(''); }
     }
     if (data.other.kraft.length || data.other.boxen.length || data.other.sonstiges.length || data.other.kickboxen.length || data.other.animals.length) {
-      lines.push('Weiteres:'); lines.push('');
+      lines.push('Kraft:'); lines.push('');
       if (data.other.kraft.length) addSimple('Krafttraining', data.other.kraft);
       if (data.other.boxen.length) addSimple('Boxen/Drills', data.other.boxen);
       if (data.other.sonstiges.length) addSimple('Sonstiges', data.other.sonstiges);
