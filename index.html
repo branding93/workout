@@ -39,7 +39,6 @@
             <h1>Martial Repertoire</h1>
             <span class="badge gray">✨ Heute</span>
           </div>
-          <div class="subtitle">Plane Taekwondo, Wing Chun und Ergänzungstraining.</div>
         </div>
       </div>
 
@@ -67,7 +66,7 @@
               data-menu-view="quiz">Quiz <span class="menuHint">10 Fragen</span></button>
           </div>
         </div>
-        <span id="selectedBadge" class="badge">📋 0 Auswahlen</span>
+        <span id="selectedBadge" class="badge" title="Ausgewählte Übungen">📋 0 aktiv</span>
         <button id="resetAllBtn" class="btn" type="button">↺ Reset</button>
       </div>
     </div>
@@ -137,13 +136,6 @@
               <h2>🥋 Taekwondo</h2>
               <span class="pill">Planungsseite</span>
             </div>
-            <p class="desc">Nutze die Suche, um schnell Inhalte zu finden. Varianten bei Hyongs sind separat auswählbar.
-            </p>
-
-            <div class="search">
-              <input id="tkd-searchInput" type="text" placeholder="Suchen (z.B. Tan-Gun, Kombination, Ap Chagui …)"
-                autocomplete="off" />
-            </div>
 
             <div class="sep"></div>
 
@@ -157,12 +149,10 @@
 
             <div id="tkd-tab-hyongs" class="tabPanel">
               <div id="tkd-hyongList" class="list" aria-live="polite"></div>
-              <div id="tkd-hyongEmpty" class="summaryBox hidden">Keine Hyongs passend zur Suche.</div>
             </div>
 
             <div id="tkd-tab-kombos" class="tabPanel hidden">
               <div id="tkd-comboList" class="list"></div>
-              <div id="tkd-comboEmpty" class="summaryBox hidden">Keine Kombinationen passend zur Suche.</div>
             </div>
 
             <div id="tkd-tab-ilbo" class="tabPanel hidden">
@@ -171,31 +161,17 @@
 
             <div id="tkd-tab-basics" class="tabPanel hidden">
               <div id="tkd-basicsList" class="list"></div>
-              <div id="tkd-basicsEmpty" class="summaryBox hidden">Keine Grundübungen passend zur Suche.</div>
             </div>
 
             <div id="tkd-tab-glossar" class="tabPanel hidden">
               <div id="tkd-glossarList" class="list"></div>
-              <div id="tkd-glossarEmpty" class="summaryBox hidden">Keine Glossar-Einträge passend zur Suche.</div>
             </div>
-
-            <div class="sep"></div>
-            <div class="title">📝 Notiz (TKD – optional)</div>
-            <input id="tkd-noteInput" type="text"
-              placeholder="z.B. Fokus: saubere Hüftrotation · Tempo: langsam→schnell · Atmung" style="width:100%" />
           </section>
 
           <section id="view-wc" class="view" aria-label="Wing Chun Planung">
             <div class="viewTitle">
               <h2>🥋 Wing Chun</h2>
               <span class="pill">Planungsseite</span>
-            </div>
-            <p class="desc">Nutze die Suche, um schnell Inhalte zu finden. Varianten bei Formen sind separat auswählbar.
-            </p>
-
-            <div class="search">
-              <input id="wc-searchInput" type="text" placeholder="Suchen (z.B. Siu Nim Tao, Pak Sao, Jing Gerk …)"
-                autocomplete="off" />
             </div>
 
             <div class="sep"></div>
@@ -211,54 +187,33 @@
 
             <div id="wc-tab-forms" class="tabPanel">
               <div id="wc-formList" class="list" aria-live="polite"></div>
-              <div id="wc-formEmpty" class="summaryBox hidden">Keine Formen passend zur Suche.</div>
             </div>
 
             <div id="wc-tab-grundlagen" class="tabPanel hidden">
               <div id="wc-grundlagenList" class="list"></div>
-              <div id="wc-grundlagenEmpty" class="summaryBox hidden">Keine Grundlagen passend zur Suche.</div>
             </div>
 
             <div id="wc-tab-armhand" class="tabPanel hidden">
               <div id="wc-armhandList" class="list"></div>
-              <div id="wc-armhandEmpty" class="summaryBox hidden">Keine Arm- &amp; Handtechniken passend zur Suche.
-              </div>
             </div>
 
             <div id="wc-tab-beine" class="tabPanel hidden">
               <div id="wc-beineList" class="list"></div>
-              <div id="wc-beineEmpty" class="summaryBox hidden">Keine Beintechniken passend zur Suche.</div>
             </div>
 
             <div id="wc-tab-weitere" class="tabPanel hidden">
               <div id="wc-weitereList" class="list"></div>
-              <div id="wc-weitereEmpty" class="summaryBox hidden">Keine weiteren Handtechniken passend zur Suche.</div>
             </div>
 
             <div id="wc-tab-weapon" class="tabPanel hidden">
               <div id="wc-weaponList" class="list"></div>
-              <div id="wc-weaponEmpty" class="summaryBox hidden">Keine Weapon-Self-Defence Inhalte passend zur Suche.
-              </div>
             </div>
-
-            <div class="sep"></div>
-            <div class="title">📝 Notiz (WC – optional)</div>
-            <input id="wc-noteInput" type="text"
-              placeholder="z.B. Fokus: Mittellinie · Struktur · Timing · Chi Sao Sensitivität" style="width:100%" />
           </section>
 
           <section id="view-other" class="view" aria-label="Kraft Planung">
             <div class="viewTitle">
               <h2>🏋️ Kraft – Ergänzungstraining</h2>
               <span class="pill">Planungsseite</span>
-            </div>
-            <p class="desc">Wähle Kraft-/Box-Übungen als Ergänzung. Diese werden zusätzlich gespeichert und im Training
-              angezeigt.</p>
-
-            <div class="search">
-              <input id="other-searchInput" type="text" placeholder="Suchen (z.B. Liegestütz, Jab-Cross, Plank …)"
-                autocomplete="off" />
-              <span class="hint">➕ Tipp: Ergänzung bleibt in der Trainings-Übersicht</span>
             </div>
 
             <div class="sep"></div>
@@ -273,33 +228,23 @@
 
             <div id="other-tab-kraft" class="tabPanel">
               <div id="other-kraftList" class="list"></div>
-              <div id="other-kraftEmpty" class="summaryBox hidden">Keine Kraftübungen passend zur Suche.</div>
             </div>
 
             <div id="other-tab-boxen" class="tabPanel hidden">
               <div id="other-boxenList" class="list"></div>
-              <div id="other-boxenEmpty" class="summaryBox hidden">Keine Box-/Drills passend zur Suche.</div>
             </div>
 
             <div id="other-tab-sonst" class="tabPanel hidden">
               <div id="other-sonstList" class="list"></div>
-              <div id="other-sonstEmpty" class="summaryBox hidden">Keine sonstigen Übungen passend zur Suche.</div>
             </div>
 
             <div id="other-tab-kickboxen" class="tabPanel hidden">
               <div id="other-kickboxenList" class="list"></div>
-              <div id="other-kickboxenEmpty" class="summaryBox hidden">Keine Kickbox-Übungen passend zur Suche.</div>
             </div>
 
             <div id="other-tab-animals" class="tabPanel hidden">
               <div id="other-animalsList" class="list"></div>
-              <div id="other-animalsEmpty" class="summaryBox hidden">Keine Animal Movements passend zur Suche.</div>
             </div>
-
-            <div class="sep"></div>
-            <div class="title">📝 Notiz (Kraft – optional)</div>
-            <input id="other-noteInput" type="text"
-              placeholder="z.B. Fokus: saubere Wiederholungen · stabile Struktur · ruhige Atmung" style="width:100%" />
           </section>
 
           <section id="view-training" class="view" aria-label="Training Übersicht">
@@ -307,10 +252,8 @@
               <h2>📋 Training – Session-Übersicht</h2>
               <span class="pill">Übersicht</span>
               <span class="badge gray">📅 Datum: <span id="train-dateNow"></span></span>
-              <span class="badge">✨ <span id="train-selectedCount"></span> Auswahlen</span>
+              <span class="badge">✨ <span id="train-selectedCount"></span> aktiv</span>
             </div>
-            <p class="desc">Markiere Übungen als „abgeschlossen“. Fortschritt bleibt gespeichert. Timer ist separat auf
-              der Timer-Seite.</p>
 
             <div class="row" style="margin-top:10px;">
               <button id="train-copyBtn" class="btn" type="button">⎘ Kopieren</button>
@@ -324,7 +267,6 @@
               <div class="progressMeta">
                 <div>
                   <div class="title">✅ Fortschritt</div>
-                  <div class="desc tight">Erledigt/Gesamt über alle angezeigten Übungen.</div>
                 </div>
                 <div class="row">
                   <span class="pill" id="train-progressText">0 / 0 erledigt</span>
@@ -355,7 +297,6 @@
               <h2>⏱️ Timer – Intervall-Modus (generell)</h2>
               <span class="pill">Timer</span>
             </div>
-            <p class="desc">Allgemeiner Intervall-Timer (Work/Pause/Intervalle).</p>
 
             <div class="sep"></div>
 
@@ -421,15 +362,6 @@
                     <span id="shadowbox-targetMarker" class="shadowboxTargetMarker" aria-hidden="true"></span>
                   </div>
                 </div>
-                <span class="desc">Tipp: 60/30 Technik · 40/20 Kondition · 90/30 Chi Sao</span>
-              </div>
-
-              <div class="sep"></div>
-
-              <div class="summaryBox">
-                <div style="font-weight:1000;margin-bottom:6px">⚙️ Hinweis</div>
-                <div>Wenn du die Werte änderst, werden die Settings gespeichert. Der Timer läuft unabhängig von der
-                  gewählten Hauptseite.</div>
               </div>
             </div>
           </section>
@@ -468,8 +400,6 @@
                 </div>
                 <div class="sep" style="margin:12px 0"></div>
                 <div class="title">2) Start</div>
-                <p class="desc" style="margin-top:6px">Hinweis: Fragen sind Multiple Choice oder Lückentext (ein Wort
-                  ergänzen). Antworten immer aus vier Optionen wählen.</p>
                 <div class="row" style="margin-top:10px">
                   <button id="quiz-start" class="btn primary" type="button" disabled>Start Quiz</button>
                 </div>
@@ -502,7 +432,6 @@
       <div class="card">
         <div class="pad">
           <h2>Übersicht</h2>
-          <p class="desc">Schnellcheck – was ist aktuell ausgewählt?</p>
           <div class="sep"></div>
 
           <div class="kpi">
@@ -531,18 +460,6 @@
               <div id="kpi-all" class="kpiVal">0</div>
             </div>
           </div>
-
-          <div class="sep"></div>
-
-          <div class="summaryBox">
-            <div style="font-weight:1000;margin-bottom:6px">👆 Navigation + Swipe</div>
-            <div>Wechsle oben zwischen TKD | Wing Chun | Kraft | Training | Timer. Du kannst zusätzlich horizontal
-              wischen (Touch/Trackpad) zwischen den 5 Hauptseiten.</div>
-          </div>
-
-          <div class="sep"></div>
-
-          <div class="footer">Speichert automatisch im Browser (LocalStorage). Kein Login, keine Cloud.</div>
         </div>
       </div>
     </div>

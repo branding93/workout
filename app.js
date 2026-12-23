@@ -1121,7 +1121,7 @@ function escapeAttr(s) { return escapeHtml(s).replace(/"/g, '&quot;'); }
   function setBadge() {
     let counts = countSelectedAll();
     let total = counts.all; let _changed = (_lastBadgeTotal !== null && total !== _lastBadgeTotal);
-    document.getElementById('selectedBadge').textContent = '📋 ' + total + ' Auswahl' + (total === 1 ? '' : 'en');
+    document.getElementById('selectedBadge').textContent = '📋 ' + total + ' aktiv';
     document.getElementById('kpi-tkd').textContent = String(counts.tkd);
     document.getElementById('kpi-wc').textContent = String(counts.wc);
     document.getElementById('kpi-other').textContent = String(counts.other);
@@ -1138,7 +1138,7 @@ function escapeAttr(s) { return escapeHtml(s).replace(/"/g, '&quot;'); }
       document.getElementById('tkd-tab-' + k).classList.toggle('hidden', k !== name);
     });
     if (name === 'glossar') {
-      try { window.tkdRenderGlossar((document.getElementById('tkd-searchInput') || {}).value || ''); } catch(e){}
+      try { window.tkdRenderGlossar(''); } catch(e){}
     }
   }
   Array.prototype.slice.call(document.querySelectorAll('[data-tkd-tab]')).forEach(function (btn) {
@@ -1197,7 +1197,7 @@ function escapeAttr(s) { return escapeHtml(s).replace(/"/g, '&quot;'); }
           ev.stopPropagation();
           sel.variations[v] = !sel.variations[v];
           save();
-          tkdRenderHyongs(document.getElementById('tkd-searchInput').value);
+          tkdRenderHyongs('');
           setBadge();
         });
         chips.appendChild(c);
@@ -1211,7 +1211,7 @@ function escapeAttr(s) { return escapeHtml(s).replace(/"/g, '&quot;'); }
           else if (act === 'allOff') TKD_VARIATIONS.forEach(function (v) { sel.variations[v] = false; });
           else TKD_VARIATIONS.forEach(function (v) { sel.variations[v] = true; });
           save();
-          tkdRenderHyongs(document.getElementById('tkd-searchInput').value);
+          tkdRenderHyongs('');
           setBadge();
         }
       });
@@ -1219,7 +1219,8 @@ function escapeAttr(s) { return escapeHtml(s).replace(/"/g, '&quot;'); }
       host.appendChild(el);
     });
 
-    document.getElementById('tkd-hyongEmpty').classList.toggle('hidden', shown !== 0);
+    let hyongEmpty = document.getElementById('tkd-hyongEmpty');
+    if (hyongEmpty) hyongEmpty.classList.toggle('hidden', shown !== 0);
   }
 
   function tkdRenderCombos(filter) {
@@ -1248,7 +1249,8 @@ function escapeAttr(s) { return escapeHtml(s).replace(/"/g, '&quot;'); }
       host.appendChild(el);
     });
 
-    document.getElementById('tkd-comboEmpty').classList.toggle('hidden', shown !== 0);
+    let comboEmpty = document.getElementById('tkd-comboEmpty');
+    if (comboEmpty) comboEmpty.classList.toggle('hidden', shown !== 0);
   }
 
 
@@ -1433,8 +1435,8 @@ function escapeAttr(s) { return escapeHtml(s).replace(/"/g, '&quot;'); }
         if (gact === 'all') {
           items.forEach(function (i) { state.tkd.basics[i] = true; });
           save();
-          tkdRenderBasics(document.getElementById('tkd-searchInput').value);
-          tkdRenderGlossar(document.getElementById('tkd-searchInput').value);
+          tkdRenderBasics('');
+          tkdRenderGlossar('');
           setBadge();
         }
 
@@ -1497,8 +1499,8 @@ function escapeAttr(s) { return escapeHtml(s).replace(/"/g, '&quot;'); }
         if (gact === 'none') {
           items.forEach(function (i) { state.tkd.basics[i] = false; });
           save();
-          tkdRenderBasics(document.getElementById('tkd-searchInput').value);
-          tkdRenderGlossar(document.getElementById('tkd-searchInput').value);
+          tkdRenderBasics('');
+          tkdRenderGlossar('');
           setBadge();
         }
       });
@@ -1506,7 +1508,8 @@ function escapeAttr(s) { return escapeHtml(s).replace(/"/g, '&quot;'); }
       host.appendChild(el);
     });
 
-    document.getElementById('tkd-basicsEmpty').classList.toggle('hidden', anyShown);
+    let basicsEmpty = document.getElementById('tkd-basicsEmpty');
+    if (basicsEmpty) basicsEmpty.classList.toggle('hidden', anyShown);
   }
 
   // ========= WC Tabs =========
@@ -1575,7 +1578,7 @@ function escapeAttr(s) { return escapeHtml(s).replace(/"/g, '&quot;'); }
           ev.stopPropagation();
           sel.variations[v] = !sel.variations[v];
           save();
-          wcRenderForms(document.getElementById('wc-searchInput').value);
+          wcRenderForms('');
           setBadge();
         });
         chips.appendChild(c);
@@ -1589,7 +1592,7 @@ function escapeAttr(s) { return escapeHtml(s).replace(/"/g, '&quot;'); }
           else if (act === 'allOff') WC_VARIATIONS.forEach(function (v) { sel.variations[v] = false; });
           else WC_VARIATIONS.forEach(function (v) { sel.variations[v] = true; });
           save();
-          wcRenderForms(document.getElementById('wc-searchInput').value);
+          wcRenderForms('');
           setBadge();
         }
       });
@@ -1597,7 +1600,8 @@ function escapeAttr(s) { return escapeHtml(s).replace(/"/g, '&quot;'); }
       host.appendChild(el);
     });
 
-    document.getElementById('wc-formEmpty').classList.toggle('hidden', shown !== 0);
+    let formEmpty = document.getElementById('wc-formEmpty');
+    if (formEmpty) formEmpty.classList.toggle('hidden', shown !== 0);
   }
 
   function wcRenderCheckboxList(hostId, emptyId, items, stateMap, filter, icon, defaultSmall) {
@@ -2483,12 +2487,6 @@ function escapeAttr(s) { return escapeHtml(s).replace(/"/g, '&quot;'); }
     state = makeInitialState();
     save();
     saveDoneMap({});
-    document.getElementById('tkd-noteInput').value = '';
-    document.getElementById('wc-noteInput').value = '';
-    document.getElementById('other-noteInput').value = '';
-    document.getElementById('tkd-searchInput').value = '';
-    document.getElementById('wc-searchInput').value = '';
-    document.getElementById('other-searchInput').value = '';
     rerenderAll();
     toast('↺ Alles zurückgesetzt');
     if (currentView === 'training') renderTraining();
@@ -2508,38 +2506,6 @@ function escapeAttr(s) { return escapeHtml(s).replace(/"/g, '&quot;'); }
 
   // ========= Init =========
   let state = safeLoad();
-
-  document.getElementById('tkd-noteInput').value = state.tkd.note || '';
-  document.getElementById('tkd-noteInput').addEventListener('input', function () { state.tkd.note = this.value; save(); });
-  document.getElementById('wc-noteInput').value = state.wc.note || '';
-  document.getElementById('wc-noteInput').addEventListener('input', function () { state.wc.note = this.value; save(); });
-  document.getElementById('other-noteInput').value = state.other.note || '';
-  document.getElementById('other-noteInput').addEventListener('input', function () { state.other.note = this.value; save(); });
-
-  document.getElementById('tkd-searchInput').addEventListener('input', function () {
-    let q = this.value;
-    tkdRenderHyongs(q);
-    tkdRenderCombos(q);
-    tkdRenderBasics(q);
-    window.tkdRenderGlossar(q);
-  });
-  document.getElementById('wc-searchInput').addEventListener('input', function () {
-    let q = this.value;
-    wcRenderForms(q);
-    wcRenderCheckboxList('wc-grundlagenList', 'wc-grundlagenEmpty', GRUNDLAGEN, state.wc.grundlagen, q, '🧱', 'Grundlagen');
-    wcRenderCheckboxList('wc-armhandList', 'wc-armhandEmpty', ARM_HAND, state.wc.armhand, q, '🤲', 'Technik');
-    wcRenderCheckboxList('wc-beineList', 'wc-beineEmpty', BEINE, state.wc.beine, q, '👣', 'Bein');
-    wcRenderCheckboxList('wc-weitereList', 'wc-weitereEmpty', WEITERE_HAND, state.wc.weitere, q, '🧩', 'Hand');
-    wcRenderCheckboxList('wc-weaponList', 'wc-weaponEmpty', WEAPON, state.wc.weapon, q, '🛡️', 'Weapon');
-  });
-  document.getElementById('other-searchInput').addEventListener('input', function () {
-    let q = this.value;
-    otherRenderList('other-kraftList', 'other-kraftEmpty', OTHER_KRAFT, state.other.kraft, q, '🏋️', 'Kraft');
-    otherRenderList('other-boxenList', 'other-boxenEmpty', OTHER_BOXEN, state.other.boxen, q, '🥊', 'Boxen');
-    otherRenderList('other-sonstList', 'other-sonstEmpty', OTHER_SONST, state.other.sonstiges, q, '🧘', 'Sonstiges');
-    otherRenderList('other-kickboxenList', 'other-kickboxenEmpty', OTHER_KICKBOXEN, state.other.kickboxen, q, '🥊', 'Kickboxen');
-    otherRenderList('other-animalsList', 'other-animalsEmpty', OTHER_ANIMALS, state.other.animals, q, '🐾', 'Animal');
-  });
 
   document.getElementById('train-copyBtn').addEventListener('click', copyTrainingText);
   document.getElementById('train-motivationBtn').addEventListener('click', function () {
@@ -2591,27 +2557,24 @@ function escapeAttr(s) { return escapeHtml(s).replace(/"/g, '&quot;'); }
   })();
 
   function rerenderAll() {
-    let tq = document.getElementById('tkd-searchInput').value;
-    tkdRenderHyongs(tq);
-    tkdRenderCombos(tq);
+    tkdRenderHyongs('');
+    tkdRenderCombos('');
     tkdRenderIlbo();
-    tkdRenderBasics(tq);
-      window.tkdRenderGlossar(tq);
+    tkdRenderBasics('');
+    window.tkdRenderGlossar('');
 
-    let wq = document.getElementById('wc-searchInput').value;
-    wcRenderForms(wq);
-    wcRenderCheckboxList('wc-grundlagenList', 'wc-grundlagenEmpty', GRUNDLAGEN, state.wc.grundlagen, wq, '🧱', 'Grundlagen');
-    wcRenderCheckboxList('wc-armhandList', 'wc-armhandEmpty', ARM_HAND, state.wc.armhand, wq, '🤲', 'Technik');
-    wcRenderCheckboxList('wc-beineList', 'wc-beineEmpty', BEINE, state.wc.beine, wq, '👣', 'Bein');
-    wcRenderCheckboxList('wc-weitereList', 'wc-weitereEmpty', WEITERE_HAND, state.wc.weitere, wq, '🧩', 'Hand');
-    wcRenderCheckboxList('wc-weaponList', 'wc-weaponEmpty', WEAPON, state.wc.weapon, wq, '🛡️', 'Weapon');
+    wcRenderForms('');
+    wcRenderCheckboxList('wc-grundlagenList', 'wc-grundlagenEmpty', GRUNDLAGEN, state.wc.grundlagen, '', '🧱', 'Grundlagen');
+    wcRenderCheckboxList('wc-armhandList', 'wc-armhandEmpty', ARM_HAND, state.wc.armhand, '', '🤲', 'Technik');
+    wcRenderCheckboxList('wc-beineList', 'wc-beineEmpty', BEINE, state.wc.beine, '', '👣', 'Bein');
+    wcRenderCheckboxList('wc-weitereList', 'wc-weitereEmpty', WEITERE_HAND, state.wc.weitere, '', '🧩', 'Hand');
+    wcRenderCheckboxList('wc-weaponList', 'wc-weaponEmpty', WEAPON, state.wc.weapon, '', '🛡️', 'Weapon');
 
-    let oq = document.getElementById('other-searchInput').value;
-    otherRenderList('other-kraftList', 'other-kraftEmpty', OTHER_KRAFT, state.other.kraft, oq, '🏋️', 'Kraft');
-    otherRenderList('other-boxenList', 'other-boxenEmpty', OTHER_BOXEN, state.other.boxen, oq, '🥊', 'Boxen');
-    otherRenderList('other-sonstList', 'other-sonstEmpty', OTHER_SONST, state.other.sonstiges, oq, '🧘', 'Sonstiges');
-    otherRenderList('other-kickboxenList', 'other-kickboxenEmpty', OTHER_KICKBOXEN, state.other.kickboxen, oq, '🥊', 'Kickboxen');
-    otherRenderList('other-animalsList', 'other-animalsEmpty', OTHER_ANIMALS, state.other.animals, oq, '🐾', 'Animal');
+    otherRenderList('other-kraftList', 'other-kraftEmpty', OTHER_KRAFT, state.other.kraft, '', '🏋️', 'Kraft');
+    otherRenderList('other-boxenList', 'other-boxenEmpty', OTHER_BOXEN, state.other.boxen, '', '🥊', 'Boxen');
+    otherRenderList('other-sonstList', 'other-sonstEmpty', OTHER_SONST, state.other.sonstiges, '', '🧘', 'Sonstiges');
+    otherRenderList('other-kickboxenList', 'other-kickboxenEmpty', OTHER_KICKBOXEN, state.other.kickboxen, '', '🥊', 'Kickboxen');
+    otherRenderList('other-animalsList', 'other-animalsEmpty', OTHER_ANIMALS, state.other.animals, '', '🐾', 'Animal');
 
     document.getElementById('train-dateNow').textContent = prettyDateDE(new Date());
     setBadge();

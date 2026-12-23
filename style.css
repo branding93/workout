@@ -1609,3 +1609,43 @@ details.miniCard > .v{
   .shadowboxTargetMarker.sb-zone-unten{ top:84px; }
   .shadowboxTargetMarker.sb-zone-bein{ top:121px; }
 }
+
+/* ===== Header Actions: kompakt & ohne Umbruch auf Mobilgeräten ===== */
+.header .actions{
+  flex-wrap: nowrap;
+}
+.header .actions .menuBtn,
+#selectedBadge,
+#resetAllBtn{
+  white-space: nowrap;
+  flex: 0 0 auto;
+}
+@media (max-width:520px){
+  .header .actions{
+    width: 100%;
+    gap: 6px;
+  }
+  .header .actions .menuWrap{
+    min-width: 0;
+    flex: 0 1 auto;
+  }
+  .header .actions .menuBtn{
+    gap: 6px;
+    padding: 8px 10px;
+    font-size: 12px;
+  }
+  .header .actions .menuCurrent{
+    padding: 2px 7px;
+  }
+  #selectedBadge{
+    gap: 5px;
+    padding: 7px 9px;
+    font-size: 12px;
+  }
+  #resetAllBtn{
+    padding: 8px 10px;
+    font-size: 12px;
+    margin-left: auto;
+  }
+}
+
