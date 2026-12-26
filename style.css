@@ -1367,11 +1367,15 @@
 
 /* ===== Glossary: Audio im Info-Popup ===== */
 .glossAudioWrap{
-  margin: 0 0 10px;
+  margin: 14px 0 0;
 }
 .glossAudioWrap audio{
+  display: block;
   width: 100%;
   max-width: 520px;
+}
+.glossAudioWrap:not([style*="display:none"]):not([style*="display: none"]) + .glossMedia{
+  margin-top: 10px;
 }
 
 

@@ -48,8 +48,8 @@ Die App ist eine clientseitige Web-App (Vanilla HTML/CSS/JS) zur Unterstützung 
 **Hinweis PWA-Hooks:** `index.html` bindet `manifest.json` und `app.js` registriert `sw.js` bedingt unter `http:`/`https:`. Beide Dateien sind aktuell nicht im Repository enthalten (siehe [specs/features/persistence.md](./specs/features/persistence.md)).
 
 ## 4. Popup-System (`#glossaryBack`)
-- Bedingtes Audio (`#glossAudioWrap` / `#glossAudio`, sichtbar erst nach `loadedmetadata`)
 - 6 Accordion-Sektionen (`<details class="miniCard">`, Sektionen 1–2 initial offen)
+- Bedingtes Audio direkt über dem Bild (`#glossAudioWrap` / `#glossAudio`, sichtbar erst nach `loadedmetadata`)
 - Bild am Ende des Modals (`#glossImg`, Fallback `./pics/default.png`)
 
 ## 5. Audio- & Bild-Konzept
