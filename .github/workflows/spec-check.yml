@@ -1,0 +1,168 @@
+name: Spec-Driven Development Check
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, edited, labeled, unlabeled]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  spec-integrity:
+    name: Spec & Invariant Integrity
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Verify SDD core files and internal spec links
+        run: |
+          python3 - <<'EOF'
+          import os, re, sys
+
+          required = [
+              "AGENTS.md",
+              "ARCHITECTURE.md",
+              "specs/REQUIREMENTS.md",
+              "specs/changes/TEMPLATE.md",
+          ]
+          missing = [p for p in required if not os.path.isfile(p)]
+          if missing:
+              print("ERROR: Missing required SDD files:", ", ".join(missing))
+              sys.exit(1)
+
+          md_files = ["specs/REQUIREMENTS.md", "AGENTS.md", "ARCHITECTURE.md"]
+          for root, _, files in os.walk("specs"):
+              for fn in sorted(files):
+                  if fn.endswith(".md"):
+                      path = os.path.join(root, fn)
+                      if path not in md_files:
+                          md_files.append(path)
+
+          link_re = re.compile(r'\[[^\]]+\]\(([^)#]+)(?:#[^)]*)?\)')
+          broken = []
+          for md in md_files:
+              with open(md, "r", encoding="utf-8") as f:
+                  content = f.read()
+              base_dir = os.path.dirname(md) or "."
+              for target in link_re.findall(content):
+                  if target.startswith(("http://", "https://", "mailto:")):
+                      continue
+                  if target.startswith("/"):
+                      # Skip descriptive pseudo-paths like /pics/*
+                      continue
+                  resolved = os.path.normpath(os.path.join(base_dir, target))
+                  if not os.path.exists(resolved):
+                      broken.append(f"{md} -> {target} (resolved: {resolved})")
+
+          if broken:
+              print("ERROR: Broken relative links found in specs/docs:")
+              for b in broken:
+                  print("  -", b)
+              sys.exit(1)
+
+          print(f"OK: Verified {len(md_files)} documentation/spec files with 0 broken links.")
+          EOF
+
+      - name: Verify quiz.js dataset invariants (REQ-QUIZ-01)
+        run: |
+          node - <<'EOF'
+          const fs = require('fs');
+          const vm = require('vm');
+          const sandbox = { window: {} };
+          vm.runInNewContext(fs.readFileSync('quiz.js', 'utf8'), sandbox);
+          const banks = sandbox.window.QUIZ_BANKS;
+          if (!banks || typeof banks !== 'object') {
+            console.error('ERROR: window.QUIZ_BANKS missing in quiz.js');
+            process.exit(1);
+          }
+          const errors = [];
+          for (const [key, list] of Object.entries(banks)) {
+            if (!Array.isArray(list) || list.length < 10) {
+              errors.push(`Bank "${key}" must contain at least 10 questions.`);
+              continue;
+            }
+            const seenQ = new Set();
+            list.forEach((item, idx) => {
+              const q = String(item?.q || '').trim();
+              if (!q) errors.push(`${key}[${idx}]: empty question text`);
+              if (seenQ.has(q)) errors.push(`${key}[${idx}]: duplicate question text "${q}"`);
+              seenQ.add(q);
+              if (!Array.isArray(item.options) || item.options.length !== 4) {
+                errors.push(`${key}[${idx}]: expected exactly 4 options`);
+              } else if (new Set(item.options.map(o => String(o).trim())).size !== 4) {
+                errors.push(`${key}[${idx}]: duplicate options detected`);
+              }
+              if (![0, 1, 2, 3].includes(item.a)) {
+                errors.push(`${key}[${idx}]: answer index "a" out of range (${item.a})`);
+              }
+            });
+          }
+          if (errors.length) {
+            console.error('ERROR: quiz.js invariant check failed:\n' + errors.slice(0, 20).join('\n'));
+            process.exit(1);
+          }
+          const total = Object.values(banks).reduce((s, a) => s + a.length, 0);
+          console.log(`OK: Verified ${Object.keys(banks).length} quiz banks (${total} questions).`);
+          EOF
+
+  pr-spec-gate:
+    name: PR Spec Update Gate
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository with history
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Ensure app changes include spec updates (unless exempted)
+        env:
+          BASE_REF: ${{ github.base_ref }}
+          PR_TITLE: ${{ github.event.pull_request.title }}
+          PR_BODY: ${{ github.event.pull_request.body }}
+          PR_LABELS: ${{ join(github.event.pull_request.labels.*.name, ',') }}
+        run: |
+          python3 - <<'EOF'
+          import os, subprocess, sys
+
+          base_ref = os.environ["BASE_REF"]
+          diff_out = subprocess.check_output(
+              ["git", "diff", "--name-only", f"origin/{base_ref}...HEAD"],
+              text=True,
+          )
+          changed = [line.strip() for line in diff_out.splitlines() if line.strip()]
+
+          app_files = {"index.html", "style.css", "data.js", "quiz.js", "app.js"}
+          touched_app = sorted(f for f in changed if f in app_files)
+          touched_specs = sorted(f for f in changed if f.startswith("specs/"))
+
+          if not touched_app:
+              print("OK: No core application files modified.")
+              sys.exit(0)
+
+          if touched_specs:
+              print("OK: App changes accompanied by spec updates:")
+              for f in touched_specs:
+                  print("  -", f)
+              sys.exit(0)
+
+          labels = {l.strip().lower() for l in os.environ.get("PR_LABELS", "").split(",") if l.strip()}
+          text = (os.environ.get("PR_TITLE", "") + "\n" + os.environ.get("PR_BODY", "")).lower()
+
+          if "no-spec-needed" in labels or "[no-spec]" in text or "no-spec-needed" in text:
+              print("OK: Spec update explicitly skipped via no-spec-needed / [no-spec].")
+              sys.exit(0)
+
+          print("ERROR: Core application files changed without updating any file under specs/:")
+          for f in touched_app:
+              print("  -", f)
+          print("")
+          print("Spec-Driven Development erfordert:")
+          print("  1. Betroffene Datei(en) unter specs/features/ (oder specs/changes/) aktualisieren, ODER")
+          print("  2. Bei rein redaktionellen/visuellen Tweaks das Label 'no-spec-needed' setzen")
+          print("     bzw. '[no-spec]' im PR-Titel oder in der PR-Beschreibung angeben.")
+          sys.exit(1)
+          EOF

@@ -1,56 +1,79 @@
 # Martial Repertoire App – Architektur & Dokumentation
 
+> **Rolle dieses Dokuments:** Beschreibt das technische **Wie** (Struktur, Invarianten, Datenfluss, DOM-IDs).
+> Fachliche Anforderungen & Akzeptanzkriterien (**Was**) liegen in [specs/REQUIREMENTS.md](./specs/REQUIREMENTS.md) und `specs/features/*.md`.
+> Verbindliche Arbeitsregeln für Änderungen stehen in [AGENTS.md](./AGENTS.md).
+
 ## 1. Ziel & Zweck der App
-Die App ist eine webbasierte Progressive Web App (PWA) zur Unterstützung von Training und Lernen im Bereich Martial Arts (Taekwondo & Wing Chun).
+Die App ist eine clientseitige Web-App (Vanilla HTML/CSS/JS) zur Unterstützung von Training und Lernen im Bereich Martial Arts (Taekwondo, Wing Chun) sowie Kraft- und Ergänzungstraining.
 
 ### Hauptfunktionen
-- Anzeige von Techniken, Begriffen und Übungen
-- Popup mit Detailinformationen
-- Audio-Unterstützung (MP3)
-- Trainings-Timer
-- Quiz-System
+- Trainingsplanung für Taekwondo, Wing Chun und Kraft/Ergänzung
+- Session-Übersicht (`Training`) mit Abhak-Checkliste, Fortschrittsbalken, Export und Motivation
+- Glossar-Popup mit Detailinformationen, Bildern und optionalem MP3-Audio
+- Intervall-Timer (Signal- & Text-Audio-Modus inkl. Shadowboxing-Silhouette)
+- Quiz-System (4 Disziplinen, 700 Fragen in `quiz.js`, 10 eindeutige Zufallsfragen pro Durchlauf)
 
 ## 2. Architekturprinzipien
-- Trennung von HTML/CSS/JS
-- Keine Frameworks
-- PWA-fähig
-- Modular & erweiterbar
+- Trennung von HTML (`index.html`), CSS (`style.css`), Daten (`data.js`, `quiz.js`) und Logik (`app.js`)
+- Keine Frameworks, kein Build-Step
+- `file://`-kompatibel (keine verpflichtenden Netzwerk-Fetches für Kernfunktionen)
+- Modular & stabil erweiterbar (Spec-Driven Development)
 
-## 3. Ordnerstruktur
+## 3. Ordnerstruktur & Ladereihenfolge
+```text
 /
-├── index.html
-├── style.css
-├── app.js
-├── data.js
-├── quiz.js
-├── manifest.json
-├── sw.js
-├── /audio
-├── /pics
+├── AGENTS.md                 # Automatisch geladene KI-Regeln (SDD-Prozess & Leitplanken)
+├── ARCHITECTURE.md           # Technische Architektur & Invarianten (dieses Dokument)
+├── PROMPT_TEMPLATE.md        # Kompakte Vorlage für externe KI-Prompts
+├── index.html                # UI-Markup (6 Views + Glossar-Modal)
+├── style.css                 # Styling, Themes (tkd/wc/neutral) & Breakpoints
+├── data.js                   # Statische Trainings- & Glossardaten (keine Logik)
+├── quiz.js                   # Statische Quiz-Fragenbanken (window.QUIZ_BANKS, keine Logik)
+├── app.js                    # Gesamte Laufzeitlogik (Single-IIFE)
+├── /audio                    # MP3-Dateien für Glossar & Timer-Textmodus
+├── /pics                     # Erklärungsbilder + default.png Fallback
+├── /icons                    # App-Icons (192px, 512px, maskable)
+├── /specs                    # Fachliche Spezifikationen (Baseline + Change-Specs)
+│   ├── REQUIREMENTS.md
+│   ├── features/*.md
+│   └── changes/TEMPLATE.md
+├── /.agents/skills/          # Projekt-Skills (spec-driven-dev)
+└── /.github/                 # PR-Template & Spec-Check CI-Workflow
+```
 
-## 4. Popup-System
-- Bild (glossImg)
-- Audio (glossAudioWrap)
-- Accordion Sections
+**Skript-Ladereihenfolge in `index.html` (zwingend):**
+`data.js` → `quiz.js` → `app.js`
 
-## 5. Audio-Konzept
-termAudioUrl(term) → ./audio/<slug>.mp3
+**Hinweis PWA-Hooks:** `index.html` bindet `manifest.json` und `app.js` registriert `sw.js` bedingt unter `http:`/`https:`. Beide Dateien sind aktuell nicht im Repository enthalten (siehe [specs/features/persistence.md](./specs/features/persistence.md)).
 
-## 6. NEXT LEVEL
+## 4. Popup-System (`#glossaryBack`)
+- Bedingtes Audio (`#glossAudioWrap` / `#glossAudio`, sichtbar erst nach `loadedmetadata`)
+- 6 Accordion-Sektionen (`<details class="miniCard">`, Sektionen 1–2 initial offen)
+- Bild am Ende des Modals (`#glossImg`, Fallback `./pics/default.png`)
+
+## 5. Audio- & Bild-Konzept
+- Glossar-Audio: `termAudioUrl(term)` → `./audio/<slug>.mp3`
+- Glossar-Bild: `termImageUrl(term)` → `entry.img` → `TERM_IMAGES[canon]` → `./pics/<slug>.png` → `./pics/default.png`
+- Timer-Audio: Signal-Modus via WebAudio-Oszillator; Text-Modus via `./audio/<word>.mp3` (`Kick!`, `Go!`, `Hit!`, `Step!`, `Block!`)
+
+## 6. Komponenten & Datenfluss
 ### Komponenten
-- Popup, Timer, Quiz
-- Audio Engine, Timer Engine, Quiz Engine
+- Navigation & Views (`viewOrder = ['tkd', 'wc', 'other', 'training', 'timer', 'quiz']`)
+- Planungs-Module (TKD, Wing Chun, Kraft), Training-Übersicht, Popup, Timer, Quiz
+- Persistenz (`localStorage`: `martial-repertoire-html-v1`, `:done`, `:timer`)
 
 ### Datenfluss
-User → openGlossary → data → UI → Audio
+- Glossar: User (`.js-term`) → `openGlossary()` → `ensureGlossary()` / `data.js` → Modal-DOM → Bild & Audio
+- Planung: User-Interaktion → `state` → `save()` (`localStorage`) → KPI/Badge-Update → `renderTraining()`
 
 ## 7. Regeln
-- IDs nicht ändern
-- Struktur nicht umbauen
-- nur punktuelle Änderungen
+- Bestehende DOM-IDs und `localStorage`-Keys nicht ohne Migrationsplan in der Spec ändern
+- Struktur nicht ohne Auftrag umbauen (keine unaufgeforderten Refactorings)
+- Nur punktuelle, spec-konforme Änderungen (siehe [AGENTS.md](./AGENTS.md))
 
 ## 8. Fazit
-Single Source of Truth für KI Änderungen (Struktur, nichts kaputt machen, stabil erweitern)
+Single Source of Truth für technische Struktur & Invarianten – gemeinsam mit `specs/` (fachliches Verhalten) und `AGENTS.md` (Prozess) Basis für stabile, nachvollziehbare Erweiterungen.
 
 ## 9. Menüband / Navigation
 - Eine Liste (`.navRail`) mit sechs Einträgen, zwei Darstellungen:
@@ -63,9 +86,10 @@ Single Source of Truth für KI Änderungen (Struktur, nichts kaputt machen, stab
 - `showView()` setzt `data-theme` (`tkd` | `wc` | `neutral`) und scrollt nach oben.
 - Keine Navigationseinstellungen im `localStorage`; Swipe und Tastatur bleiben unverändert.
 
-## 10. Krafttraining-Gruppierung
+## 10. Krafttraining-Gruppierung & Migrationen
 - `OTHER_KRAFT` in `data.js` trägt pro Übung ein optionales Feld `g` (Körperbereich).
 - `otherRenderList()` zeigt beim Gruppenwechsel eine Zwischenüberschrift (`.listGroupTitle`).
 - Der Auswahlstatus bleibt eine flache Map (`state.other.kraft`) mit dem Übungsnamen als Schlüssel.
-- Umbenennung „Klimmzüge (optional)“ → „Klimmzüge“ wird in `safeLoad()` migriert.
-
+- Migrationen in `safeLoad()`:
+  - „Klimmzüge (optional)“ → „Klimmzüge“
+  - „Pistol Squat“ → „Kniebeuge“
