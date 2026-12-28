@@ -297,7 +297,9 @@ const TKD_SPARRING_GROUPS = [
         { t: 'Crab', d: 'Krabbe · Rückseitiger Vierfüßler · Becken hoch', i: '🦀' },
         { t: 'Horse', d: 'Pferd · Pferde-Stellung & Gangarten · Wurzel', i: '🐴' },
         { t: 'Duck', d: 'Ente · Tiefkauer-Gehgang · Hüfte tief & ruhig', i: '🦆' },
-        { t: 'Crocodile', d: 'Krokodil · Alligator-Crawl · Körper parallel', i: '🐊' }
+        { t: 'Crocodile', d: 'Krokodil · Alligator-Crawl · Körper parallel', i: '🐊' },
+        { t: 'Side Monkey Squat Twist', d: 'Affen-Flow · seitlicher Squat-Sprung & Surf-Rotation', i: '🦍' },
+        { t: 'Crawl Position Push-Up', d: 'Krabbel-Liegestütz · Knie-Rotation & Druckkraft', i: '🦎' }
       ];
       const OTHER_MOTIVATION = [
         'Stabiler Körper = bessere Technik.',
