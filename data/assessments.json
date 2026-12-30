@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-30T15:39:48.853Z",
+  "updatedAt": "2026-12-30T15:39:55.577Z",
   "items": {
     "Chon-Ji Hyong": {
       "level": 4,
@@ -13,6 +13,10 @@
     "Chung-Mu Hyong": {
       "level": 2,
       "updatedAt": "2026-12-30T15:39:48.853Z"
+    },
+    "Gwang-Gae Hyong": {
+      "level": 2,
+      "updatedAt": "2026-12-30T15:39:55.577Z"
     },
     "Hwa-Rang Hyong": {
       "level": 2,
