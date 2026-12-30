@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-30T15:41:18.291Z",
+  "updatedAt": "2026-12-30T15:41:27.213Z",
   "items": {
     "4 Kicks + 6 Kicks + 6 Kicks mit Sprung": {
       "level": 2,
@@ -45,6 +45,10 @@
     "Toi-Gye Hyong": {
       "level": 3,
       "updatedAt": "2026-12-30T15:39:15.117Z"
+    },
+    "Vierrichtungs-Handkante mit Block/Schlag/Kick": {
+      "level": 4,
+      "updatedAt": "2026-12-30T15:41:27.213Z"
     },
     "Vierrichtungsstoß 1-4": {
       "level": 4,
