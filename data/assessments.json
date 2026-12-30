@@ -1,10 +1,14 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-30T15:36:02.500Z",
+  "updatedAt": "2026-12-30T15:38:01.362Z",
   "items": {
     "Chon-Ji Hyong": {
       "level": 4,
       "updatedAt": "2026-12-30T15:36:02.500Z"
+    },
+    "Tan-Gun Hyong": {
+      "level": 4,
+      "updatedAt": "2026-12-30T15:38:01.362Z"
     }
   }
 }
