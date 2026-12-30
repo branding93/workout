@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-30T15:48:09.939Z",
+  "updatedAt": "2026-12-30T15:48:24.151Z",
   "items": {
     "15 Grundübungen": {
       "level": 4,
@@ -141,6 +141,10 @@
     "Rückwärts-Stellung (hugul seogi)": {
       "level": 4,
       "updatedAt": "2026-12-30T15:44:36.491Z"
+    },
+    "Scheren-Gaun": {
+      "level": 1,
+      "updatedAt": "2026-12-30T15:48:24.151Z"
     },
     "Sicherheitsstellung": {
       "level": 4,
