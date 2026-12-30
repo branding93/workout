@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-30T15:52:25.799Z",
+  "updatedAt": "2026-12-30T15:52:32.129Z",
   "items": {
     "15 Grundübungen": {
       "level": 4,
@@ -141,6 +141,10 @@
     "Klimmzüge": {
       "level": 4,
       "updatedAt": "2026-12-30T15:51:43.732Z"
+    },
+    "Kniebeuge": {
+      "level": 3,
+      "updatedAt": "2026-12-30T15:52:32.129Z"
     },
     "Kombination 1-14": {
       "level": 3,
