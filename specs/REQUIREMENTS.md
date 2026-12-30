@@ -31,6 +31,7 @@
 | Kraft & Ergänzung | `REQ-OTH` | [kraft-other.md](./features/kraft-other.md) | Gruppiertes Krafttraining, Boxen/Drills, Sonstiges, Kickboxen-Flows, Animal Movements |
 | Training-Übersicht | `REQ-TRN` | [training-overview.md](./features/training-overview.md) | Aktive Session-Liste, Abhak-Checkliste, Fortschrittsbalken, Clipboard-Export, Motivation |
 | Glossar-Popup & Medien | `REQ-GLO` | [glossary-audio.md](./features/glossary-audio.md) | Fachbegriff-Modal, Normalisierung/Lookup, 6 Accordion-Felder, Bilder & MP3-Audio |
+| Eigeneinschätzung & GitHub-Sync | `REQ-ASSESS` | [self-assessment.md](./features/self-assessment.md) | 4-Segment-Ring (Stufen 0–4) in Planungs-Ansichten, Popup-Accordion, GitHub Contents API Sync (`data/assessments.json`) |
 | Intervall-Timer | `REQ-TMR` | [timer.md](./features/timer.md) | Work/Pause/Intervalle, SVG-Ring, Signal- & Text-Audio-Modus, Shadowboxing-Silhouette |
 | Wissens-Quiz | `REQ-QUIZ` | [quiz.md](./features/quiz.md) | 4 Disziplinen (700 Fragen), 10 eindeutige Zufallsfragen, Sofort-Feedback & Auswertung |
 | Persistenz & PWA-Status | `REQ-PER` | [persistence.md](./features/persistence.md) | `localStorage`-Keys, State-Schema, Pruning, Migrationen, Reset-Grenzen, PWA-Stand |

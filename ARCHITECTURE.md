@@ -26,11 +26,12 @@ Die App ist eine clientseitige Web-App (Vanilla HTML/CSS/JS) zur Unterstützung 
 ├── AGENTS.md                 # Automatisch geladene KI-Regeln (SDD-Prozess & Leitplanken)
 ├── ARCHITECTURE.md           # Technische Architektur & Invarianten (dieses Dokument)
 ├── PROMPT_TEMPLATE.md        # Kompakte Vorlage für externe KI-Prompts
-├── index.html                # UI-Markup (6 Views + Glossar-Modal)
+├── index.html                # UI-Markup (6 Views + Glossar-Modal + GitHub-Sync-Modal)
 ├── style.css                 # Styling, Themes (tkd/wc/neutral) & Breakpoints
 ├── data.js                   # Statische Trainings- & Glossardaten (keine Logik)
 ├── quiz.js                   # Statische Quiz-Fragenbanken (window.QUIZ_BANKS, keine Logik)
 ├── app.js                    # Gesamte Laufzeitlogik (Single-IIFE)
+├── /data                     # Synchronisierbare Nutzerdaten (`assessments.json` für GitHub-Sync)
 ├── /audio                    # MP3-Dateien für Glossar & Timer-Textmodus
 ├── /pics                     # Erklärungsbilder + default.png Fallback
 ├── /icons                    # App-Icons (192px, 512px, maskable)
@@ -47,10 +48,12 @@ Die App ist eine clientseitige Web-App (Vanilla HTML/CSS/JS) zur Unterstützung 
 
 **Hinweis PWA-Hooks:** `index.html` bindet `manifest.json` und `app.js` registriert `sw.js` bedingt unter `http:`/`https:`. Beide Dateien sind aktuell nicht im Repository enthalten (siehe [specs/features/persistence.md](./specs/features/persistence.md)).
 
-## 4. Popup-System (`#glossaryBack`)
+## 4. Popup-System (`#glossaryBack` & `#ghSyncBack`)
+- Aufklappbare Eigeneinschätzung (`#glossAssessDetails`, initial zugeklappt) ganz oben über den Erklärungen: Stufen `0`–`4` (`#glossAssessPicker`) + Speichern (`#glossAssessSave`)
 - 6 Accordion-Sektionen (`<details class="miniCard">`, Sektionen 1–2 initial offen)
 - Bedingtes Audio direkt über dem Bild (`#glossAudioWrap` / `#glossAudio`, sichtbar erst nach `loadedmetadata`)
 - Bild am Ende des Modals (`#glossImg`, Fallback `./pics/default.png`)
+- GitHub-Sync-Einstellungs-Modal (`#ghSyncBack`, Auslöser `#ghSyncBtn` im Header) für lokalen PAT, Repo/Branch/Pfad und manuellen Sync
 
 ## 5. Audio- & Bild-Konzept
 - Glossar-Audio: `termAudioUrl(term)` → `./audio/<slug>.mp3`
@@ -60,12 +63,13 @@ Die App ist eine clientseitige Web-App (Vanilla HTML/CSS/JS) zur Unterstützung 
 ## 6. Komponenten & Datenfluss
 ### Komponenten
 - Navigation & Views (`viewOrder = ['tkd', 'wc', 'other', 'training', 'timer', 'quiz']`)
-- Planungs-Module (TKD, Wing Chun, Kraft), Training-Übersicht, Popup, Timer, Quiz
-- Persistenz (`localStorage`: `martial-repertoire-html-v1`, `:done`, `:timer`)
+- Planungs-Module (TKD, Wing Chun, Kraft inkl. 4-Segment-Ring am `ⓘ`-Button), Training-Übersicht, Popup, Timer, Quiz, GitHub-Sync
+- Persistenz (`localStorage`: `martial-repertoire-html-v1`, `:done`, `:timer`, `:assessments`, `:ghsync`)
 
 ### Datenfluss
 - Glossar: User (`.js-term`) → `openGlossary()` → `ensureGlossary()` / `data.js` → Modal-DOM → Bild & Audio
 - Planung: User-Interaktion → `state` → `save()` (`localStorage`) → KPI/Badge-Update → `renderTraining()`
+- Eigeneinschätzung & Sync: User (`#glossAssessSave`) → `setAssessmentLevel()` (`:assessments`) → `refreshAssessmentRings()` → optional `ghPushAssessments()` (GitHub Contents API `GET` → Per-Item-Merge nach `updatedAt` → `PUT` `data/assessments.json` auf `main`)
 
 ## 7. Regeln
 - Bestehende DOM-IDs und `localStorage`-Keys nicht ohne Migrationsplan in der Spec ändern

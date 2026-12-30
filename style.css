@@ -1620,6 +1620,7 @@ details.miniCard > .v{
 }
 .header .actions .menuBtn,
 #selectedBadge,
+#ghSyncBtn,
 #resetAllBtn{
   white-space: nowrap;
   flex: 0 0 auto;
@@ -1627,29 +1628,263 @@ details.miniCard > .v{
 @media (max-width:520px){
   .header .actions{
     width: 100%;
-    gap: 6px;
+    gap: 5px;
   }
   .header .actions .menuWrap{
     min-width: 0;
     flex: 0 1 auto;
   }
   .header .actions .menuBtn{
-    gap: 6px;
-    padding: 8px 10px;
+    gap: 5px;
+    padding: 8px 9px;
     font-size: 12px;
   }
   .header .actions .menuCurrent{
-    padding: 2px 7px;
+    padding: 2px 6px;
   }
   #selectedBadge{
-    gap: 5px;
-    padding: 7px 9px;
+    gap: 4px;
+    padding: 7px 8px;
     font-size: 12px;
   }
+  #ghSyncBtn{
+    padding: 7px 8px;
+    font-size: 12px;
+    gap: 4px;
+  }
+  #ghSyncBtn .ghSyncLabel{
+    display: none;
+  }
   #resetAllBtn{
-    padding: 8px 10px;
+    padding: 8px 9px;
     font-size: 12px;
     margin-left: auto;
   }
 }
+
+
+/* ===== Eigeneinschätzung (Stufen 0–4): 4-Segment-Ring am Info-Button ===== */
+.assessRingBtn{
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: #fff;
+  cursor: pointer;
+  flex: 0 0 auto;
+  vertical-align: middle;
+  box-shadow: 0 2px 8px rgba(2,6,23,.06);
+  transition: transform .15s ease, box-shadow .15s ease;
+}
+.assessRingBtn:hover{
+  transform: scale(1.06);
+  box-shadow: 0 4px 12px rgba(2,6,23,.12);
+}
+.assessRingBtn:focus-visible{
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+.termWrap .assessRingBtn{
+  transform: translateY(-2px);
+}
+.termWrap .assessRingBtn:hover{
+  transform: translateY(-2px) scale(1.06);
+}
+.assessRingSvg{
+  position: absolute;
+  inset: 0;
+  width: 24px;
+  height: 24px;
+  transform: rotate(-90deg);
+  pointer-events: none;
+}
+.assessRingGlyph{
+  position: relative;
+  z-index: 1;
+  font-size: 12px;
+  font-weight: 1000;
+  line-height: 1;
+  pointer-events: none;
+}
+
+/* Stufenfarben (0–4) */
+.lvl-0{ --lvl-color: #94a3b8; --lvl-bg: #f1f5f9; --lvl-border: #cbd5e1; --lvl-text: #475569; }
+.lvl-1{ --lvl-color: #ef4444; --lvl-bg: #fef2f2; --lvl-border: #fecaca; --lvl-text: #b91c1c; }
+.lvl-2{ --lvl-color: #f59e0b; --lvl-bg: #fffbeb; --lvl-border: #fde68a; --lvl-text: #b45309; }
+.lvl-3{ --lvl-color: #0284c7; --lvl-bg: #f0f9ff; --lvl-border: #bae6fd; --lvl-text: #0369a1; }
+.lvl-4{ --lvl-color: #10b981; --lvl-bg: #ecfdf5; --lvl-border: #a7f3d0; --lvl-text: #047857; }
+.assessRingBtn .assessRingGlyph{ color: var(--lvl-text, #334155); }
+.assessRingBtn.lvl-0 .assessRingGlyph{ color: #334155; }
+
+
+/* ===== Popup-Accordion: Eigeneinschätzung ===== */
+#glossaryBack .modal,
+#ghSyncBack .modal{
+  display: flex;
+  flex-direction: column;
+  max-height: 90vh;
+}
+#glossaryBack .modalBody,
+#ghSyncBack .modalBody{
+  overflow-y: auto;
+}
+.glossAssessCard{
+  margin-bottom: 10px;
+}
+.glossAssessHead{
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.glossAssessBadge{
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 9px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 900;
+  background: var(--lvl-bg, #f1f5f9);
+  border: 1px solid var(--lvl-border, #cbd5e1);
+  color: var(--lvl-text, #475569);
+}
+.glossAssessBody{
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.glossAssessPicker{
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 6px;
+}
+.assessOpt{
+  padding: 8px 4px;
+  border-radius: 12px;
+  border: 1px solid var(--lvl-border, #cbd5e1);
+  background: var(--lvl-bg, #f1f5f9);
+  color: var(--lvl-text, #475569);
+  font-weight: 1000;
+  font-size: 13px;
+  cursor: pointer;
+  transition: transform .14s ease, box-shadow .14s ease, background-color .14s ease, color .14s ease;
+}
+.assessOpt:hover{
+  transform: translateY(-1px);
+}
+.assessOpt.active{
+  background: var(--lvl-color, #0f172a);
+  border-color: var(--lvl-color, #0f172a);
+  color: #fff;
+  box-shadow: 0 6px 16px rgba(2,6,23,.16);
+}
+.assessOpt:focus-visible{
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+.glossAssessDesc{
+  font-size: 12.5px;
+  font-weight: 800;
+  color: #0f172a;
+  background: rgba(255,255,255,.85);
+  border: 1px solid rgba(15,23,42,.10);
+  border-radius: 12px;
+  padding: 8px 10px;
+}
+.glossAssessActions{
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.glossAssessSyncHint{
+  font-size: 12px;
+  color: var(--muted);
+  font-weight: 700;
+}
+
+
+/* ===== Header Sync-Button & GitHub-Sync-Modal ===== */
+.ghSyncBtn{
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.ghSyncDot{
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  flex: 0 0 auto;
+  background: #94a3b8;
+}
+.ghSyncDot.is-ok{ background: #10b981; }
+.ghSyncDot.is-busy{ background: #f59e0b; }
+.ghSyncDot.is-err{ background: #ef4444; }
+.ghSyncDot.is-local{ background: #94a3b8; }
+
+.ghSyncForm{
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.ghField{
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.ghLabel{
+  font-size: 12px;
+  font-weight: 900;
+  color: #0f172a;
+}
+.ghLabel code{
+  background: #f1f5f9;
+  border: 1px solid #e2e8f0;
+  border-radius: 6px;
+  padding: 1px 5px;
+  font-size: 11px;
+}
+.ghField input[type="text"],
+.ghField input[type="password"]{
+  width: 100%;
+  border: 1px solid rgba(15,23,42,.14);
+  background: rgba(255,255,255,.9);
+  border-radius: 14px;
+  padding: 10px 12px;
+  font-size: 13px;
+  outline: none;
+  color: var(--text);
+}
+.ghField input[type="password"]:focus,
+.ghField input[type="text"]:focus{
+  border-color: rgba(99,102,241,.45);
+  box-shadow: 0 0 0 4px var(--ring);
+}
+.ghHint{
+  font-size: 11.5px;
+  color: var(--muted);
+  line-height: 1.35;
+}
+.ghSyncStatus{
+  border-style: solid;
+  font-size: 12px;
+  font-weight: 800;
+}
+.ghSyncFoot{
+  justify-content: space-between;
+  align-items: center;
+}
+@media (prefers-reduced-motion: reduce){
+  .assessRingBtn,
+  .assessOpt{
+    transition: none;
+  }
+}
+
 

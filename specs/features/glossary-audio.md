@@ -21,11 +21,12 @@ Bietet ein zentrales Detail-Modal (`#glossaryBack`) für alle Fachbegriffe, Tech
 | `REQ-GLO-05` | **Bildauflösung am Modal-Ende mit Fallback:** `#glossImg` liegt unterhalb der 6 Accordion-Sektionen und löst die Bild-URL per `termImageUrl()` in folgender Priorität auf: (1) `entry.img`, (2) manuelles Mapping in `TERM_IMAGES[canon]` (Diagramm-URLs für die 10 Hyongs), (3) `./pics/<slug>.png`, (4) Fallback `DEFAULT_INFO_IMAGE` (`./pics/default.png`), auch über einen einmaligen `onerror`-Handler. |
 | `REQ-GLO-06` | **Bedingte Audio-Wiedergabe direkt über dem Bild:** `termAudioUrl(term)` bildet `./audio/<slug>.mp3`. `#glossAudioWrap` liegt im `#glossaryBack .modalBody` unterhalb der 6 Accordion-Sektionen (`.grid2`) und unmittelbar oberhalb von `.glossMedia` (`#glossImg`). Beim Öffnen wird `#glossAudio` zurückgesetzt und `#glossAudioWrap` ausgeblendet. Erst bei `loadedmetadata` wird `#glossAudioWrap` eingeblendet; bei `onerror` bleibt der Audio-Player ausgeblendet. |
 | `REQ-GLO-07` | **Sauberes Schließen & Audio-Stopp:** `closeGlossary()` pausiert und leert `#glossAudio`, blendet `#glossAudioWrap` aus und schließt `#glossaryBack` (entfernt `.show`, setzt `aria-hidden="true"`). Auslöser sind `#glossClose`, `#glossOk`, Klick auf das Backdrop (`#glossaryBack`) sowie die `Escape`-Taste. |
+| `REQ-GLO-08` | **Auf-/zuklappbare Eigeneinschätzung über den Erklärungen:** Direkt über `.grid2` (`1) Übersetzung`) liegt `#glossAssessDetails` (`<details class="miniCard glossAssessCard">`), beim Öffnen standardmäßig zugeklappt, mit aktuellem Stand in `#glossAssessBadge`, Stufenwahl `0`–`4` (`#glossAssessPicker`) und Speichern-Button (`#glossAssessSave`; Details siehe [self-assessment.md](./self-assessment.md)). |
 
 ---
 
 ## 3. Wichtige DOM-IDs & Assets
-- **DOM-IDs:** `#glossaryBack`, `#glossTitle`, `#glossSub`, `#glossAudioWrap`, `#glossAudio`, `#glossT`, `#glossM`, `#glossZ`, `#glossP`, `#glossF`, `#glossC`, `#glossImg`, `#glossClose`, `#glossOk`
+- **DOM-IDs:** `#glossaryBack`, `#glossTitle`, `#glossSub`, `#glossAssessDetails`, `#glossAssessBadge`, `#glossAssessPicker`, `#glossAssessDesc`, `#glossAssessSyncHint`, `#glossAssessSave`, `#glossAudioWrap`, `#glossAudio`, `#glossT`, `#glossM`, `#glossZ`, `#glossP`, `#glossF`, `#glossC`, `#glossImg`, `#glossClose`, `#glossOk`
 - **Assets:**
   - Bilder: `./pics/<slug>.png` + `./pics/default.png` (Fallback) sowie externe `.avif`-URLs in `TERM_IMAGES` für die 10 Hyongs
   - Audio: `./audio/<slug>.mp3` (z. B. `chon_ji_hyong.mp3` … `gwang_gae_hyong.mp3`)

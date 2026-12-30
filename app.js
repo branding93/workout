@@ -3,6 +3,8 @@
   const STORAGE_KEY = 'martial-repertoire-html-v1';
   const DONE_KEY = STORAGE_KEY + ':done';
   const TIMER_KEY = STORAGE_KEY + ':timer';
+  const ASSESS_KEY = STORAGE_KEY + ':assessments';
+  const GHSYNC_KEY = STORAGE_KEY + ':ghsync';
 
   function clamp(n, min, max) { return Math.max(min, Math.min(max, n)); }
   function prettyDateDE(d) {
@@ -599,11 +601,640 @@ function escapeAttr(s) { return escapeHtml(s).replace(/"/g, '&quot;'); }
     return entry;
   }
 
+  // ========= Eigeneinschätzung (Stufen 0–4) & GitHub-Sync =========
+  const ASSESS_LEVELS = [
+    { v: 0, label: 'Offen / Start', color: '#94a3b8' },
+    { v: 1, label: 'Kennengelernt (grober Ablauf)', color: '#ef4444' },
+    { v: 2, label: 'In Übung (noch unsicher/langsam)', color: '#f59e0b' },
+    { v: 3, label: 'Sicher (saubere Technik)', color: '#0284c7' },
+    { v: 4, label: 'Gemeistert (präzise & abrufbar)', color: '#10b981' }
+  ];
+  const ASSESS_MIGRATIONS = {
+    'Klimmzüge (optional)': 'Klimmzüge',
+    'Pistol Squat': 'Kniebeuge'
+  };
+  const GH_SYNC_DEFAULTS = {
+    repo: 'branding93/workout',
+    branch: 'main',
+    path: 'data/assessments.json',
+    token: ''
+  };
+
+  function assessLevelMeta(level) {
+    let idx = clamp(Math.round(Number(level) || 0), 0, 4);
+    return ASSESS_LEVELS[idx] || ASSESS_LEVELS[0];
+  }
+
+  function assessmentKeyFor(term) {
+    let raw = normTermKey(term);
+    if (!raw) return '';
+    let canon = canonicalTerm(raw) || raw;
+    return ASSESS_MIGRATIONS[canon] || canon;
+  }
+
+  function makeEmptyAssessmentStore() {
+    return { version: 1, updatedAt: null, items: {} };
+  }
+
+  function normalizeAssessmentStore(rawObj) {
+    let out = makeEmptyAssessmentStore();
+    if (!rawObj || typeof rawObj !== 'object') return out;
+    if (typeof rawObj.updatedAt === 'string' && rawObj.updatedAt) out.updatedAt = rawObj.updatedAt;
+    let srcItems = (rawObj.items && typeof rawObj.items === 'object') ? rawObj.items : {};
+    Object.keys(srcItems).forEach(function (k) {
+      let key = assessmentKeyFor(k);
+      if (!key) return;
+      let val = srcItems[k];
+      let lvl = 0;
+      let ts = null;
+      if (typeof val === 'number') {
+        lvl = clamp(Math.round(val), 0, 4);
+      } else if (val && typeof val === 'object') {
+        lvl = clamp(Math.round(Number(val.level) || 0), 0, 4);
+        if (typeof val.updatedAt === 'string' && val.updatedAt) ts = val.updatedAt;
+      } else {
+        return;
+      }
+      let prev = out.items[key];
+      let prevMs = prev && prev.updatedAt ? (Date.parse(prev.updatedAt) || 0) : -1;
+      let curMs = ts ? (Date.parse(ts) || 0) : 0;
+      if (!prev || curMs >= prevMs) {
+        out.items[key] = { level: lvl, updatedAt: ts };
+      }
+    });
+    return out;
+  }
+
+  function loadAssessments() {
+    try {
+      let raw = localStorage.getItem(ASSESS_KEY);
+      if (!raw) return makeEmptyAssessmentStore();
+      return normalizeAssessmentStore(safeParseJSON(raw, null));
+    } catch (e) {
+      return makeEmptyAssessmentStore();
+    }
+  }
+
+  function saveAssessments(store) {
+    try {
+      localStorage.setItem(ASSESS_KEY, JSON.stringify(store));
+    } catch (e) { }
+  }
+
+  let assessmentStore = loadAssessments();
+
+  function getAssessmentLevel(term) {
+    let key = assessmentKeyFor(term);
+    if (!key) return 0;
+    let entry = assessmentStore.items[key];
+    return entry ? clamp(Math.round(Number(entry.level) || 0), 0, 4) : 0;
+  }
+
+  function setAssessmentLevel(term, level) {
+    let key = assessmentKeyFor(term);
+    if (!key) return 0;
+    let lvl = clamp(Math.round(Number(level) || 0), 0, 4);
+    let now = new Date().toISOString();
+    assessmentStore.items[key] = { level: lvl, updatedAt: now };
+    assessmentStore.updatedAt = now;
+    saveAssessments(assessmentStore);
+    return lvl;
+  }
+
+  function buildAssessRingSVG(level) {
+    let m = assessLevelMeta(level);
+    let segs = '';
+    for (let i = 0; i < 4; i++) {
+      let filled = m.v > i;
+      let stroke = filled ? m.color : (m.v === 0 ? '#cbd5e1' : '#e2e8f0');
+      let width = filled ? '2.6' : (m.v === 0 ? '1.8' : '1.6');
+      segs += '<circle cx="12" cy="12" r="10" fill="none" stroke="' + stroke + '" stroke-width="' + width + '" stroke-dasharray="12 51" stroke-linecap="round" transform="rotate(' + (i * 90) + ' 12 12)"></circle>';
+    }
+    return '<svg class="assessRingSvg" viewBox="0 0 24 24" aria-hidden="true">' + segs + '</svg>';
+  }
+
+  function makeAssessRingButton(term, ctxHint) {
+    let key = assessmentKeyFor(term);
+    let lvl = getAssessmentLevel(key);
+    let m = assessLevelMeta(lvl);
+    let aria = 'Erklärung & Eigeneinschätzung: Stufe ' + m.v + ' von 4';
+    let tip = 'Eigeneinschätzung: Stufe ' + m.v + '/4 (' + m.label + ') – klicken zum Anpassen';
+    return (
+      '<button class="infoBtn assessRingBtn lvl-' + m.v + ' js-term" type="button"' +
+      ' aria-label="' + escapeAttr(aria) + '"' +
+      ' title="' + escapeAttr(tip) + '"' +
+      ' data-term="' + escapeAttr(term) + '"' +
+      ' data-ctx="' + escapeAttr(ctxHint || '') + '"' +
+      ' data-assess-key="' + escapeAttr(key) + '">' +
+      buildAssessRingSVG(m.v) +
+      '<span class="assessRingGlyph" aria-hidden="true">i</span>' +
+      '</button>'
+    );
+  }
+
+  function updateAssessRingButtonEl(btn, level) {
+    if (!btn) return;
+    let m = assessLevelMeta(level);
+    btn.classList.remove('lvl-0', 'lvl-1', 'lvl-2', 'lvl-3', 'lvl-4');
+    btn.classList.add('lvl-' + m.v);
+    btn.setAttribute('aria-label', 'Erklärung & Eigeneinschätzung: Stufe ' + m.v + ' von 4');
+    btn.setAttribute('title', 'Eigeneinschätzung: Stufe ' + m.v + '/4 (' + m.label + ') – klicken zum Anpassen');
+    btn.innerHTML = buildAssessRingSVG(m.v) + '<span class="assessRingGlyph" aria-hidden="true">i</span>';
+  }
+
+  function refreshAssessmentRings(onlyCanonKey) {
+    let nodes = document.querySelectorAll('.assessRingBtn[data-assess-key]');
+    Array.prototype.slice.call(nodes).forEach(function (btn) {
+      let k = btn.getAttribute('data-assess-key') || '';
+      if (onlyCanonKey && k !== onlyCanonKey) return;
+      updateAssessRingButtonEl(btn, getAssessmentLevel(k));
+    });
+  }
+
+  // ---- GitHub Sync Config & Contents API ----
+  function loadGhSyncConfig() {
+    try {
+      let raw = localStorage.getItem(GHSYNC_KEY);
+      let parsed = raw ? safeParseJSON(raw, null) : null;
+      return {
+        repo: (parsed && typeof parsed.repo === 'string' && parsed.repo.trim()) ? parsed.repo.trim() : GH_SYNC_DEFAULTS.repo,
+        branch: (parsed && typeof parsed.branch === 'string' && parsed.branch.trim()) ? parsed.branch.trim() : GH_SYNC_DEFAULTS.branch,
+        path: (parsed && typeof parsed.path === 'string' && parsed.path.trim()) ? parsed.path.trim().replace(/^\/+/, '') : GH_SYNC_DEFAULTS.path,
+        token: (parsed && typeof parsed.token === 'string') ? parsed.token.trim() : ''
+      };
+    } catch (e) {
+      return Object.assign({}, GH_SYNC_DEFAULTS);
+    }
+  }
+
+  function saveGhSyncConfig(cfg) {
+    try {
+      localStorage.setItem(GHSYNC_KEY, JSON.stringify({
+        repo: (cfg.repo || GH_SYNC_DEFAULTS.repo).trim(),
+        branch: (cfg.branch || GH_SYNC_DEFAULTS.branch).trim(),
+        path: (cfg.path || GH_SYNC_DEFAULTS.path).trim().replace(/^\/+/, ''),
+        token: (cfg.token || '').trim()
+      }));
+    } catch (e) { }
+  }
+
+  let ghSyncConfig = loadGhSyncConfig();
+  let ghSyncState = {
+    mode: ghSyncConfig.token ? 'ok' : 'local', // 'local' | 'ok' | 'busy' | 'err'
+    message: ghSyncConfig.token
+      ? ('GitHub Sync bereit (' + ghSyncConfig.repo + '@' + ghSyncConfig.branch + ').')
+      : 'Nur lokal aktiv (noch kein GitHub-Token hinterlegt).',
+    lastSyncAt: null
+  };
+  let _ghSyncChain = Promise.resolve();
+
+  function utf8ToBase64(str) {
+    let bytes = new TextEncoder().encode(String(str));
+    let bin = '';
+    for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+    return btoa(bin);
+  }
+
+  function base64ToUtf8(b64) {
+    let clean = String(b64 || '').replace(/\s+/g, '');
+    let bin = atob(clean);
+    let bytes = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    return new TextDecoder().decode(bytes);
+  }
+
+  function parseRepoSlug(repoStr) {
+    let parts = String(repoStr || '').trim().split('/').filter(Boolean);
+    if (parts.length !== 2) return null;
+    return { owner: parts[0], repo: parts[1] };
+  }
+
+  function encodeRepoPath(p) {
+    return String(p || '').replace(/^\/+/, '').split('/').filter(Boolean).map(encodeURIComponent).join('/');
+  }
+
+  function mergeAssessmentStores(localStore, remoteStore) {
+    let merged = makeEmptyAssessmentStore();
+    let localItems = (localStore && localStore.items) || {};
+    let remoteItems = (remoteStore && remoteStore.items) || {};
+    let keys = {};
+    Object.keys(localItems).forEach(function (k) { keys[k] = true; });
+    Object.keys(remoteItems).forEach(function (k) { keys[k] = true; });
+
+    let localHasNewer = false;
+    let remoteHasNewer = false;
+    let latestMs = 0;
+
+    Object.keys(keys).sort().forEach(function (k) {
+      let l = localItems[k];
+      let r = remoteItems[k];
+      if (l && !r) {
+        merged.items[k] = { level: clamp(Math.round(Number(l.level) || 0), 0, 4), updatedAt: l.updatedAt || null };
+        localHasNewer = true;
+      } else if (!l && r) {
+        merged.items[k] = { level: clamp(Math.round(Number(r.level) || 0), 0, 4), updatedAt: r.updatedAt || null };
+        remoteHasNewer = true;
+      } else {
+        let lMs = l.updatedAt ? (Date.parse(l.updatedAt) || 0) : 0;
+        let rMs = r.updatedAt ? (Date.parse(r.updatedAt) || 0) : 0;
+        if (rMs > lMs) {
+          merged.items[k] = { level: clamp(Math.round(Number(r.level) || 0), 0, 4), updatedAt: r.updatedAt || null };
+          if (r.level !== l.level || r.updatedAt !== l.updatedAt) remoteHasNewer = true;
+        } else {
+          merged.items[k] = { level: clamp(Math.round(Number(l.level) || 0), 0, 4), updatedAt: l.updatedAt || null };
+          if (lMs > rMs || l.level !== r.level) localHasNewer = true;
+        }
+      }
+      let curMs = merged.items[k].updatedAt ? (Date.parse(merged.items[k].updatedAt) || 0) : 0;
+      if (curMs > latestMs) latestMs = curMs;
+    });
+
+    merged.updatedAt = latestMs ? new Date(latestMs).toISOString() : (localStore.updatedAt || remoteStore.updatedAt || null);
+    return { store: merged, localHasNewer: localHasNewer, remoteHasNewer: remoteHasNewer };
+  }
+
+  function updateGhSyncUI() {
+    let dot = document.getElementById('ghSyncDot');
+    let btn = document.getElementById('ghSyncBtn');
+    let statusEl = document.getElementById('ghSyncStatus');
+    let popupHint = document.getElementById('glossAssessSyncHint');
+
+    if (dot) {
+      dot.classList.remove('is-local', 'is-ok', 'is-busy', 'is-err');
+      dot.classList.add('is-' + (ghSyncState.mode || 'local'));
+    }
+    if (btn) {
+      btn.title = 'GitHub Sync: ' + ghSyncState.message;
+    }
+    if (statusEl) {
+      statusEl.textContent = 'Status: ' + ghSyncState.message;
+    }
+    if (popupHint) {
+      if (!ghSyncConfig.token) {
+        popupHint.textContent = 'Nur lokal (kein GitHub-Token)';
+      } else if (ghSyncState.mode === 'busy') {
+        popupHint.textContent = 'Synchronisiere mit GitHub …';
+      } else if (ghSyncState.mode === 'err') {
+        popupHint.textContent = 'Lokal aktiv (letzter GitHub-Sync fehlgeschlagen)';
+      } else {
+        popupHint.textContent = 'GitHub Sync aktiv (' + ghSyncConfig.repo + '@' + ghSyncConfig.branch + ')';
+      }
+    }
+  }
+
+  function setGhSyncStatus(mode, message) {
+    ghSyncState.mode = mode;
+    ghSyncState.message = message;
+    if (mode === 'ok') ghSyncState.lastSyncAt = new Date().toISOString();
+    updateGhSyncUI();
+  }
+
+  function ghErrorText(status) {
+    if (status === 401) return 'Token ungültig (401)';
+    if (status === 403) return 'Keine Berechtigung – Contents: Read & Write prüfen (403)';
+    if (status === 404) return 'Repository oder Branch nicht gefunden (404)';
+    if (status === 409) return 'Konflikt bei gleichzeitigem Update (409)';
+    return 'GitHub API Fehler (' + status + ')';
+  }
+
+  function ghFetchRemote(cfg) {
+    let slug = parseRepoSlug(cfg.repo);
+    if (!slug) return Promise.reject(new Error('Ungültiges Repository-Format (erwartet: owner/repo)'));
+    let encPath = encodeRepoPath(cfg.path);
+    if (!encPath) return Promise.reject(new Error('Dateipfad darf nicht leer sein'));
+    let url = 'https://api.github.com/repos/' + encodeURIComponent(slug.owner) + '/' + encodeURIComponent(slug.repo) +
+      '/contents/' + encPath + '?ref=' + encodeURIComponent(cfg.branch);
+
+    return fetch(url, {
+      method: 'GET',
+      cache: 'no-store',
+      headers: {
+        'Accept': 'application/vnd.github+json',
+        'Authorization': 'Bearer ' + cfg.token,
+        'X-GitHub-Api-Version': '2022-11-28'
+      }
+    }).then(function (res) {
+      if (res.status === 404) {
+        return { exists: false, sha: null, store: makeEmptyAssessmentStore() };
+      }
+      if (!res.ok) {
+        let err = new Error(ghErrorText(res.status));
+        err.status = res.status;
+        throw err;
+      }
+      return res.json().then(function (data) {
+        let text = data && data.content ? base64ToUtf8(data.content) : '';
+        let parsed = text ? safeParseJSON(text, null) : null;
+        return {
+          exists: true,
+          sha: data && data.sha ? data.sha : null,
+          store: normalizeAssessmentStore(parsed)
+        };
+      });
+    });
+  }
+
+  function ghPutRemote(cfg, store, sha, commitMsg) {
+    let slug = parseRepoSlug(cfg.repo);
+    if (!slug) return Promise.reject(new Error('Ungültiges Repository-Format (erwartet: owner/repo)'));
+    let encPath = encodeRepoPath(cfg.path);
+    let url = 'https://api.github.com/repos/' + encodeURIComponent(slug.owner) + '/' + encodeURIComponent(slug.repo) +
+      '/contents/' + encPath;
+
+    let body = {
+      message: commitMsg || 'Update exercise self-assessments',
+      content: utf8ToBase64(JSON.stringify(store, null, 2) + '\n'),
+      branch: cfg.branch
+    };
+    if (sha) body.sha = sha;
+
+    return fetch(url, {
+      method: 'PUT',
+      headers: {
+        'Accept': 'application/vnd.github+json',
+        'Authorization': 'Bearer ' + cfg.token,
+        'Content-Type': 'application/json',
+        'X-GitHub-Api-Version': '2022-11-28'
+      },
+      body: JSON.stringify(body)
+    }).then(function (res) {
+      if (!res.ok) {
+        let err = new Error(ghErrorText(res.status));
+        err.status = res.status;
+        throw err;
+      }
+      return res.json();
+    });
+  }
+
+  function enqueueGhSync(taskFn) {
+    let run = _ghSyncChain.then(taskFn, taskFn);
+    _ghSyncChain = run['catch'](function () { });
+    return run;
+  }
+
+  function ghSyncPull(opts) {
+    opts = opts || {};
+    if (!ghSyncConfig.token) {
+      setGhSyncStatus('local', 'Nur lokal aktiv (noch kein GitHub-Token hinterlegt).');
+      return Promise.resolve({ skipped: true });
+    }
+    if (typeof navigator !== 'undefined' && navigator.onLine === false) {
+      setGhSyncStatus('err', 'Offline – lokaler Stand bleibt aktiv.');
+      if (!opts.silent) toast('⚠️ Offline – GitHub-Sync nicht möglich');
+      return Promise.resolve({ offline: true });
+    }
+
+    return enqueueGhSync(function () {
+      let cfg = Object.assign({}, ghSyncConfig);
+      setGhSyncStatus('busy', 'Lade Stand von GitHub …');
+      return ghFetchRemote(cfg).then(function (remote) {
+        let mergedRes = mergeAssessmentStores(assessmentStore, remote.store);
+        assessmentStore = mergedRes.store;
+        saveAssessments(assessmentStore);
+        refreshAssessmentRings();
+        if (_glossAssessCanon) renderPopupAssessment();
+
+        let hasLocalItems = Object.keys(assessmentStore.items).length > 0;
+        if (opts.pushIfLocalNewer && (mergedRes.localHasNewer || (!remote.exists && hasLocalItems))) {
+          setGhSyncStatus('busy', 'Übertrage lokale Änderungen an GitHub …');
+          return ghPutRemote(cfg, assessmentStore, remote.sha, 'Sync exercise self-assessments').then(function () {
+            let count = Object.keys(assessmentStore.items).length;
+            setGhSyncStatus('ok', 'Synchronisiert (' + count + ' Übungen) um ' + new Date().toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' }) + '.');
+            if (!opts.silent) toast('☁️ Mit GitHub synchronisiert (' + count + ' Einträge)');
+            return { ok: true, count: count };
+          });
+        }
+
+        let count = Object.keys(assessmentStore.items).length;
+        setGhSyncStatus('ok', 'Geladen (' + count + ' Übungen) um ' + new Date().toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' }) + '.');
+        if (!opts.silent) toast('☁️ Stand von GitHub geladen (' + count + ' Einträge)');
+        return { ok: true, count: count };
+      })['catch'](function (err) {
+        let msg = (err && err.message) ? err.message : 'Netzwerkfehler';
+        setGhSyncStatus('err', 'Fehler: ' + msg);
+        if (!opts.silent) toast('⚠️ GitHub-Sync fehlgeschlagen: ' + msg);
+        return { ok: false, error: msg };
+      });
+    });
+  }
+
+  function ghPushAssessments(changedLabel) {
+    if (!ghSyncConfig.token) return Promise.resolve({ skipped: true });
+    if (typeof navigator !== 'undefined' && navigator.onLine === false) {
+      setGhSyncStatus('err', 'Offline – lokal gespeichert, Push ausstehend.');
+      return Promise.resolve({ ok: false, error: 'Offline' });
+    }
+
+    return enqueueGhSync(function () {
+      let cfg = Object.assign({}, ghSyncConfig);
+      let msg = changedLabel ? ('Update self-assessment: ' + changedLabel) : 'Update exercise self-assessments';
+
+      function attempt(retryLeft) {
+        setGhSyncStatus('busy', 'Übertrage an GitHub …');
+        return ghFetchRemote(cfg).then(function (remote) {
+          let mergedRes = mergeAssessmentStores(assessmentStore, remote.store);
+          assessmentStore = mergedRes.store;
+          saveAssessments(assessmentStore);
+          refreshAssessmentRings();
+          return ghPutRemote(cfg, assessmentStore, remote.sha, msg);
+        })['catch'](function (err) {
+          if (err && err.status === 409 && retryLeft > 0) {
+            return attempt(retryLeft - 1);
+          }
+          throw err;
+        });
+      }
+
+      return attempt(1).then(function () {
+        let count = Object.keys(assessmentStore.items).length;
+        setGhSyncStatus('ok', 'Synchronisiert (' + count + ' Übungen) um ' + new Date().toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' }) + '.');
+        return { ok: true };
+      })['catch'](function (err) {
+        let emsg = (err && err.message) ? err.message : 'Netzwerkfehler';
+        setGhSyncStatus('err', 'Fehler: ' + emsg);
+        return { ok: false, error: emsg };
+      });
+    });
+  }
+
+  // ---- GitHub Sync Modal Bindings ----
+  function openGhSyncModal() {
+    let back = document.getElementById('ghSyncBack');
+    if (!back) return;
+    let tok = document.getElementById('ghTokenInput');
+    let repo = document.getElementById('ghRepoInput');
+    let br = document.getElementById('ghBranchInput');
+    let path = document.getElementById('ghPathInput');
+    if (tok) tok.value = ghSyncConfig.token || '';
+    if (repo) repo.value = ghSyncConfig.repo || GH_SYNC_DEFAULTS.repo;
+    if (br) br.value = ghSyncConfig.branch || GH_SYNC_DEFAULTS.branch;
+    if (path) path.value = ghSyncConfig.path || GH_SYNC_DEFAULTS.path;
+    updateGhSyncUI();
+    back.classList.add('show');
+    back.setAttribute('aria-hidden', 'false');
+  }
+
+  function closeGhSyncModal() {
+    let back = document.getElementById('ghSyncBack');
+    if (!back) return;
+    back.classList.remove('show');
+    back.setAttribute('aria-hidden', 'true');
+  }
+
+  function readGhSyncFormIntoConfig() {
+    let tok = document.getElementById('ghTokenInput');
+    let repo = document.getElementById('ghRepoInput');
+    let br = document.getElementById('ghBranchInput');
+    let path = document.getElementById('ghPathInput');
+    ghSyncConfig = {
+      token: tok ? tok.value.trim() : '',
+      repo: (repo && repo.value.trim()) ? repo.value.trim() : GH_SYNC_DEFAULTS.repo,
+      branch: (br && br.value.trim()) ? br.value.trim() : GH_SYNC_DEFAULTS.branch,
+      path: (path && path.value.trim()) ? path.value.trim().replace(/^\/+/, '') : GH_SYNC_DEFAULTS.path
+    };
+    saveGhSyncConfig(ghSyncConfig);
+  }
+
+  (function bindGhSyncModal() {
+    let openBtn = document.getElementById('ghSyncBtn');
+    let closeBtn = document.getElementById('ghSyncClose');
+    let back = document.getElementById('ghSyncBack');
+    let saveBtn = document.getElementById('ghSyncSaveBtn');
+    let nowBtn = document.getElementById('ghSyncNowBtn');
+    let clearBtn = document.getElementById('ghSyncClearBtn');
+
+    if (openBtn) openBtn.addEventListener('click', openGhSyncModal);
+    if (closeBtn) closeBtn.addEventListener('click', closeGhSyncModal);
+    if (back) back.addEventListener('click', function (e) { if (e.target === back) closeGhSyncModal(); });
+
+    if (saveBtn) {
+      saveBtn.addEventListener('click', function () {
+        readGhSyncFormIntoConfig();
+        if (!ghSyncConfig.token) {
+          setGhSyncStatus('local', 'Konfiguration ohne Token gespeichert (nur lokal).');
+          toast('💾 Sync-Einstellungen lokal gespeichert');
+          return;
+        }
+        if (!parseRepoSlug(ghSyncConfig.repo)) {
+          setGhSyncStatus('err', 'Bitte Repository als owner/repo angeben.');
+          toast('⚠️ Ungültiges Repository-Format');
+          return;
+        }
+        saveBtn.disabled = true;
+        ghSyncPull({ silent: false, pushIfLocalNewer: true }).then(function () {
+          saveBtn.disabled = false;
+        });
+      });
+    }
+
+    if (nowBtn) {
+      nowBtn.addEventListener('click', function () {
+        readGhSyncFormIntoConfig();
+        if (!ghSyncConfig.token) {
+          toast('⚠️ Bitte zuerst einen GitHub-Token eingeben');
+          return;
+        }
+        nowBtn.disabled = true;
+        ghSyncPull({ silent: false, pushIfLocalNewer: true }).then(function () {
+          nowBtn.disabled = false;
+        });
+      });
+    }
+
+    if (clearBtn) {
+      clearBtn.addEventListener('click', function () {
+        ghSyncConfig.token = '';
+        saveGhSyncConfig(ghSyncConfig);
+        let tok = document.getElementById('ghTokenInput');
+        if (tok) tok.value = '';
+        setGhSyncStatus('local', 'Token entfernt – Eigeneinschätzungen bleiben lokal erhalten.');
+        toast('🔒 GitHub-Token entfernt');
+      });
+    }
+  })();
+
+  // ---- Popup-Eigeneinschätzung (#glossAssessDetails) ----
+  let _glossAssessCanon = null;
+  let _glossAssessRaw = '';
+  let _glossAssessDraft = 0;
+
+  function renderPopupAssessment() {
+    let badge = document.getElementById('glossAssessBadge');
+    let picker = document.getElementById('glossAssessPicker');
+    let desc = document.getElementById('glossAssessDesc');
+    let m = assessLevelMeta(_glossAssessDraft);
+
+    if (badge) {
+      badge.textContent = 'Stufe ' + m.v + ' / 4';
+      badge.classList.remove('lvl-0', 'lvl-1', 'lvl-2', 'lvl-3', 'lvl-4');
+      badge.classList.add('lvl-' + m.v);
+    }
+    if (desc) {
+      desc.textContent = 'Stufe ' + m.v + ': ' + m.label;
+    }
+    if (picker) {
+      picker.innerHTML = '';
+      ASSESS_LEVELS.forEach(function (lvl) {
+        let b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'assessOpt lvl-' + lvl.v + (lvl.v === _glossAssessDraft ? ' active' : '');
+        b.textContent = String(lvl.v);
+        b.setAttribute('aria-pressed', lvl.v === _glossAssessDraft ? 'true' : 'false');
+        b.setAttribute('title', 'Stufe ' + lvl.v + ': ' + lvl.label);
+        b.addEventListener('click', function () {
+          _glossAssessDraft = lvl.v;
+          renderPopupAssessment();
+        });
+        picker.appendChild(b);
+      });
+    }
+    updateGhSyncUI();
+  }
+
+  (function bindPopupAssessmentSave() {
+    let saveBtn = document.getElementById('glossAssessSave');
+    if (!saveBtn) return;
+    saveBtn.addEventListener('click', function () {
+      if (!_glossAssessCanon) return;
+      let savedLvl = setAssessmentLevel(_glossAssessCanon, _glossAssessDraft);
+      refreshAssessmentRings(_glossAssessCanon);
+      renderPopupAssessment();
+
+      if (!ghSyncConfig.token) {
+        toast('💾 Stufe ' + savedLvl + '/4 lokal gespeichert');
+        return;
+      }
+
+      saveBtn.disabled = true;
+      toast('💾 Stufe ' + savedLvl + '/4 lokal gespeichert – synchronisiere …');
+      ghPushAssessments(_glossAssessCanon).then(function (res) {
+        saveBtn.disabled = false;
+        if (res && res.ok) {
+          toast('☁️ Stufe ' + savedLvl + '/4 auf GitHub gespeichert');
+        } else if (res && res.error) {
+          toast('⚠️ Lokal gespeichert – GitHub-Sync fehlgeschlagen (' + res.error + ')');
+        }
+      });
+    });
+  })();
+
   function openGlossary(term, ctxHint) {
     let raw = normTermKey(term);
     if (!raw) return;
     let canon = canonicalTerm(raw) || raw;
     let entry = ensureGlossary(raw, ctxHint);
+
+    // Eigeneinschätzung im Popup vorbereiten (initial zugeklappt)
+    _glossAssessCanon = assessmentKeyFor(raw) || canon;
+    _glossAssessRaw = raw;
+    _glossAssessDraft = getAssessmentLevel(_glossAssessCanon);
+    const assessDet = document.getElementById('glossAssessDetails');
+    if (assessDet) {
+      assessDet.open = false;
+      assessDet.removeAttribute('open');
+    }
+    renderPopupAssessment();
 
     let back = document.getElementById('glossaryBack');
     document.getElementById('glossTitle').textContent = raw;
@@ -700,6 +1331,7 @@ function escapeAttr(s) { return escapeHtml(s).replace(/"/g, '&quot;'); }
       if (aw) aw.style.display = 'none';
     } catch(e){}
 
+    _glossAssessCanon = null;
     let back = document.getElementById('glossaryBack');
     back.classList.remove('show');
     back.setAttribute('aria-hidden', 'true');
@@ -707,15 +1339,24 @@ function escapeAttr(s) { return escapeHtml(s).replace(/"/g, '&quot;'); }
   document.getElementById('glossClose').addEventListener('click', closeGlossary);
   document.getElementById('glossOk').addEventListener('click', closeGlossary);
   document.getElementById('glossaryBack').addEventListener('click', function (e) { if (e.target === this) closeGlossary(); });
-  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeGlossary(); });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') {
+      closeGlossary();
+      closeGhSyncModal();
+    }
+  });
 
-  const makeTermUI = (term, ctxHint, prefixIcon) => {
+  const makeTermUI = (term, ctxHint, prefixIcon, opts) => {
     const safe = escapeHtml(term);
     const icon = prefixIcon ? `${prefixIcon} ` : '';
+    const showAssess = !(opts && opts.showAssessment === false);
+    const infoHtml = showAssess
+      ? makeAssessRingButton(term, ctxHint)
+      : `<button class="infoBtn js-term" type="button" aria-label="Erklärung" data-term="${escapeAttr(term)}" data-ctx="${escapeAttr(ctxHint || '')}">ⓘ</button>`;
     return `
 <span class="termWrap">
   <button class="termBtn js-term" type="button" data-term="${escapeAttr(term)}" data-ctx="${escapeAttr(ctxHint || '')}">${icon}${safe}</button>
-  <button class="infoBtn js-term" type="button" aria-label="Erklärung" data-term="${escapeAttr(term)}" data-ctx="${escapeAttr(ctxHint || '')}">ⓘ</button>
+  ${infoHtml}
 </span>
 `.trim();
   };
@@ -1342,7 +1983,7 @@ function escapeAttr(s) { return escapeHtml(s).replace(/"/g, '&quot;'); }
           '<button class="termBtn js-term" type="button" data-term="' + escapeAttr(k) + '" data-ctx="' + escapeAttr(ctxHint || '') + '">' +
           escapeHtml(lab) +
           '</button>' +
-          '<button class="infoBtn js-term" type="button" aria-label="Erklärung" data-term="' + escapeAttr(k) + '" data-ctx="' + escapeAttr(ctxHint || '') + '">i</button>' +
+          makeAssessRingButton(k, ctxHint) +
           '</span>'
         );
       }
@@ -1805,7 +2446,7 @@ function escapeAttr(s) { return escapeHtml(s).replace(/"/g, '&quot;'); }
           '<div class="doneRow">' +
           '<input type="checkbox" class="doneCb" data-key="' + safeKey + '">' +
           '<div>' +
-          '<div class="doneTitle">' + makeTermUI(it.title, ctxHint, '') + '</div>' +
+          '<div class="doneTitle">' + makeTermUI(it.title, ctxHint, '', { showAssessment: false }) + '</div>' +
           (it.details && it.details.length ? '<div class="doneDetails">' + escapeHtml(it.details.join(' · ')) + '</div>' : '') +
           '</div>' +
           '</div>' +
@@ -1823,7 +2464,7 @@ function escapeAttr(s) { return escapeHtml(s).replace(/"/g, '&quot;'); }
         out += '<div class="summaryBox" style="border-style:solid">' +
           '<div class="doneRow">' +
           '<input type="checkbox" class="doneCb" data-key="' + safeKey + '">' +
-          '<div class="doneTitle">' + makeTermUI(it.title, ctxHint, it.icon || icon || '') + '</div>' +
+          '<div class="doneTitle">' + makeTermUI(it.title, ctxHint, it.icon || icon || '', { showAssessment: false }) + '</div>' +
           '</div>' +
           '</div>';
       });
@@ -2593,6 +3234,10 @@ function escapeAttr(s) { return escapeHtml(s).replace(/"/g, '&quot;'); }
   rerenderAll();
   showView('tkd');
   setBadge();
+  updateGhSyncUI();
+  if (ghSyncConfig.token && (typeof navigator === 'undefined' || navigator.onLine !== false)) {
+    ghSyncPull({ silent: true, pushIfLocalNewer: false });
+  }
   // ========= PWA: Service Worker Registrierung =========
   if ((location.protocol === 'http:' || location.protocol === 'https:') && 'serviceWorker' in navigator) {
     window.addEventListener('load', function () {

@@ -21,16 +21,16 @@ Steuert den Wechsel zwischen den 6 Hauptansichten, das responsive Navigationskon
 | `REQ-NAV-05` | **View-Wechsel & Themes:** `showView(name)` aktiviert genau eine `.view`, setzt `data-theme` auf `#appRoot` (`tkd` → `tkd`, `wc` → `wc`, alle übrigen → `neutral`), aktualisiert `#navCurrentLabel` und Badges, ruft bei `'training'` `renderTraining()` und bei `'timer'` `timerUpdate()` auf und scrollt an den Seitenanfang (`window.scrollTo(0, 0)`). |
 | `REQ-NAV-06` | **Touch-Swipe & Trackpad-Navigation:** Horizontales Wischen (Single-Touch, Richtungs-Lock nach > 12 px, Auslösung ab `|dx| >= 70 px`, `|dy| <= |dx|`, Dauer `>= 80 ms`) sowie horizontales Trackpad-Scrollen (`|deltaX| >= 70`, `|deltaY| <= 25`, 650 ms Cooldown) blättern schrittweise durch `viewOrder` ohne Wrap-around. Interaktive Ziele (`input`, `textarea`, `select`, `button`, `label`, `.chips`, `.miniBtns`, `.tabs`, `.termWrap`) sowie fokussierte Eingabefelder blockieren den Swipe. |
 | `REQ-NAV-07` | **Globale Auswahl-Zähler & KPI-Karte:** `#selectedBadge` (`📋 N aktiv`, mit 260 ms `.pulse`-Animation bei Änderung), `#train-selectedCount` sowie die Übersichtskarte (`#kpi-tkd`, `#kpi-wc`, `#kpi-other`, `#kpi-all`) zeigen live die Anzahl aktiver Übungen. Jede Hyong bzw. Wing-Chun-Form zählt als `1`, sobald mindestens eine Variation aktiv ist. |
-| `REQ-NAV-08` | **Globaler Reset (`#resetAllBtn`):** Setzt alle Trainings-Auswahlen (`state`) und den Erledigt-Status (`DONE_KEY`) zurück, rendert alle Listen (und ggf. Training) neu und zeigt den Toast `↺ Alles zurückgesetzt`. Timer-Einstellungen und Quiz-Zustand bleiben unberührt. |
+| `REQ-NAV-08` | **Globaler Reset (`#resetAllBtn`):** Setzt alle Trainings-Auswahlen (`state`) und den Erledigt-Status (`DONE_KEY`) zurück, rendert alle Listen (und ggf. Training) neu und zeigt den Toast `↺ Alles zurückgesetzt`. Timer-Einstellungen, Quiz-Zustand, Eigeneinschätzungen (`ASSESS_KEY`) und GitHub-Sync-Konfiguration (`GHSYNC_KEY`) bleiben unberührt. |
 | `REQ-NAV-09` | **Toast-Benachrichtigungen:** `toast(msg)` zeigt kurzzeitige Statusmeldungen in `#toast` (`role="status"`, `aria-live="polite"`) für 2.200 ms an. |
-| `REQ-NAV-10` | **Responsive Layout-Anpassungen:** Zweispaltige Hauptansicht (`.grid`: Content + KPI-Übersicht) kollabiert ab `<= 980 px` auf einspaltig; Header-Actions bleiben ab `<= 520 px` kompakt einzeilig; `#view-tkd .tabs` nutzt ab `<= 480 px` ein 2-Spalten-Grid zur Vermeidung von horizontalem Überlauf. |
+| `REQ-NAV-10` | **Responsive Layout-Anpassungen:** Zweispaltige Hauptansicht (`.grid`: Content + KPI-Übersicht) kollabiert ab `<= 980 px` auf einspaltig; Header-Actions (inkl. `#ghSyncBtn`, dessen Textlabel ab `<= 520 px` ausgeblendet wird) bleiben kompakt einzeilig; `#view-tkd .tabs` nutzt ab `<= 480 px` ein 2-Spalten-Grid zur Vermeidung von horizontalem Überlauf. |
 
 ---
 
 ## 3. Wichtige DOM-IDs & State
 - **Container & Themes:** `#appRoot` (`data-theme`), `#view-tkd`, `#view-wc`, `#view-other`, `#view-training`, `#view-timer`, `#view-quiz`
 - **Navigation:** `#navMenuBtn`, `#navMenuPanel`, `#navCurrentLabel`, `#navTKD`, `#navWC`, `#navOTHER`, `#navTRAIN`, `#navTIMER`, `#navQUIZ`
-- **Header & KPIs:** `#selectedBadge`, `#resetAllBtn`, `#kpi-tkd`, `#kpi-wc`, `#kpi-other`, `#kpi-all`, `#toast`
+- **Header & KPIs:** `#selectedBadge`, `#ghSyncBtn`, `#ghSyncDot`, `#resetAllBtn`, `#kpi-tkd`, `#kpi-wc`, `#kpi-other`, `#kpi-all`, `#toast`
 - **Persistenz:** Die aktuelle Ansicht wird **nicht** in `localStorage` gespeichert (Start ist stets `tkd`).
 
 ---
