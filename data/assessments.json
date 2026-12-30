@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-30T15:49:18.174Z",
+  "updatedAt": "2026-12-30T15:49:22.591Z",
   "items": {
     "15 Grundübungen": {
       "level": 4,
@@ -125,6 +125,10 @@
     "Lap Sao": {
       "level": 3,
       "updatedAt": "2026-12-30T15:49:18.174Z"
+    },
+    "Man Sao": {
+      "level": 3,
+      "updatedAt": "2026-12-30T15:49:22.591Z"
     },
     "Mittleren Block": {
       "level": 4,
