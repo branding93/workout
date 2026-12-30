@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-30T15:58:26.492Z",
+  "updatedAt": "2026-12-30T15:58:31.120Z",
   "items": {
     "15 Grundübungen": {
       "level": 4,
@@ -73,6 +73,10 @@
     "Crab": {
       "level": 3,
       "updatedAt": "2026-12-30T15:58:10.453Z"
+    },
+    "Crocodile": {
+      "level": 2,
+      "updatedAt": "2026-12-30T15:58:31.120Z"
     },
     "Crunches": {
       "level": 4,
