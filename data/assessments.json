@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-30T15:41:11.545Z",
+  "updatedAt": "2026-12-30T15:41:18.291Z",
   "items": {
     "4 Kicks + 6 Kicks + 6 Kicks mit Sprung": {
       "level": 2,
@@ -45,6 +45,10 @@
     "Toi-Gye Hyong": {
       "level": 3,
       "updatedAt": "2026-12-30T15:39:15.117Z"
+    },
+    "Vierrichtungsstoß 1-4": {
+      "level": 4,
+      "updatedAt": "2026-12-30T15:41:18.291Z"
     },
     "Won-Hyo Hyong": {
       "level": 4,
