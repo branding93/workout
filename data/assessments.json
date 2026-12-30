@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-30T15:38:50.772Z",
+  "updatedAt": "2026-12-30T15:38:58.658Z",
   "items": {
     "Chon-Ji Hyong": {
       "level": 4,
@@ -17,6 +17,10 @@
     "Won-Hyo Hyong": {
       "level": 4,
       "updatedAt": "2026-12-30T15:38:50.772Z"
+    },
+    "Yul-Gok Hyong": {
+      "level": 4,
+      "updatedAt": "2026-12-30T15:38:58.658Z"
     }
   }
 }
