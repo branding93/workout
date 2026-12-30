@@ -1,47 +1,61 @@
 # Feature-Spec: Glossar-Popup, Bilder & Audio
 
 - **Bereichs-Präfix:** `REQ-GLO`
-- **Primäre Dateien:** [index.html](../../index.html), [app.js](../../app.js), [style.css](../../style.css), `/pics/*`, `/audio/*`
+- **Struktur:** Teil 1 (Fachliche Spezifikation / Produkt-Doku) · Teil 2 (Technischer Contract für Entwicklung & KI)
 
 ---
 
-## 1. Zweck & Scope
-Bietet ein zentrales Detail-Modal (`#glossaryBack`) für alle Fachbegriffe, Techniken, Hyongs, Formen und Übungen der Planungs- und Trainingsansichten – inklusive 6 strukturierter Erklärungs-Sektionen, Bildanzeige mit Fallback und bedingter MP3-Audio-Wiedergabe.
+# Teil 1 – Fachliche Spezifikation (Was & Warum)
 
----
+> **Nutzer- und Produktperspektive:** Beschreibt das zentrale Detail-Popup für Fachbegriffe, Übungen, Bilder und Audio ohne Implementierungsdetails. Technische Contracts, DOM-IDs und Asset-Pfade stehen in **Teil 2**.
 
-## 2. Funktionale Anforderungen
+## 1. Zweck & Nutzen
+Bietet aus jeder Planungs- und Trainingsansicht direkten Zugriff auf ein strukturiertes Detail-Popup zu jedem Fachbegriff, jeder Technik, Hyong, Form und Übung – mit sechs klaren Erklärungs-Sektionen, optionaler Audio-Ansage, Erklärungsbild und persönlicher Eigeneinschätzung.
+
+## 2. Fachliche Anforderungen
 
 | ID | Anforderung |
 | --- | --- |
-| `REQ-GLO-01` | **Globales Öffnen per Klick-Delegation:** Ein Capture-Listener auf `document` reagiert auf Klicks auf `.js-term`-Elemente (erzeugt durch `makeTermUI()`), stoppt die Event-Propagation (damit u. a. umliegende Checkboxen nicht versehentlich umgeschaltet werden) und öffnet `#glossaryBack` (`.show`, `aria-hidden="false"`) anhand von `data-term` und `data-ctx`. |
-| `REQ-GLO-02` | **Begriffs-Normalisierung & Slug-Erzeugung:** `canonicalTerm(term)` entfernt führende Emojis/Symbole, Aufzählungszeichen, römische Ziffern (`I`–`X`) und Metadaten-Klammern (z. B. Codes/Teile), behält aber romanisierte Zweitnamen wie `(jeongul seogi)`. `slugifyForPic(term)` erzeugt daraus einen normalisierten Dateinamen-Slug (Kleinschreibung, `ä→ae`, `ö→oe`, `ü→ue`, `ß→ss`, Leerzeichen → `_`). |
-| `REQ-GLO-03` | **Mehrstufige Inhaltsauflösung (`ensureGlossary`):** Einträge werden in dieser Reihenfolge aufgelöst: (1) explizite `addGloss()`-Definitionen (u. a. Chi Sao, 18 Ilbo-Unterscheidungen, 10 Animal Movements, 10 Kraftübungen), (2) regelbasierte `autoEntry()`-Heuristiken (`tkdKickEntry`, `wcTechEntry`, Kontext-Patterns), (3) generischer Fallback. Fehlende Felder `f` (Häufige Fehler) und `c` (Coach Hinweise) werden über `ENTRY_EXTRAS` oder generische Standardtexte ergänzt. Beim App-Start füllt `prefillGlossary()` alle Einträge vor. |
-| `REQ-GLO-04` | **6 Accordion-Sektionen & Variantenlisten:** Der Modal-Inhalt zeigt 6 native `<details class="miniCard">`-Blöcke (`1) Übersetzung` `#glossT` [initial offen], `2) Bewegung` `#glossM` [initial offen], `3) Ziel` `#glossZ`, `4) Prinzip` `#glossP`, `5) Häufige Fehler` `#glossF`, `6) Coach Hinweise` `#glossC`). Besitzt ein Eintrag ein `variants`-Array (z. B. `Kniebeuge`, `Get-Ups`), rendert `#glossM` strukturiert `.glossMoveIntro`, `.glossVariantsHead` (`variantsTitle`) und `<ul class="glossVariantList">`. Im Untertitel (`#glossSub`) wird ein Kontext `'Weiteres'` als `'Kraft'` angezeigt. |
-| `REQ-GLO-05` | **Bildauflösung am Modal-Ende mit Fallback:** `#glossImg` liegt unterhalb der 6 Accordion-Sektionen und löst die Bild-URL per `termImageUrl()` in folgender Priorität auf: (1) `entry.img`, (2) manuelles Mapping in `TERM_IMAGES[canon]` (Diagramm-URLs für die 10 Hyongs), (3) `./pics/<slug>.png`, (4) Fallback `DEFAULT_INFO_IMAGE` (`./pics/default.png`), auch über einen einmaligen `onerror`-Handler. |
-| `REQ-GLO-06` | **Bedingte Audio-Wiedergabe direkt über dem Bild:** `termAudioUrl(term)` bildet `./audio/<slug>.mp3`. `#glossAudioWrap` liegt im `#glossaryBack .modalBody` unterhalb der 6 Accordion-Sektionen (`.grid2`) und unmittelbar oberhalb von `.glossMedia` (`#glossImg`). Beim Öffnen wird `#glossAudio` zurückgesetzt und `#glossAudioWrap` ausgeblendet. Erst bei `loadedmetadata` wird `#glossAudioWrap` eingeblendet; bei `onerror` bleibt der Audio-Player ausgeblendet. |
-| `REQ-GLO-07` | **Sauberes Schließen & Audio-Stopp:** `closeGlossary()` pausiert und leert `#glossAudio`, blendet `#glossAudioWrap` aus und schließt `#glossaryBack` (entfernt `.show`, setzt `aria-hidden="true"`). Auslöser sind `#glossClose`, `#glossOk`, Klick auf das Backdrop (`#glossaryBack`) sowie die `Escape`-Taste. |
-| `REQ-GLO-08` | **Auf-/zuklappbare Eigeneinschätzung über den Erklärungen:** Direkt über `.grid2` (`1) Übersetzung`) liegt `#glossAssessDetails` (`<details class="miniCard glossAssessCard">`), beim Öffnen standardmäßig zugeklappt, mit aktuellem Stand in `#glossAssessBadge`, Stufenwahl `0`–`4` (`#glossAssessPicker`) und Speichern-Button (`#glossAssessSave`; Details siehe [self-assessment.md](./self-assessment.md)). |
+| `REQ-GLO-01` | **Direktes Öffnen ohne Fehlklick:** Ein Tipp auf einen Fachbegriff oder dessen Info-Symbol öffnet jederzeit das Detail-Popup für diesen Begriff im passenden Disziplin-Kontext, ohne dabei eine umliegende Auswahl-Checkbox der Übung versehentlich umzuschalten. |
+| `REQ-GLO-02` | **Tolerante Begriffserkennung:** Dekorative Symbole, Aufzählungszeichen, römische Nummerierungen (`I`–`X`) sowie Metadaten-Zusätze werden beim Zuordnen ignoriert, während romanisierte Zweitnamen (z. B. koreanische/chinesische Bezeichnungen in Klammern) erhalten bleiben – sodass derselbe Begriff aus allen Ansichten zuverlässig gefunden wird. |
+| `REQ-GLO-03` | **Vollständige Erklärungen mit intelligentem Fallback:** Existiert ein manuell gepflegter Fachartikel (u. a. für Chi Sao, 18 Ilbo-Unterscheidungen, 10 Animal Movements, 10 Kraftübungen), wird dieser angezeigt; andernfalls erzeugt die App automatisch eine kontextbezogene Erklärung (z. B. für TKD-Kicks oder Wing-Chun-Techniken) bzw. einen sinnvollen Standardtext, sodass kein Begriff leer bleibt. |
+| `REQ-GLO-04` | **Sechs aufklappbare Erklärungs-Sektionen & Varianten:** Das Popup gliedert die Erklärung in sechs einzeln auf- und zuklappbare Abschnitte: *1) Übersetzung* (standardmäßig offen), *2) Bewegung* (standardmäßig offen), *3) Ziel*, *4) Prinzip*, *5) Häufige Fehler* und *6) Coach Hinweise*. Besitzt eine Übung benannte Varianten (z. B. *Kniebeuge*, *Get-Ups*), werden diese im Bewegungsabschnitt strukturiert als Liste dargestellt. Übungen aus dem Ergänzungsbereich zeigen im Untertitel den Kontext *Kraft*. |
+| `REQ-GLO-05` | **Erklärungsbild am Ende mit Ausfallschutz:** Unterhalb der sechs Erklärungs-Sektionen erscheint ein passendes Erklärungsbild (inkl. Diagrammen für die 10 Hyongs). Ist kein spezifisches Bild vorhanden oder ein externes Bild nicht erreichbar, wird automatisch ein sauberes Standardbild statt eines fehlerhaften Bild-Symbols angezeigt. |
+| `REQ-GLO-06` | **Optionale Audio-Wiedergabe direkt über dem Bild:** Existiert eine passende Audio-Datei zum geöffneten Begriff (z. B. für Hyong-Ansagen), erscheint der Audio-Player direkt unterhalb der sechs Erklärungs-Sektionen und unmittelbar über dem Erklärungsbild. Existiert keine Audio-Datei, bleibt der Audio-Bereich vollständig ausgeblendet. |
+| `REQ-GLO-07` | **Sauberes Schließen & sofortiger Audio-Stopp:** Das Popup lässt sich über die Schließen-Buttons, einen Tipp auf den abgedunkelten Hintergrund oder die `Escape`-Taste schließen. Eine eventuell laufende Audio-Wiedergabe wird dabei sofort gestoppt und zurückgesetzt. |
+| `REQ-GLO-08` | **Eingebettete Eigeneinschätzung ganz oben:** Direkt über *1) Übersetzung* liegt ein zunächst zugeklappter Bereich für die persönliche Eigeneinschätzung (`0–4`), der bereits im zugeklappten Zustand die aktuelle Stufe zeigt und aufgeklappt eine Änderung und Speicherung erlaubt (Details siehe [self-assessment.md](./self-assessment.md)). |
+
+## 3. Fachliche Akzeptanzkriterien
+- [ ] **AK-1:** Wenn ich auf einen Fachbegriff oder das Info-Symbol einer Übung tippe, öffnet sich das Detail-Popup, ohne dass sich der Auswahlstatus der zugehörigen Checkbox ändert.
+- [ ] **AK-2:** Wenn sich das Popup öffnet, sind *1) Übersetzung* und *2) Bewegung* aufgeklappt; die Sektionen 3 bis 6 lassen sich einzeln auf- und zuklappen.
+- [ ] **AK-3:** Wenn zu einem Begriff (z. B. *Chon-Ji Hyong*) eine Audio-Datei existiert, erscheint der Audio-Player unterhalb der sechs Sektionen direkt über dem Bild; existiert keine Audio-Datei, ist kein Player sichtbar.
+- [ ] **AK-4:** Wenn kein eigenes Bild für eine Übung vorliegt, erscheint automatisch das Standardbild ohne defektes Bild-Icon.
+- [ ] **AK-5:** Wenn ich das Popup per `Escape`, Schließen-Button, *OK* oder Klick auf den Hintergrund schließe, bricht eine laufende Audio-Wiedergabe sofort ab.
 
 ---
 
-## 3. Wichtige DOM-IDs & Assets
-- **DOM-IDs:** `#glossaryBack`, `#glossTitle`, `#glossSub`, `#glossAssessDetails`, `#glossAssessHeadRing`, `#glossAssessBadge`, `#glossAssessDirtyDot`, `#glossAssessLiveRing`, `#glossAssessTitle`, `#glossAssessDesc`, `#glossAssessPicker`, `#glossAssessStatusDot`, `#glossAssessSyncHint`, `#glossAssessSave`, `#glossAudioWrap`, `#glossAudio`, `#glossT`, `#glossM`, `#glossZ`, `#glossP`, `#glossF`, `#glossC`, `#glossImg`, `#glossClose`, `#glossOk`
-- **Assets:**
-  - Bilder: `./pics/<slug>.png` + `./pics/default.png` (Fallback) sowie externe `.avif`-URLs in `TERM_IMAGES` für die 10 Hyongs
-  - Audio: `./audio/<slug>.mp3` (z. B. `chon_ji_hyong.mp3` … `gwang_gae_hyong.mp3`)
+# Teil 2 – Technischer Contract (Wie)
 
----
+> **Verbindliche technische Leitplanken** für Umsetzung, Wartung und KI-Agenten (siehe auch [ARCHITECTURE.md](../../ARCHITECTURE.md)).
 
-## 4. Akzeptanzkriterien
-- [ ] Klick auf einen Begriff oder `ⓘ` öffnet das Popup, ohne die zugehörige Übungs-Checkbox umzuschalten.
-- [ ] Sektionen 1 und 2 sind standardmäßig offen; Sektionen 3–6 lassen sich einzeln auf- und zuklappen.
-- [ ] Für einen Begriff mit passender Datei `./audio/<slug>.mp3` (z. B. `Chon-Ji Hyong`) erscheint der Audio-Player unterhalb der 6 Accordion-Sektionen direkt über `#glossImg`; für Begriffe ohne MP3 bleibt `#glossAudioWrap` unsichtbar.
-- [ ] Fehlt `./pics/<slug>.png`, zeigt `#glossImg` automatisch `./pics/default.png` ohne kaputtes Bild-Icon.
-- [ ] Schließen per `Esc`, `Schließen`, `OK` oder Backdrop-Klick stoppt eine laufende Audio-Wiedergabe sofort.
+## 4. Betroffene Dateien & Assets
+- **Primäre Dateien:** [index.html](../../index.html), [app.js](../../app.js), [style.css](../../style.css)
+- **Bilder (`/pics/*`):** `./pics/<slug>.png` + Fallback `DEFAULT_INFO_IMAGE = './pics/default.png'` sowie externe `.avif`-Diagramm-URLs in `TERM_IMAGES[canon]` für die 10 Hyongs
+- **Audio (`/audio/*`):** `./audio/<slug>.mp3` (z. B. `chon_ji_hyong.mp3` … `gwang_gae_hyong.mp3`)
 
----
+## 5. Stabile DOM-IDs & UI-Hooks
+- **Modal & Header:** `#glossaryBack` (`.show`, `aria-hidden="true" | "false"`), `.modalBody`, `#glossTitle`, `#glossSub`, `#glossClose`, `#glossOk`
+- **Eigeneinschätzung im Modal:** `#glossAssessDetails` (`<details class="miniCard glossAssessCard">`), `#glossAssessHeadRing`, `#glossAssessBadge`, `#glossAssessDirtyDot`, `#glossAssessLiveRing`, `#glossAssessTitle`, `#glossAssessDesc`, `#glossAssessPicker`, `#glossAssessStatusDot`, `#glossAssessSyncHint`, `#glossAssessSave`
+- **Erklärungen, Audio & Bild:** `.grid2` mit 6 `<details class="miniCard">`-Blöcken (`#glossT`, `#glossM`, `#glossZ`, `#glossP`, `#glossF`, `#glossC`; Varianten-Struktur `.glossMoveIntro`, `.glossVariantsHead`, `<ul class="glossVariantList">`), `#glossAudioWrap`, `#glossAudio`, `.glossMedia`, `#glossImg`
+- **Trigger-Hooks:** `.js-term` (erzeugt durch `makeTermUI()`) mit `data-term` und `data-ctx`
 
-## 5. Bekannte Ist-Details / Quirks
-- Im Code liegt die Audio-Initialisierung (`#glossAudio` / `#glossAudioWrap`) innerhalb von `if (imgEl) { ... }` – `#glossImg` muss daher im DOM existieren, damit Audio geladen wird.
+## 6. Technische Details & Schnittstellen
+- **Klick-Delegation:** Capture-Listener auf `document` reagiert auf `.js-term`, stoppt Event-Propagation und öffnet `#glossaryBack` via `openGlossary()` anhand von `data-term` und `data-ctx` (`'Weiteres'` → Anzeige `'Kraft'` in `#glossSub`).
+- **Normalisierung & Slugs:** `canonicalTerm(term)` entfernt führende Emojis/Symbole, Aufzählungszeichen, römische Ziffern (`I`–`X`) und Metadaten-Klammern, behält aber romanisierte Zweitnamen wie `(jeongul seogi)`. `slugifyForPic(term)` erzeugt Dateinamen-Slugs (Kleinschreibung, `ä→ae`, `ö→oe`, `ü→ue`, `ß→ss`, Leerzeichen → `_`).
+- **Inhaltsauflösung (`ensureGlossary()` / `prefillGlossary()`):** Priorität: (1) explizite `addGloss()`-Definitionen, (2) `autoEntry()`-Heuristiken (`tkdKickEntry`, `wcTechEntry`, Kontext-Patterns), (3) generischer Fallback. Fehlende Felder `f` und `c` werden über `ENTRY_EXTRAS` oder Standardtexte ergänzt; `variants` + `variantsTitle` steuern die Variantenliste in `#glossM`.
+- **Bildauflösung (`termImageUrl()`):** Priorität: (1) `entry.img`, (2) `TERM_IMAGES[canon]`, (3) `./pics/<slug>.png`, (4) `./pics/default.png` inkl. einmaligem `onerror`-Handler.
+- **Audio-Auflösung (`termAudioUrl(term)`):** Bildet `./audio/<slug>.mp3`. `#glossAudioWrap` liegt im `#glossaryBack .modalBody` direkt unter `.grid2` und unmittelbar über `.glossMedia` (`#glossImg`). Beim Öffnen Reset + Ausblenden; Einblendung erst bei `loadedmetadata`; bei `onerror` ausgeblendet. `closeGlossary()` pausiert und leert `#glossAudio`.
+
+## 7. Bekannte technische Ist-Details / Quirks
+- Die Audio-Initialisierung (`#glossAudio` / `#glossAudioWrap`) liegt in [app.js](../../app.js) innerhalb von `if (imgEl) { ... }` – `#glossImg` muss daher im DOM existieren, damit Audio geladen wird.
 - Die 10 Hyong-Diagramme in `TERM_IMAGES` verweisen auf externe URLs (online erforderlich; offline greift `onerror` → `./pics/default.png`).

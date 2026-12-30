@@ -1,46 +1,60 @@
 # Feature-Spec: Wissens-Quiz
 
 - **Bereichs-Präfix:** `REQ-QUIZ`
-- **Primäre Dateien:** [index.html](../../index.html), [quiz.js](../../quiz.js), [app.js](../../app.js), [style.css](../../style.css)
+- **Struktur:** Teil 1 (Fachliche Spezifikation / Produkt-Doku) · Teil 2 (Technischer Contract für Entwicklung & KI)
 
 ---
 
-## 1. Zweck & Scope
-Bietet in `#view-quiz` ein Multiple-Choice-Wissensquiz mit 10 zufälligen, eindeutigen Fragen pro Durchlauf aus 4 festen Disziplin-Fragenbanken. Die statischen Fragen liegen vollständig in [quiz.js](../../quiz.js) (`window.QUIZ_BANKS`), die Laufzeitlogik in [app.js](../../app.js).
+# Teil 1 – Fachliche Spezifikation (Was & Warum)
 
----
+> **Nutzer- und Produktperspektive:** Beschreibt Spielablauf, Fragenumfang, Bewertung und Rückmeldungen des Wissens-Quiz ohne Implementierungsdetails. Technische Contracts, Daten-Invarianten und DOM-IDs stehen in **Teil 2**.
 
-## 2. Funktionale Anforderungen
+## 1. Zweck & Nutzen
+Ermöglicht spielerisches Überprüfen und Festigen von Kampfsport- und Trainingswissen in kompakten 10-Fragen-Runden aus vier wählbaren Themengebieten mit direktem Feedback nach jeder Antwort.
+
+## 2. Fachliche Anforderungen
 
 | ID | Anforderung |
 | --- | --- |
-| `REQ-QUIZ-01` | **4 Disziplin-Fragenbanken (`window.QUIZ_BANKS`):** `quiz.js` exportiert 4 statische Fragenbanken mit insgesamt 700 Fragen (Schema `{ type: "mcq" \| "cloze", q: string, options: [string, string, string, string], a: 0\|1\|2\|3 }`): `tkd` (200: 100 MCQ + 100 Cloze), `wc` (200: 100 MCQ + 100 Cloze), `ma` (200: 100 MCQ + 100 Cloze) und `kraft` (100: 50 MCQ + 50 Cloze). |
-| `REQ-QUIZ-02` | **Disziplin-Auswahl & Start-Freigabe:** Im Setup-Screen (`#quiz-setup`) wählt der Nutzer eine Disziplin über `#quiz-pick-tkd`, `#quiz-pick-wc`, `#quiz-pick-ma` oder `#quiz-pick-kraft`. Die aktive Auswahl wird mit `.primary` markiert und in `#quiz-modePill` angezeigt. `#quiz-start` wird erst aktiviert, wenn die gewählte Bank mindestens `10` Fragen enthält. |
-| `REQ-QUIZ-03` | **10 eindeutige Zufallsfragen pro Durchlauf:** `pickUniqueQuestions(bank, 10)` mischt eine Kopie der Bank per Fisher-Yates-Shuffle (`Math.random()`) und zieht bis zu 10 Fragen ohne doppelten getrimmten Fragetext (`q`). Sowohl `mcq`- als auch `cloze`-Fragen werden einheitlich als 4 Antwort-Buttons (`A)`–`D)`) in der definierten Reihenfolge dargestellt. |
-| `REQ-QUIZ-04` | **Sofort-Feedback & Antwort-Sperre:** Beim Klick auf eine Option (`.quizOpt`) prüft `quizAnswer(i)` exakt gegen `qobj.a`, sperrt alle 4 Optionen (`disabled`), markiert die richtige Antwort mit `.correct` und eine falsche Auswahl mit `.wrong`. Bei richtiger Antwort steigt `score` um `1` (`#quiz-feedback`: `✅ Korrekt`), bei falscher Antwort zeigt `#quiz-feedback` `❌ Falsch – richtig ist <A-D>`. Danach wird `#quiz-next` aktiviert. |
-| `REQ-QUIZ-05` | **Ergebnis-Auswertung & Neustart:** Nach der 10. Frage zeigt `#quiz-result` in `#quiz-resultText` `Du hast <score> / 10 Punkte erreicht.` plus gestaffeltes Feedback (`=== 10`, `>= 8`, `>= 5`, `< 5`). `#quiz-again` startet sofort einen neuen 10-Fragen-Durchlauf in derselben Disziplin; `#quiz-restart` (`↺ Neu`) setzt inkl. Disziplin-Auswahl zurück auf `#quiz-setup`. |
-| `REQ-QUIZ-06` | **Flüchtiger In-Memory-Zustand:** `quizState` wird ausschließlich im Speicher gehalten (kein `localStorage`). Ein Wechsel zu anderen App-Views und zurück erhält ein laufendes Quiz; der globale Header-Reset (`#resetAllBtn`) setzt das Quiz **nicht** zurück. |
+| `REQ-QUIZ-01` | **Vier feste Themen-Fragenbanken (700 Fragen gesamt):** Das Quiz umfasst vier eigenständige Disziplinen mit insgesamt 700 Fragen aus klassischen Wissensfragen und Lückentext-Aufgaben: **Taekwondo** (200 Fragen: 100 Wissensfragen + 100 Lückentexte), **Wing Chun** (200 Fragen: 100 + 100), **Martial Arts allgemein** (200 Fragen: 100 + 100) und **Krafttraining** (100 Fragen: 50 + 50). Jede Frage bietet genau vier eindeutig voneinander unterscheidbare Antwortmöglichkeiten. |
+| `REQ-QUIZ-02` | **Disziplin-Auswahl vor dem Start:** Auf der Startseite des Quiz wählt der Nutzer zuerst eine der vier Disziplinen aus. Die gewählte Disziplin wird visuell hervorgehoben und in der Statusleiste angezeigt. Erst nach einer gültigen Auswahl (mit mindestens `10` verfügbaren Fragen) lässt sich das Quiz starten. |
+| `REQ-QUIZ-03` | **Zehn eindeutige Zufallsfragen pro Runde:** Jeder Durchlauf zieht zufällig bis zu 10 Fragen aus der gewählten Disziplin, ohne dass derselbe Fragetext in einer Runde doppelt vorkommt. Sowohl Wissensfragen als auch Lückentext-Fragen werden einheitlich mit vier Antwort-Buttons (`A)` bis `D)`) dargestellt. |
+| `REQ-QUIZ-04` | **Sofort-Feedback & Schutz vor Mehrfachwertung:** Nach Auswahl einer Antwort werden alle vier Antwort-Buttons sofort gesperrt, die richtige Antwort grün markiert und eine falsche Auswahl rot hervorgehoben. Bei richtiger Antwort steigt der Punktestand um `1` (*„✅ Korrekt“*), bei falscher Antwort wird der korrekte Buchstabe angezeigt (*„❌ Falsch – richtig ist <A–D>“*). Erst danach lässt sich die nächste Frage öffnen. |
+| `REQ-QUIZ-05` | **Ergebnis-Auswertung & Neustart:** Nach der 10. Frage erscheint eine Auswertung mit erreichter Punktzahl (*„Du hast X / 10 Punkte erreicht.“*) und gestaffeltem Feedback (`10`, `8–9`, `5–7`, `< 5` Punkte). Von dort kann der Nutzer sofort eine neue 10-Fragen-Runde in derselben Disziplin starten (*Nochmal spielen*) oder komplett zur Disziplin-Auswahl zurückkehren (*↺ Neu*). |
+| `REQ-QUIZ-06` | **Sitzungsbezogener Zustand:** Der Fortschritt einer laufenden Quiz-Runde bleibt beim Wechseln in andere App-Bereiche und auch bei einem globalen Reset des Trainingsplans erhalten, wird aber nicht dauerhaft über ein Neuladen der App hinweg gespeichert. |
+
+## 3. Fachliche Akzeptanzkriterien
+- [ ] **AK-1:** Wenn ich das Quiz öffne und noch keine Disziplin gewählt habe, ist *Start Quiz* deaktiviert.
+- [ ] **AK-2:** Wenn ich eine der vier Disziplinen wähle und das Quiz starte, erscheinen nacheinander 10 Fragen mit je vier Antwort-Buttons (`A)`–`D)`), ohne dass ein Fragetext doppelt vorkommt.
+- [ ] **AK-3:** Wenn ich nach dem Beantworten einer Frage erneut auf Antwort-Buttons tippe, verändert sich mein Punktestand nicht.
+- [ ] **AK-4:** Wenn ich die 10. Frage beendet habe, erscheint der Ergebnisbildschirm mit korrekter Punktzahl und passender Feedback-Stufe.
+- [ ] **AK-5:** Wenn ich *Nochmal spielen* wähle, startet direkt eine neue Runde derselben Disziplin; wähle ich *↺ Neu*, kehre ich zur Disziplin-Auswahl zurück.
 
 ---
 
-## 3. Daten-Invarianten (`quiz.js`) & DOM-IDs
-- **Skript-Ladereihenfolge:** `quiz.js` muss in [index.html](../../index.html) **vor** `app.js` geladen werden (`data.js` → `quiz.js` → `app.js`).
-- **Fragen-Invarianten:** Jede Frage besitzt genau 4 nicht-identische Optionen, nicht-leeres `q`, eindeutiges `q` innerhalb ihrer Bank und `a ∈ {0, 1, 2, 3}`.
-- **DOM-IDs:** `#view-quiz`, `#quiz-modePill`, `#quiz-progressPill`, `#quiz-scorePill`, `#quiz-restart`, `#quiz-setup`, `#quiz-pick-tkd`, `#quiz-pick-wc`, `#quiz-pick-ma`, `#quiz-pick-kraft`, `#quiz-start`, `#quiz-play`, `#quiz-question`, `#quiz-options`, `#quiz-next`, `#quiz-feedback`, `#quiz-result`, `#quiz-resultText`, `#quiz-again`
+# Teil 2 – Technischer Contract (Wie)
 
----
+> **Verbindliche technische Leitplanken** für Umsetzung, Wartung und KI-Agenten (siehe auch [ARCHITECTURE.md](../../ARCHITECTURE.md)).
 
-## 4. Akzeptanzkriterien
-- [ ] Vor Auswahl einer Disziplin ist `#quiz-start` deaktiviert.
-- [ ] Nach Wahl einer der 4 Disziplinen und Klick auf `Start Quiz` werden nacheinander 10 Fragen mit je 4 Antwort-Buttons (`A)`–`D)`) gestellt, ohne dass ein exakter Fragetext doppelt vorkommt.
-- [ ] Mehrfachklick auf Optionen nach Beantwortung verändert den Punktestand nicht.
-- [ ] Nach der 10. Frage erscheint der Ergebnis-Screen mit korrektem Punktestand und passender Feedback-Stufe.
-- [ ] `Nochmal spielen` startet direkt eine neue Runde derselben Disziplin; `↺ Neu` kehrt zur Disziplin-Auswahl zurück.
+## 4. Betroffene Dateien & Daten-Invarianten (`quiz.js`)
+- **Primäre Dateien:** [index.html](../../index.html), [quiz.js](../../quiz.js), [app.js](../../app.js), [style.css](../../style.css)
+- **Skript-Ladereihenfolge (zwingend):** `data.js` → `quiz.js` → `app.js` in [index.html](../../index.html).
+- **Fragenbanken (`window.QUIZ_BANKS`):** Keys `tkd` (200), `wc` (200), `ma` (200), `kraft` (100). Schema je Eintrag:
+  `{ type: "mcq" | "cloze", q: string, options: [string, string, string, string], a: 0 | 1 | 2 | 3 }`
+- **CI-geprüfte Invarianten (`.github/workflows/spec-check.yml`):** Mindestens 10 Fragen pro Bank, nicht-leeres und innerhalb der Bank eindeutiges getrimmtes `q`, exakt 4 paarweise verschiedene Optionen, `a ∈ {0, 1, 2, 3}`.
 
----
+## 5. Stabile DOM-IDs & UI-Hooks
+- **Container & Meta:** `#view-quiz`, `#quiz-modePill`, `#quiz-progressPill`, `#quiz-scorePill`, `#quiz-restart`
+- **Setup-Screen:** `#quiz-setup`, `#quiz-pick-tkd`, `#quiz-pick-wc`, `#quiz-pick-ma`, `#quiz-pick-kraft` (aktiv: `.primary`), `#quiz-start`
+- **Spiel- & Ergebnis-Screen:** `#quiz-play`, `#quiz-question`, `#quiz-options` (`.quizOpt`, `.correct`, `.wrong`, `disabled`), `#quiz-next`, `#quiz-feedback`, `#quiz-result`, `#quiz-resultText`, `#quiz-again`
 
-## 5. Bekannte Ist-Details / Quirks
+## 6. Technische Details & Laufzeitlogik
+- **Zufallsziehung:** `pickUniqueQuestions(bank, 10)` mischt eine Kopie der Bank per Fisher-Yates-Shuffle (`Math.random()`) und dedupliziert nach getrimmtem Fragetext `q`.
+- **Antwort-Prüfung:** `quizAnswer(i)` vergleicht gegen `qobj.a`, sperrt alle `.quizOpt`, setzt `.correct`/`.wrong` und aktiviert `#quiz-next`.
+- **Zustand:** `quizState` liegt ausschließlich In-Memory (kein `localStorage`-Key; unberührt von `#resetAllBtn`).
+
+## 7. Bekannte technische Ist-Details / Quirks
 - **Fortschritts-Pill auf Ergebnisseite:** Nach der 10. Frage inkrementiert `quizNext()` `quizState.idx` auf `10`, wodurch `quizUpdateMeta()` auf dem Ergebnisbildschirm `Frage 11 / 10` anzeigt.
-- **Konzept-Überschneidungen pro Lauf:** Da `TKD` und `WC` teilweise mehrere umformulierte Varianten derselben Grundlage (sowie MCQ- und Cloze-Paare) enthalten und nur nach exaktem `q`-String dedupliziert wird, kann derselbe Fakt in einer Runde mehrfach in anderer Formulierung erscheinen.
+- **Konzept-Überschneidungen pro Lauf:** Da `tkd` und `wc` teilweise umformulierte Varianten derselben Grundlage (sowie MCQ- und Cloze-Paare) enthalten und nur nach exaktem `q`-String dedupliziert wird, kann derselbe Fakt in einer Runde mehrfach in anderer Formulierung erscheinen.
 - **Fester Nenner `/ 10`:** Fortschritts- und Ergebnistext kodieren `/ 10` fest statt `quizState.questions.length`.
 - **Nicht implementiert:** Keine Highscores/Statistiken, keine Streaks, keine Spaced-Repetition, keine Erklärtexte/Hinweise, keine Glossar-Verlinkung aus Fragen heraus, keine Quiz-spezifischen Tastenkürzel.

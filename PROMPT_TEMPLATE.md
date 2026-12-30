@@ -8,10 +8,10 @@ Stabile, nachvollziehbare KI-Änderungen nach **Spec-Driven Development (SDD)** 
 
 ## Regeln
 - Lies zuerst `AGENTS.md`, `ARCHITECTURE.md` und die betroffene Spec unter `specs/features/`.
-- **Spec-First:** Bei neuen Features oder Verhaltensänderungen zuerst eine Change-Spec (`specs/changes/<name>.md` nach `specs/changes/TEMPLATE.md`) oder ein Spec-Delta vorschlagen und vor Code-Änderungen abstimmen.
+- **Spec-First & Zwei-Zonen-Prinzip:** Bei neuen Features oder Verhaltensänderungen zuerst eine Change-Spec (`specs/changes/<name>.md` nach `specs/changes/TEMPLATE.md`) vorschlagen und vor Code-Änderungen abstimmen – **Teil 1** strikt fachlich ohne Code-/DOM-Begriffe, **Teil 2** als technischer Contract.
 - Nur punktuell ändern, keine unaufgeforderten Refactorings.
 - Bestehende DOM-IDs und `localStorage`-Keys nicht ohne Migrationsplan ändern.
-- Nach Abschluss der Umsetzung: betroffene `specs/features/*.md` (und ggf. `ARCHITECTURE.md`) aktualisieren und Akzeptanzkriterien prüfen.
+- Nach Abschluss der Umsetzung: betroffene `specs/features/*.md` (Teil 1 fachlich, Teil 2 technisch) sowie ggf. `ARCHITECTURE.md` aktualisieren und Akzeptanzkriterien prüfen.
 
 ## Änderungsanforderung
 [HIER BESCHREIBEN]

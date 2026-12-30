@@ -1,7 +1,7 @@
 # Martial Repertoire App – Architektur & Dokumentation
 
-> **Rolle dieses Dokuments:** Beschreibt das technische **Wie** (Struktur, Invarianten, Datenfluss, DOM-IDs).
-> Fachliche Anforderungen & Akzeptanzkriterien (**Was**) liegen in [specs/REQUIREMENTS.md](./specs/REQUIREMENTS.md) und `specs/features/*.md`.
+> **Rolle dieses Dokuments:** Beschreibt die übergreifende technische Architektur (**Wie**: Struktur, Invarianten, Datenfluss, DOM-IDs).
+> Feature-Spezifikationen liegen in [specs/REQUIREMENTS.md](./specs/REQUIREMENTS.md) und `specs/features/*.md` – jeweils nach dem **Zwei-Zonen-Prinzip** getrennt in **Teil 1 (Fachlich / Was)** und **Teil 2 (Technischer Contract / Wie)**.
 > Verbindliche Arbeitsregeln für Änderungen stehen in [AGENTS.md](./AGENTS.md).
 
 ## 1. Ziel & Zweck der App
@@ -35,7 +35,7 @@ Die App ist eine clientseitige Web-App (Vanilla HTML/CSS/JS) zur Unterstützung 
 ├── /audio                    # MP3-Dateien für Glossar & Timer-Textmodus
 ├── /pics                     # Erklärungsbilder + default.png Fallback
 ├── /icons                    # App-Icons (192px, 512px, maskable)
-├── /specs                    # Fachliche Spezifikationen (Baseline + Change-Specs)
+├── /specs                    # Spezifikationen (Zwei-Zonen-Prinzip: Teil 1 Fachlich / Teil 2 Technisch)
 │   ├── REQUIREMENTS.md
 │   ├── features/*.md
 │   └── changes/TEMPLATE.md
