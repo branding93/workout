@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-30T15:51:43.732Z",
+  "updatedAt": "2026-12-30T15:51:48.254Z",
   "items": {
     "15 Grundübungen": {
       "level": 4,
@@ -101,6 +101,10 @@
     "Hwa-Rang Hyong": {
       "level": 2,
       "updatedAt": "2026-12-30T15:39:40.217Z"
+    },
+    "Hängen (Klimmzugstange)": {
+      "level": 3,
+      "updatedAt": "2026-12-30T15:51:48.254Z"
     },
     "Jam Sao": {
       "level": 2,
