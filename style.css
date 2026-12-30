@@ -1742,6 +1742,33 @@ details.miniCard > .v{
   gap: 8px;
   flex-wrap: wrap;
 }
+.glossAssessMiniRing{
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 999px;
+  background: #fff;
+  box-shadow: 0 2px 6px rgba(2,6,23,.07);
+  flex: 0 0 auto;
+}
+.glossAssessMiniRing .assessRingSvg{
+  width: 24px;
+  height: 24px;
+}
+.glossAssessMiniNum{
+  position: relative;
+  z-index: 1;
+  font-size: 11px;
+  font-weight: 1000;
+  line-height: 1;
+  color: var(--lvl-text, #334155);
+}
+.glossAssessMiniRing.lvl-0 .glossAssessMiniNum{
+  color: #334155;
+}
 .glossAssessBadge{
   display: inline-flex;
   align-items: center;
@@ -1753,48 +1780,117 @@ details.miniCard > .v{
   border: 1px solid var(--lvl-border, #cbd5e1);
   color: var(--lvl-text, #475569);
 }
+.glossAssessDirtyDot{
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: #f59e0b;
+  flex: 0 0 auto;
+}
 .glossAssessBody{
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 11px;
+}
+.glossAssessHero{
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: 16px;
+  background: rgba(255,255,255,.92);
+  border: 1px solid rgba(15,23,42,.10);
+  box-shadow: 0 4px 14px rgba(2,6,23,.04);
+}
+.glossAssessLiveRing{
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  flex: 0 0 auto;
+}
+.glossAssessLiveRing .assessRingSvg{
+  width: 56px;
+  height: 56px;
+}
+.glossAssessLiveCenter{
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+}
+.glossAssessLiveNum{
+  font-size: 18px;
+  font-weight: 1000;
+  color: var(--lvl-text, #334155);
+}
+.glossAssessLiveRing.lvl-0 .glossAssessLiveNum{
+  color: #334155;
+}
+.glossAssessLiveOf{
+  font-size: 10px;
+  font-weight: 800;
+  color: #94a3b8;
+  margin-top: 2px;
+}
+.glossAssessHeroText{
+  min-width: 0;
+  flex: 1 1 auto;
+}
+.glossAssessTitle{
+  font-size: 13.5px;
+  font-weight: 1000;
+  color: var(--lvl-text, #0f172a);
+  line-height: 1.2;
+}
+.glossAssessDesc{
+  margin-top: 3px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #475569;
+  line-height: 1.35;
 }
 .glossAssessPicker{
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 6px;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 16px;
+  background: #f1f5f9;
+  border: 1px solid rgba(15,23,42,.10);
 }
 .assessOpt{
   padding: 8px 4px;
   border-radius: 12px;
-  border: 1px solid var(--lvl-border, #cbd5e1);
-  background: var(--lvl-bg, #f1f5f9);
-  color: var(--lvl-text, #475569);
+  border: 0;
+  background: transparent;
+  color: #475569;
   font-weight: 1000;
   font-size: 13px;
   cursor: pointer;
   transition: transform .14s ease, box-shadow .14s ease, background-color .14s ease, color .14s ease;
 }
 .assessOpt:hover{
-  transform: translateY(-1px);
+  background: rgba(255,255,255,.75);
+  color: #0f172a;
 }
 .assessOpt.active{
   background: var(--lvl-color, #0f172a);
-  border-color: var(--lvl-color, #0f172a);
   color: #fff;
-  box-shadow: 0 6px 16px rgba(2,6,23,.16);
+  box-shadow: 0 5px 14px rgba(2,6,23,.18);
+}
+.assessOpt.active:hover{
+  background: var(--lvl-color, #0f172a);
+  color: #fff;
 }
 .assessOpt:focus-visible{
   outline: 2px solid var(--focus);
   outline-offset: 2px;
-}
-.glossAssessDesc{
-  font-size: 12.5px;
-  font-weight: 800;
-  color: #0f172a;
-  background: rgba(255,255,255,.85);
-  border: 1px solid rgba(15,23,42,.10);
-  border-radius: 12px;
-  padding: 8px 10px;
 }
 .glossAssessActions{
   display: flex;
@@ -1802,11 +1898,32 @@ details.miniCard > .v{
   justify-content: space-between;
   gap: 10px;
   flex-wrap: wrap;
+  padding-top: 8px;
+  border-top: 1px solid rgba(15,23,42,.08);
 }
+.glossAssessSyncWrap{
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+.glossAssessStatusDot{
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  flex: 0 0 auto;
+  background: #10b981;
+}
+.glossAssessStatusDot.is-dirty{ background: #f59e0b; }
+.glossAssessStatusDot.is-err{ background: #ef4444; }
+.glossAssessStatusDot.is-local{ background: #94a3b8; }
 .glossAssessSyncHint{
   font-size: 12px;
   color: var(--muted);
   font-weight: 700;
+}
+.glossAssessSyncHint.is-dirty{
+  color: #b45309;
 }
 
 

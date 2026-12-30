@@ -486,17 +486,29 @@
         <details id="glossAssessDetails" class="miniCard glossAssessCard">
           <summary class="k">
             <span class="glossAssessHead">
-              <span>🎯 Eigeneinschätzung</span>
-              <span id="glossAssessBadge" class="glossAssessBadge lvl-0">Stufe 0 / 4</span>
+              <span id="glossAssessHeadRing" class="glossAssessMiniRing lvl-0" aria-hidden="true"></span>
+              <span>Eigeneinschätzung</span>
+              <span id="glossAssessBadge" class="glossAssessBadge lvl-0">Offen · 0/4</span>
+              <span id="glossAssessDirtyDot" class="glossAssessDirtyDot hidden" title="Ungespeicherte Änderung"
+                aria-hidden="true"></span>
             </span>
           </summary>
           <div class="v glossAssessBody">
+            <div class="glossAssessHero">
+              <div id="glossAssessLiveRing" class="glossAssessLiveRing lvl-0" aria-hidden="true"></div>
+              <div class="glossAssessHeroText">
+                <div id="glossAssessTitle" class="glossAssessTitle lvl-0">Offen / Start</div>
+                <div id="glossAssessDesc" class="glossAssessDesc">Noch nicht geübt oder neu im Repertoire</div>
+              </div>
+            </div>
             <div id="glossAssessPicker" class="glossAssessPicker" role="group"
               aria-label="Eigeneinschätzung Stufe 0 bis 4"></div>
-            <div id="glossAssessDesc" class="glossAssessDesc">Stufe 0: Offen / Start</div>
             <div class="glossAssessActions">
-              <span id="glossAssessSyncHint" class="glossAssessSyncHint">Nur lokal (kein GitHub-Token)</span>
-              <button id="glossAssessSave" class="btn primary" type="button">💾 Speichern</button>
+              <span class="glossAssessSyncWrap">
+                <span id="glossAssessStatusDot" class="glossAssessStatusDot is-saved" aria-hidden="true"></span>
+                <span id="glossAssessSyncHint" class="glossAssessSyncHint">Gespeichert · Nur lokal</span>
+              </span>
+              <button id="glossAssessSave" class="btn primary" type="button">✓ Gespeichert</button>
             </div>
           </div>
         </details>

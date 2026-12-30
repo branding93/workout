@@ -603,11 +603,11 @@ function escapeAttr(s) { return escapeHtml(s).replace(/"/g, '&quot;'); }
 
   // ========= Eigeneinschätzung (Stufen 0–4) & GitHub-Sync =========
   const ASSESS_LEVELS = [
-    { v: 0, label: 'Offen / Start', color: '#94a3b8' },
-    { v: 1, label: 'Kennengelernt (grober Ablauf)', color: '#ef4444' },
-    { v: 2, label: 'In Übung (noch unsicher/langsam)', color: '#f59e0b' },
-    { v: 3, label: 'Sicher (saubere Technik)', color: '#0284c7' },
-    { v: 4, label: 'Gemeistert (präzise & abrufbar)', color: '#10b981' }
+    { v: 0, short: 'Offen', title: 'Offen / Start', desc: 'Noch nicht geübt oder neu im Repertoire', label: 'Offen / Start', color: '#94a3b8' },
+    { v: 1, short: 'Start', title: 'Kennengelernt', desc: 'Grober Ablauf bekannt, noch stockend', label: 'Kennengelernt (grober Ablauf)', color: '#ef4444' },
+    { v: 2, short: 'Übung', title: 'In Übung', desc: 'Ablauf sitzt, Tempo & Struktur im Aufbau', label: 'In Übung (noch unsicher/langsam)', color: '#f59e0b' },
+    { v: 3, short: 'Sicher', title: 'Sicher', desc: 'Saubere Technik, stabil & kontrolliert', label: 'Sicher (saubere Technik)', color: '#0284c7' },
+    { v: 4, short: 'Meister', title: 'Gemeistert', desc: 'Präzise, flüssig & jederzeit abrufbar', label: 'Gemeistert (präzise & abrufbar)', color: '#10b981' }
   ];
   const ASSESS_MIGRATIONS = {
     'Klimmzüge (optional)': 'Klimmzüge',
@@ -858,6 +858,7 @@ function escapeAttr(s) { return escapeHtml(s).replace(/"/g, '&quot;'); }
     let btn = document.getElementById('ghSyncBtn');
     let statusEl = document.getElementById('ghSyncStatus');
     let popupHint = document.getElementById('glossAssessSyncHint');
+    let popupDot = document.getElementById('glossAssessStatusDot');
 
     if (dot) {
       dot.classList.remove('is-local', 'is-ok', 'is-busy', 'is-err');
@@ -869,15 +870,26 @@ function escapeAttr(s) { return escapeHtml(s).replace(/"/g, '&quot;'); }
     if (statusEl) {
       statusEl.textContent = 'Status: ' + ghSyncState.message;
     }
+    let savedLvl = _glossAssessCanon ? getAssessmentLevel(_glossAssessCanon) : _glossAssessDraft;
+    let isDirty = !!_glossAssessCanon && (_glossAssessDraft !== savedLvl);
+    if (popupDot) {
+      popupDot.classList.remove('is-dirty', 'is-err', 'is-local');
+      if (isDirty) popupDot.classList.add('is-dirty');
+      else if (ghSyncState.mode === 'err') popupDot.classList.add('is-err');
+      else if (!ghSyncConfig.token) popupDot.classList.add('is-local');
+    }
     if (popupHint) {
-      if (!ghSyncConfig.token) {
-        popupHint.textContent = 'Nur lokal (kein GitHub-Token)';
+      popupHint.classList.toggle('is-dirty', isDirty);
+      if (isDirty) {
+        popupHint.textContent = 'Änderung noch nicht gespeichert';
+      } else if (!ghSyncConfig.token) {
+        popupHint.textContent = 'Gespeichert · Nur lokal';
       } else if (ghSyncState.mode === 'busy') {
         popupHint.textContent = 'Synchronisiere mit GitHub …';
       } else if (ghSyncState.mode === 'err') {
-        popupHint.textContent = 'Lokal aktiv (letzter GitHub-Sync fehlgeschlagen)';
+        popupHint.textContent = 'Lokal gespeichert (GitHub-Sync fehlgeschlagen)';
       } else {
-        popupHint.textContent = 'GitHub Sync aktiv (' + ghSyncConfig.repo + '@' + ghSyncConfig.branch + ')';
+        popupHint.textContent = 'Gespeichert · GitHub Sync aktiv';
       }
     }
   }
@@ -1160,18 +1172,53 @@ function escapeAttr(s) { return escapeHtml(s).replace(/"/g, '&quot;'); }
   let _glossAssessDraft = 0;
 
   function renderPopupAssessment() {
+    let headRing = document.getElementById('glossAssessHeadRing');
     let badge = document.getElementById('glossAssessBadge');
-    let picker = document.getElementById('glossAssessPicker');
+    let dirtyDot = document.getElementById('glossAssessDirtyDot');
+    let liveRing = document.getElementById('glossAssessLiveRing');
+    let titleEl = document.getElementById('glossAssessTitle');
     let desc = document.getElementById('glossAssessDesc');
-    let m = assessLevelMeta(_glossAssessDraft);
+    let picker = document.getElementById('glossAssessPicker');
+    let saveBtn = document.getElementById('glossAssessSave');
 
+    let m = assessLevelMeta(_glossAssessDraft);
+    let savedLvl = _glossAssessCanon ? getAssessmentLevel(_glossAssessCanon) : _glossAssessDraft;
+    let isDirty = !!_glossAssessCanon && (_glossAssessDraft !== savedLvl);
+
+    function setLvlClass(el, v) {
+      if (!el) return;
+      el.classList.remove('lvl-0', 'lvl-1', 'lvl-2', 'lvl-3', 'lvl-4');
+      el.classList.add('lvl-' + v);
+    }
+
+    if (headRing) {
+      setLvlClass(headRing, m.v);
+      headRing.innerHTML = buildAssessRingSVG(m.v) + '<span class="glossAssessMiniNum">' + m.v + '</span>';
+    }
     if (badge) {
-      badge.textContent = 'Stufe ' + m.v + ' / 4';
-      badge.classList.remove('lvl-0', 'lvl-1', 'lvl-2', 'lvl-3', 'lvl-4');
-      badge.classList.add('lvl-' + m.v);
+      badge.textContent = m.short + ' · ' + m.v + '/4';
+      setLvlClass(badge, m.v);
+    }
+    if (dirtyDot) {
+      dirtyDot.classList.toggle('hidden', !isDirty);
+    }
+    if (liveRing) {
+      setLvlClass(liveRing, m.v);
+      liveRing.innerHTML = buildAssessRingSVG(m.v) +
+        '<span class="glossAssessLiveCenter">' +
+        '<span class="glossAssessLiveNum">' + m.v + '</span>' +
+        '<span class="glossAssessLiveOf">von 4</span>' +
+        '</span>';
+    }
+    if (titleEl) {
+      titleEl.textContent = m.title;
+      setLvlClass(titleEl, m.v);
     }
     if (desc) {
-      desc.textContent = 'Stufe ' + m.v + ': ' + m.label;
+      desc.textContent = m.desc;
+    }
+    if (saveBtn) {
+      saveBtn.textContent = isDirty ? '💾 Speichern' : '✓ Gespeichert';
     }
     if (picker) {
       picker.innerHTML = '';
@@ -1181,7 +1228,7 @@ function escapeAttr(s) { return escapeHtml(s).replace(/"/g, '&quot;'); }
         b.className = 'assessOpt lvl-' + lvl.v + (lvl.v === _glossAssessDraft ? ' active' : '');
         b.textContent = String(lvl.v);
         b.setAttribute('aria-pressed', lvl.v === _glossAssessDraft ? 'true' : 'false');
-        b.setAttribute('title', 'Stufe ' + lvl.v + ': ' + lvl.label);
+        b.setAttribute('title', 'Stufe ' + lvl.v + ': ' + lvl.title);
         b.addEventListener('click', function () {
           _glossAssessDraft = lvl.v;
           renderPopupAssessment();

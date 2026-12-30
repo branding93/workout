@@ -26,7 +26,7 @@ Bietet ein zentrales Detail-Modal (`#glossaryBack`) für alle Fachbegriffe, Tech
 ---
 
 ## 3. Wichtige DOM-IDs & Assets
-- **DOM-IDs:** `#glossaryBack`, `#glossTitle`, `#glossSub`, `#glossAssessDetails`, `#glossAssessBadge`, `#glossAssessPicker`, `#glossAssessDesc`, `#glossAssessSyncHint`, `#glossAssessSave`, `#glossAudioWrap`, `#glossAudio`, `#glossT`, `#glossM`, `#glossZ`, `#glossP`, `#glossF`, `#glossC`, `#glossImg`, `#glossClose`, `#glossOk`
+- **DOM-IDs:** `#glossaryBack`, `#glossTitle`, `#glossSub`, `#glossAssessDetails`, `#glossAssessHeadRing`, `#glossAssessBadge`, `#glossAssessDirtyDot`, `#glossAssessLiveRing`, `#glossAssessTitle`, `#glossAssessDesc`, `#glossAssessPicker`, `#glossAssessStatusDot`, `#glossAssessSyncHint`, `#glossAssessSave`, `#glossAudioWrap`, `#glossAudio`, `#glossT`, `#glossM`, `#glossZ`, `#glossP`, `#glossF`, `#glossC`, `#glossImg`, `#glossClose`, `#glossOk`
 - **Assets:**
   - Bilder: `./pics/<slug>.png` + `./pics/default.png` (Fallback) sowie externe `.avif`-URLs in `TERM_IMAGES` für die 10 Hyongs
   - Audio: `./audio/<slug>.mp3` (z. B. `chon_ji_hyong.mp3` … `gwang_gae_hyong.mp3`)
