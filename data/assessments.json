@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-30T15:53:06.720Z",
+  "updatedAt": "2026-12-30T15:53:10.922Z",
   "items": {
     "15 Grundübungen": {
       "level": 4,
@@ -65,6 +65,10 @@
     "Crunches": {
       "level": 4,
       "updatedAt": "2026-12-30T15:52:05.799Z"
+    },
+    "Dehnen (Cooldown)": {
+      "level": 4,
+      "updatedAt": "2026-12-30T15:53:10.922Z"
     },
     "Dollyo Chagui": {
       "level": 3,
