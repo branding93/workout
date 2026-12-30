@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-30T15:49:30.779Z",
+  "updatedAt": "2026-12-30T15:49:36.259Z",
   "items": {
     "15 Grundübungen": {
       "level": 4,
@@ -85,6 +85,10 @@
     "Gwang-Gae Hyong": {
       "level": 2,
       "updatedAt": "2026-12-30T15:39:55.577Z"
+    },
+    "Huen Sao": {
+      "level": 3,
+      "updatedAt": "2026-12-30T15:49:36.259Z"
     },
     "Hwa-Rang Hyong": {
       "level": 2,
