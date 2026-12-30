@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-30T15:52:32.129Z",
+  "updatedAt": "2026-12-30T15:52:40.824Z",
   "items": {
     "15 Grundübungen": {
       "level": 4,
@@ -117,6 +117,10 @@
     "Hängen (Klimmzugstange)": {
       "level": 3,
       "updatedAt": "2026-12-30T15:51:48.254Z"
+    },
+    "Jab-Cross": {
+      "level": 3,
+      "updatedAt": "2026-12-30T15:52:40.824Z"
     },
     "Jam Sao": {
       "level": 2,
