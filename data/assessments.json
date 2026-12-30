@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-30T15:52:44.965Z",
+  "updatedAt": "2026-12-30T15:52:53.085Z",
   "items": {
     "15 Grundübungen": {
       "level": 4,
@@ -241,6 +241,10 @@
     "Scheren-Gaun": {
       "level": 1,
       "updatedAt": "2026-12-30T15:48:24.151Z"
+    },
+    "Shadowboxing Runden": {
+      "level": 2,
+      "updatedAt": "2026-12-30T15:52:53.085Z"
     },
     "Sicherheitsstellung": {
       "level": 4,
