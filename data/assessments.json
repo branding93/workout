@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-30T15:44:02.346Z",
+  "updatedAt": "2026-12-30T15:44:09.552Z",
   "items": {
     "15 Grundübungen": {
       "level": 4,
@@ -29,6 +29,10 @@
     "Dollyo Chagui": {
       "level": 3,
       "updatedAt": "2026-12-30T15:42:17.044Z"
+    },
+    "Faust": {
+      "level": 4,
+      "updatedAt": "2026-12-30T15:44:09.552Z"
     },
     "Gwang-Gae Hyong": {
       "level": 2,
