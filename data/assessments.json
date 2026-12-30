@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-30T15:42:47.051Z",
+  "updatedAt": "2026-12-30T15:42:58.346Z",
   "items": {
     "15 Grundübungen": {
       "level": 4,
@@ -69,6 +69,10 @@
     "Tui Chagui": {
       "level": 3,
       "updatedAt": "2026-12-30T15:42:47.051Z"
+    },
+    "Twio Yop Chagui": {
+      "level": 2,
+      "updatedAt": "2026-12-30T15:42:58.346Z"
     },
     "Vierrichtungs-Handkante mit Block/Schlag/Kick": {
       "level": 4,
