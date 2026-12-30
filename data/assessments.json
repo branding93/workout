@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-30T15:48:01.772Z",
+  "updatedAt": "2026-12-30T15:48:09.939Z",
   "items": {
     "15 Grundübungen": {
       "level": 4,
@@ -69,6 +69,10 @@
     "Fook Sao": {
       "level": 4,
       "updatedAt": "2026-12-30T15:47:37.985Z"
+    },
+    "Gaun Sao": {
+      "level": 4,
+      "updatedAt": "2026-12-30T15:48:09.939Z"
     },
     "Gwang-Gae Hyong": {
       "level": 2,
