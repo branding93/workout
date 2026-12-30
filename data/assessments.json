@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-30T15:51:10.849Z",
+  "updatedAt": "2026-12-30T15:51:23.330Z",
   "items": {
     "15 Grundübungen": {
       "level": 4,
@@ -141,6 +141,10 @@
     "Lap Sao": {
       "level": 3,
       "updatedAt": "2026-12-30T15:49:18.174Z"
+    },
+    "Liegestütz": {
+      "level": 4,
+      "updatedAt": "2026-12-30T15:51:23.330Z"
     },
     "Man Sao": {
       "level": 3,
