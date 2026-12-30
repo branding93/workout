@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-30T15:49:36.259Z",
+  "updatedAt": "2026-12-30T15:50:58.412Z",
   "items": {
     "15 Grundübungen": {
       "level": 4,
@@ -101,6 +101,10 @@
     "Jing Gerk": {
       "level": 3,
       "updatedAt": "2026-12-30T15:48:57.435Z"
+    },
+    "Kampfstellung": {
+      "level": 1,
+      "updatedAt": "2026-12-30T15:50:58.412Z"
     },
     "Kampfstellung / Vorwärts-Stoß-Stellung": {
       "level": 4,
