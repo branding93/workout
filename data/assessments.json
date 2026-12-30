@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-30T15:45:35.169Z",
+  "updatedAt": "2026-12-30T15:46:09.401Z",
   "items": {
     "15 Grundübungen": {
       "level": 4,
@@ -21,6 +21,10 @@
     "Boden-Kampf-Stellung": {
       "level": 2,
       "updatedAt": "2026-12-30T15:45:35.169Z"
+    },
+    "Boden-Liegend-Kampf-Stellung": {
+      "level": 2,
+      "updatedAt": "2026-12-30T15:46:09.401Z"
     },
     "Chon-Ji Hyong": {
       "level": 4,
