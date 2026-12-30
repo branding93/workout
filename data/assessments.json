@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-30T15:52:13.895Z",
+  "updatedAt": "2026-12-30T15:52:19.535Z",
   "items": {
     "15 Grundübungen": {
       "level": 4,
@@ -161,6 +161,10 @@
     "Lap Sao": {
       "level": 3,
       "updatedAt": "2026-12-30T15:49:18.174Z"
+    },
+    "Leg raises (Klimmzugstange)": {
+      "level": 2,
+      "updatedAt": "2026-12-30T15:52:19.535Z"
     },
     "Liegestütz": {
       "level": 4,
