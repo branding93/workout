@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-30T15:42:24.542Z",
+  "updatedAt": "2026-12-30T15:42:35.865Z",
   "items": {
     "15 Grundübungen": {
       "level": 4,
@@ -49,6 +49,10 @@
     "Naeryo Chagui": {
       "level": 3,
       "updatedAt": "2026-12-30T15:42:08.914Z"
+    },
+    "Pandae Dollyo Chagui": {
+      "level": 2,
+      "updatedAt": "2026-12-30T15:42:35.865Z"
     },
     "Tan-Gun Hyong": {
       "level": 4,
