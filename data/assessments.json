@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-30T15:41:54.623Z",
+  "updatedAt": "2026-12-30T15:42:01.344Z",
   "items": {
     "15 Grundübungen": {
       "level": 4,
@@ -9,6 +9,10 @@
     "4 Kicks + 6 Kicks + 6 Kicks mit Sprung": {
       "level": 2,
       "updatedAt": "2026-12-30T15:41:11.545Z"
+    },
+    "Ap Chagui": {
+      "level": 4,
+      "updatedAt": "2026-12-30T15:42:01.344Z"
     },
     "Chon-Ji Hyong": {
       "level": 4,
