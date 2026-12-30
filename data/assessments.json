@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-30T15:43:06.712Z",
+  "updatedAt": "2026-12-30T15:43:22.314Z",
   "items": {
     "15 Grundübungen": {
       "level": 4,
@@ -46,9 +46,17 @@
       "level": 3,
       "updatedAt": "2026-12-30T15:40:47.851Z"
     },
+    "Mittleren Block": {
+      "level": 4,
+      "updatedAt": "2026-12-30T15:43:16.478Z"
+    },
     "Naeryo Chagui": {
       "level": 3,
       "updatedAt": "2026-12-30T15:42:08.914Z"
+    },
+    "Oberen Block": {
+      "level": 4,
+      "updatedAt": "2026-12-30T15:43:22.314Z"
     },
     "Pandae Dollyo Chagui": {
       "level": 2,
