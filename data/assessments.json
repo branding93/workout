@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-30T15:51:23.330Z",
+  "updatedAt": "2026-12-30T15:51:30.143Z",
   "items": {
     "15 Grundübungen": {
       "level": 4,
@@ -177,6 +177,10 @@
     "Pandae Dollyo Chagui": {
       "level": 2,
       "updatedAt": "2026-12-30T15:42:35.865Z"
+    },
+    "Pike-Pushups": {
+      "level": 2,
+      "updatedAt": "2026-12-30T15:51:30.143Z"
     },
     "Richtungs-Wechsel": {
       "level": 4,
