@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-30T15:58:10.453Z",
+  "updatedAt": "2026-12-30T15:58:19.127Z",
   "items": {
     "15 Grundübungen": {
       "level": 4,
@@ -145,6 +145,10 @@
     "Hook-Hook": {
       "level": 3,
       "updatedAt": "2026-12-30T15:52:44.965Z"
+    },
+    "Horse": {
+      "level": 3,
+      "updatedAt": "2026-12-30T15:58:19.127Z"
     },
     "Huen Sao": {
       "level": 3,
