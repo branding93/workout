@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-30T15:51:52.727Z",
+  "updatedAt": "2026-12-30T15:52:00.265Z",
   "items": {
     "15 Grundübungen": {
       "level": 4,
@@ -197,6 +197,10 @@
     "Planche": {
       "level": 2,
       "updatedAt": "2026-12-30T15:51:38.793Z"
+    },
+    "Plank": {
+      "level": 4,
+      "updatedAt": "2026-12-30T15:52:00.265Z"
     },
     "Richtungs-Wechsel": {
       "level": 4,
