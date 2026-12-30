@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-30T15:43:55.190Z",
+  "updatedAt": "2026-12-30T15:44:02.346Z",
   "items": {
     "15 Grundübungen": {
       "level": 4,
@@ -45,6 +45,10 @@
     "Kombination 1-8": {
       "level": 3,
       "updatedAt": "2026-12-30T15:40:47.851Z"
+    },
+    "Lang": {
+      "level": 4,
+      "updatedAt": "2026-12-30T15:44:02.346Z"
     },
     "Mittleren Block": {
       "level": 4,
