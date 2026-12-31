@@ -1928,7 +1928,7 @@ function escapeAttr(s) { return escapeHtml(s).replace(/"/g, '&quot;'); }
   <div>
     <div class="row" style="gap:8px">
       <div class="title">${makeTermUI(`${h.id} ${h.name}`, 'Taekwondo', '')}</div>
-      <span class="pill belt ${belt.cls || ''}">${belt.emoji} ${belt.label}</span>
+      <span class="pill belt ${belt.cls || ''}" title="Gürtel: ${escapeAttr(belt.label)}" aria-label="Gürtel: ${escapeAttr(belt.label)}">${belt.emoji}</span>
       <span class="pill">${h.moves}x</span>
     </div>
   </div>

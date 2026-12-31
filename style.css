@@ -2368,3 +2368,18 @@ details.miniCard > .v{
     transform: none;
   }
 }
+
+/* ===== TKD Hyongs: Gürtelfarbe nur als farbiger Kreis ===== */
+.pill.belt,
+.pill.belt.yellow,
+.pill.belt.green,
+.pill.belt.blue,
+.pill.belt.red,
+.pill.belt.black{
+  padding: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  font-size: 14px;
+  line-height: 1;
+}
