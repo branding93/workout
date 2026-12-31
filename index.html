@@ -30,26 +30,26 @@
 </head>
 
 <body>
-  <div class="wrap" id="appRoot">
+  <div class="wrap" id="appRoot" data-view="start" data-theme="neutral">
     <div class="header">
       <div class="brand">
-        <div class="icon" aria-hidden="true">🥋</div>
-        <div>
-          <div class="row" style="gap:10px;align-items:center;">
+        <button id="brandHomeBtn" class="brandBtn" type="button" aria-label="Zum Startbildschirm" title="Startbildschirm">
+          <span class="icon" aria-hidden="true">🥋</span>
+          <span class="brandTitleWrap">
             <h1>Martial Repertoire</h1>
-            <span class="badge gray">✨ Heute</span>
-          </div>
-        </div>
+          </span>
+        </button>
+        <span class="badge gray">✨ Heute</span>
       </div>
 
       <div class="actions">
 
         <div class="menuWrap" aria-label="Navigation">
           <button id="navMenuBtn" class="btn menuBtn" type="button" aria-haspopup="true" aria-expanded="false">
-            ☰ Menü <span id="navCurrentLabel" class="menuCurrent">TKD</span>
+            ☰ Menü <span id="navCurrentLabel" class="menuCurrent">Start</span>
           </button>
           <div id="navMenuPanel" class="menuPanel hidden" role="menu" aria-label="Hauptseiten">
-            <button type="button" class="menuItem active" role="menuitemradio" aria-selected="true"
+            <button type="button" class="menuItem" role="menuitemradio" aria-selected="false"
               data-menu-view="tkd">TKD
               <span class="menuHint">Planung</span></button>
             <button type="button" class="menuItem" role="menuitemradio" aria-selected="false"
@@ -78,7 +78,7 @@
     </div>
 
     <nav class="navRail" aria-label="Hauptnavigation">
-      <button id="navTKD" class="active" type="button" aria-current="page">
+      <button id="navTKD" type="button">
         <svg class="navIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
           stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M12 3l7 3v5c0 4.4-3 8.1-7 10-4-1.9-7-5.6-7-10V6l7-3z" />
@@ -135,9 +135,168 @@
     </nav>
 
     <div class="grid">
-      <div class="card">
+      <div class="card mainViewCard">
         <div class="pad">
-          <section id="view-tkd" class="view active" aria-label="TKD Planung">
+          <section id="view-start" class="view startView active" aria-label="Startbildschirm">
+            <div class="startIntro">
+              <h2 class="startHeading">Wohin soll es gehen?</h2>
+              <p class="desc startLead">Wähle einen Bereich für Planung, Session, Intervall-Timer oder Wissens-Quiz.</p>
+            </div>
+
+            <div class="startGrid" role="navigation" aria-label="Bereiche direkt öffnen">
+              <button type="button" class="startTile startTile--tkd" data-start-view="tkd">
+                <span class="startTileGlow" aria-hidden="true"></span>
+                <span class="startTileTop">
+                  <span class="startTileIcon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"
+                      stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M12 3l7 3v5c0 4.4-3 8.1-7 10-4-1.9-7-5.6-7-10V6l7-3z" />
+                      <path d="M9.5 12l1.8 1.8L15 9.6" />
+                    </svg>
+                  </span>
+                  <span class="startTileHint">Planung</span>
+                </span>
+                <span class="startTileBody">
+                  <span class="startTileHead">
+                    <span class="startTileTitle">TKD</span>
+                    <span class="startTileArrow" aria-hidden="true">→</span>
+                  </span>
+                  <span class="startTileSub">Hyongs, Kombos, Einschrittkampf, Basics &amp; Glossar</span>
+                </span>
+                <span class="startTileFoot">
+                  <span id="start-stat-tkd" class="startTileStat">0 aktiv</span>
+                  <span class="startTileTags">Hyongs · Kombos</span>
+                </span>
+              </button>
+
+              <button type="button" class="startTile startTile--wc" data-start-view="wc">
+                <span class="startTileGlow" aria-hidden="true"></span>
+                <span class="startTileTop">
+                  <span class="startTileIcon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"
+                      stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M3 8c1.8 0 1.8 1.6 3.6 1.6S8.4 8 10.2 8s1.8 1.6 3.6 1.6S15.6 8 17.4 8s1.8 1.6 3.6 1.6" />
+                      <path d="M3 13c1.8 0 1.8 1.6 3.6 1.6S8.4 13 10.2 13s1.8 1.6 3.6 1.6S15.6 13 17.4 13s1.8 1.6 3.6 1.6" />
+                      <path d="M3 18c1.8 0 1.8 1.6 3.6 1.6S8.4 18 10.2 18s1.8 1.6 3.6 1.6S15.6 18 17.4 18s1.8 1.6 3.6 1.6" />
+                    </svg>
+                  </span>
+                  <span class="startTileHint">Planung</span>
+                </span>
+                <span class="startTileBody">
+                  <span class="startTileHead">
+                    <span class="startTileTitle">Wing Chun</span>
+                    <span class="startTileArrow" aria-hidden="true">→</span>
+                  </span>
+                  <span class="startTileSub">Formen, Grundlagen, Schutztechniken, Beine &amp; Weapon SD</span>
+                </span>
+                <span class="startTileFoot">
+                  <span id="start-stat-wc" class="startTileStat">0 aktiv</span>
+                  <span class="startTileTags">Formen · Schutz</span>
+                </span>
+              </button>
+
+              <button type="button" class="startTile startTile--other" data-start-view="other">
+                <span class="startTileGlow" aria-hidden="true"></span>
+                <span class="startTileTop">
+                  <span class="startTileIcon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"
+                      stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M6.5 6.5v11M17.5 6.5v11M4 9v6M20 9v6M6.5 12h11" />
+                    </svg>
+                  </span>
+                  <span class="startTileHint">Planung</span>
+                </span>
+                <span class="startTileBody">
+                  <span class="startTileHead">
+                    <span class="startTileTitle">Kraft</span>
+                    <span class="startTileArrow" aria-hidden="true">→</span>
+                  </span>
+                  <span class="startTileSub">Krafttraining, Boxen/Drills, Kickboxen &amp; Animal Movements</span>
+                </span>
+                <span class="startTileFoot">
+                  <span id="start-stat-other" class="startTileStat">0 aktiv</span>
+                  <span class="startTileTags">Kraft · Boxen</span>
+                </span>
+              </button>
+
+              <button type="button" class="startTile startTile--training" data-start-view="training">
+                <span class="startTileGlow" aria-hidden="true"></span>
+                <span class="startTileTop">
+                  <span class="startTileIcon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"
+                      stroke-linecap="round" stroke-linejoin="round">
+                      <rect x="5" y="4" width="14" height="17" rx="2.5" />
+                      <path d="M9 4.5V3.5h6v1M9 9h6M9 13h6M9 17h4" />
+                    </svg>
+                  </span>
+                  <span class="startTileHint">Übersicht</span>
+                </span>
+                <span class="startTileBody">
+                  <span class="startTileHead">
+                    <span class="startTileTitle">Training</span>
+                    <span class="startTileArrow" aria-hidden="true">→</span>
+                  </span>
+                  <span class="startTileSub">Aktive Session abhaken, Fortschritt, Export &amp; Motivation</span>
+                </span>
+                <span class="startTileFoot">
+                  <span id="start-stat-training" class="startTileStat">Noch kein Plan</span>
+                  <span class="startTileTags">Checkliste · Export</span>
+                </span>
+              </button>
+
+              <button type="button" class="startTile startTile--timer" data-start-view="timer">
+                <span class="startTileGlow" aria-hidden="true"></span>
+                <span class="startTileTop">
+                  <span class="startTileIcon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"
+                      stroke-linecap="round" stroke-linejoin="round">
+                      <circle cx="12" cy="13" r="7" />
+                      <path d="M12 10v3.5l2.2 1.6M9 2h6M12 2v3M18.5 6.5l1.2-1.2" />
+                    </svg>
+                  </span>
+                  <span class="startTileHint">Intervall</span>
+                </span>
+                <span class="startTileBody">
+                  <span class="startTileHead">
+                    <span class="startTileTitle">Timer</span>
+                    <span class="startTileArrow" aria-hidden="true">→</span>
+                  </span>
+                  <span class="startTileSub">Work/Pause-Intervalle, Signal-/Text-Audio &amp; Shadowboxing</span>
+                </span>
+                <span class="startTileFoot">
+                  <span id="start-stat-timer" class="startTileStat">30 × 2s · Signal</span>
+                  <span class="startTileTags">Signal · Text-Audio</span>
+                </span>
+              </button>
+
+              <button type="button" class="startTile startTile--quiz" data-start-view="quiz">
+                <span class="startTileGlow" aria-hidden="true"></span>
+                <span class="startTileTop">
+                  <span class="startTileIcon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"
+                      stroke-linecap="round" stroke-linejoin="round">
+                      <circle cx="12" cy="12" r="9" />
+                      <path d="M9.6 9.4a2.6 2.6 0 015.1.8c0 1.7-2.7 2-2.7 3.8M12 17.2h.01" />
+                    </svg>
+                  </span>
+                  <span class="startTileHint">10 Fragen</span>
+                </span>
+                <span class="startTileBody">
+                  <span class="startTileHead">
+                    <span class="startTileTitle">Quiz</span>
+                    <span class="startTileArrow" aria-hidden="true">→</span>
+                  </span>
+                  <span class="startTileSub">4 Disziplinen (700 Fragen), Zufallsquiz &amp; Sofort-Feedback</span>
+                </span>
+                <span class="startTileFoot">
+                  <span id="start-stat-quiz" class="startTileStat">700 Fragen</span>
+                  <span class="startTileTags">TKD · WC · MA · Kraft</span>
+                </span>
+              </button>
+            </div>
+          </section>
+
+          <section id="view-tkd" class="view" aria-label="TKD Planung">
             <div class="viewTitle">
               <h2>🥋 Taekwondo</h2>
               <span class="pill">Planungsseite</span>
@@ -435,7 +594,7 @@
         </div>
       </div>
 
-      <div class="card">
+      <div class="card" id="kpiOverviewCard">
         <div class="pad">
           <h2>Übersicht</h2>
           <div class="sep"></div>

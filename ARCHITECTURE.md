@@ -26,7 +26,7 @@ Die App ist eine clientseitige Web-App (Vanilla HTML/CSS/JS) zur Unterstützung 
 ├── AGENTS.md                 # Automatisch geladene KI-Regeln (SDD-Prozess & Leitplanken)
 ├── ARCHITECTURE.md           # Technische Architektur & Invarianten (dieses Dokument)
 ├── PROMPT_TEMPLATE.md        # Kompakte Vorlage für externe KI-Prompts
-├── index.html                # UI-Markup (6 Views + Glossar-Modal + GitHub-Sync-Modal)
+├── index.html                # UI-Markup (Startbildschirm + 6 Views + Glossar-Modal + GitHub-Sync-Modal)
 ├── style.css                 # Styling, Themes (tkd/wc/neutral) & Breakpoints
 ├── data.js                   # Statische Trainings- & Glossardaten (keine Logik)
 ├── quiz.js                   # Statische Quiz-Fragenbanken (window.QUIZ_BANKS, keine Logik)
@@ -62,13 +62,13 @@ Die App ist eine clientseitige Web-App (Vanilla HTML/CSS/JS) zur Unterstützung 
 
 ## 6. Komponenten & Datenfluss
 ### Komponenten
-- Navigation & Views (`viewOrder = ['tkd', 'wc', 'other', 'training', 'timer', 'quiz']`)
+- Startbildschirm (`#view-start` mit 6 Bento-Kacheln & Live-Status `#start-stat-*`) sowie Navigation & Views (`viewOrder = ['tkd', 'wc', 'other', 'training', 'timer', 'quiz']`, `allViews = ['start', ...viewOrder]`)
 - Planungs-Module (TKD, Wing Chun, Kraft inkl. 4-Segment-Ring am `ⓘ`-Button), Training-Übersicht, Popup, Timer, Quiz, GitHub-Sync
 - Persistenz (`localStorage`: `martial-repertoire-html-v1`, `:done`, `:timer`, `:assessments`, `:ghsync`)
 
 ### Datenfluss
 - Glossar: User (`.js-term`) → `openGlossary()` → `ensureGlossary()` / `data.js` → Modal-DOM → Bild & Audio
-- Planung: User-Interaktion → `state` → `save()` (`localStorage`) → KPI/Badge-Update → `renderTraining()`
+- Planung: User-Interaktion → `state` → `save()` (`localStorage`) → KPI/Badge-/Startkachel-Update (`setBadge()` → `updateStartTiles()`) → `renderTraining()`
 - Eigeneinschätzung & Sync: User (`#glossAssessSave`) → `setAssessmentLevel()` (`:assessments`) → `refreshAssessmentRings()` → optional `ghPushAssessments()` (GitHub Contents API `GET` → Per-Item-Merge nach `updatedAt` → `PUT` `data/assessments.json` auf `main`)
 
 ## 7. Regeln
@@ -80,15 +80,18 @@ Die App ist eine clientseitige Web-App (Vanilla HTML/CSS/JS) zur Unterstützung 
 Single Source of Truth für technische Struktur & Invarianten – gemeinsam mit `specs/` (fachliches Verhalten) und `AGENTS.md` (Prozess) Basis für stabile, nachvollziehbare Erweiterungen.
 
 ## 9. Menüband / Navigation
-- Eine Liste (`.navRail`) mit sechs Einträgen, zwei Darstellungen:
+- Beim Start öffnet sich der **Startbildschirm** (`#view-start`, `#appRoot[data-view="start"]`, `data-theme="neutral"`) mit 6 großen Bento-Kacheln (`[data-start-view]`).
+- Auf dem Startbildschirm sind `.navRail` (Desktop & Mobil) und `#kpiOverviewCard` vollständig ausgeblendet; Wisch- und Trackpad-Blättern sind dort inaktiv.
+- Die Rückkehr zum Startbildschirm erfolgt ausschließlich über das klickbare App-Logo (`#brandHomeBtn`) im Header.
+- In den 6 Unterseiten zeigt eine Liste (`.navRail`) die sechs Einträge in zwei Darstellungen:
   - ≥ 901 px: linke, sticky Rail unter der AppBar (Icon + Label + Kurzhinweis).
   - ≤ 900 px: fixierte Bottom-Tab-Bar (Icon + Label, Safe-Area-Padding).
 - IDs `#navTKD` … `#navQUIZ` liegen ausschließlich in der Rail (keine Dubletten).
-- Das Aufklapp-Menü (`#navMenuPanel`) bleibt dauerhaft verfügbar und nutzt `data-menu-view`.
+- Das Aufklapp-Menü (`#navMenuPanel`) bleibt dauerhaft verfügbar und nutzt `data-menu-view` (6 Unterseiten).
 - Synchronisation: `setNavActive()` setzt `.active`, `aria-current="page"` (Rail) und
-  `aria-selected` (Panel). `updateNavCurrentLabel()` pflegt `#navCurrentLabel`.
-- `showView()` setzt `data-theme` (`tkd` | `wc` | `neutral`) und scrollt nach oben.
-- Keine Navigationseinstellungen im `localStorage`; Swipe und Tastatur bleiben unverändert.
+  `aria-selected` (Panel) – bei `start` werden alle Markierungen entfernt. `updateNavCurrentLabel()` pflegt `#navCurrentLabel` (`Start` bzw. Bereichsname).
+- `showView()` setzt `data-view` und `data-theme` (`tkd` | `wc` | `neutral`), aktualisiert ggf. `updateStartTiles()` und scrollt nach oben.
+- Keine Navigationseinstellungen im `localStorage`; Swipe und Tastatur innerhalb der 6 Unterseiten bleiben unverändert.
 
 ## 10. Krafttraining-Gruppierung & Migrationen
 - `OTHER_KRAFT` in `data.js` trägt pro Übung ein optionales Feld `g` (Körperbereich).

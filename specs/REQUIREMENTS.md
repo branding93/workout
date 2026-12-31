@@ -28,7 +28,7 @@
 
 | Bereich | Präfix | Spezifikation | Fachlicher Überblick (Teil 1) & Contract (Teil 2) |
 | --- | --- | --- | --- |
-| Navigation & UI-Shell | `REQ-NAV` | [navigation-ui.md](./features/navigation-ui.md) | 6 Bereiche, Farbschemata, adaptive Navigation, Kopfzeilen-Menü, Wischgesten, Live-Zähler, Global-Reset, Toasts |
+| Navigation & UI-Shell | `REQ-NAV` | [navigation-ui.md](./features/navigation-ui.md) | Startbildschirm (6 Kacheln), 6 Bereiche, Farbschemata, adaptive Navigation, Kopfzeilen-Menü, App-Logo-Rückweg, Wischgesten, Live-Zähler, Global-Reset, Toasts |
 | Taekwondo (Planung) | `REQ-TKD` | [tkd-training.md](./features/tkd-training.md) | Hyongs mit Variationen, Kombos, Einschrittkampf-Gruppen, Basics, Glossar-Nachschlagewerk |
 | Wing Chun (Planung) | `REQ-WC` | [wing-chun.md](./features/wing-chun.md) | Formen mit Variationen, Grundlagen, Schutztechniken, Beine, Weiteres, Weapon Self Defence |
 | Kraft & Ergänzung | `REQ-OTH` | [kraft-other.md](./features/kraft-other.md) | Gruppiertes Krafttraining, Boxen/Drills, Sonstiges, Kickbox-Flows, Animal Movements |

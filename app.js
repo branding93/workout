@@ -1410,10 +1410,12 @@ function escapeAttr(s) { return escapeHtml(s).replace(/"/g, '&quot;'); }
 
   // ========= Router + Swipe =========
   const viewOrder = ['tkd', 'wc', 'other', 'training', 'timer', 'quiz'];
-  let currentView = 'tkd';
+  const allViews = ['start', 'tkd', 'wc', 'other', 'training', 'timer', 'quiz'];
+  let currentView = 'start';
 
   // ===== Collapsible top navigation (hamburger) =====
   function navLabelFor(view) {
+    if (view === 'start') return 'Start';
     if (view === 'tkd') return 'TKD';
     if (view === 'wc') return 'Wing Chun';
     if (view === 'other') return 'Kraft';
@@ -1474,37 +1476,101 @@ function escapeAttr(s) { return escapeHtml(s).replace(/"/g, '&quot;'); }
     ['navTKD', 'navWC', 'navOTHER', 'navTRAIN', 'navTIMER', 'navQUIZ'].forEach(function (b) {
       let el = document.getElementById(b);
       if (!el) return;
-      let on = (b === id);
+      let on = !!id && (b === id);
       el.classList.toggle('active', on);
       if (on) el.setAttribute('aria-current', 'page');
       else el.removeAttribute('aria-current');
     });
-    var view = map[id] || currentView;
+    var view = id ? (map[id] || currentView) : null;
     Array.prototype.slice.call(document.querySelectorAll('#navMenuPanel [data-menu-view]')).forEach(function (item) {
-      let on = item.getAttribute('data-menu-view') === view;
+      let on = !!view && (item.getAttribute('data-menu-view') === view);
       item.classList.toggle('active', on);
       item.setAttribute('aria-selected', on ? 'true' : 'false');
     });
   }
+  function updateStartTiles() {
+    var counts = countSelectedAll();
+    var setStat = function (id, text, isActive) {
+      var el = document.getElementById(id);
+      if (!el) return;
+      el.textContent = text;
+      el.classList.toggle('is-active', !!isActive);
+    };
+    setStat('start-stat-tkd', counts.tkd + ' aktiv', counts.tkd > 0);
+    setStat('start-stat-wc', counts.wc + ' aktiv', counts.wc > 0);
+    setStat('start-stat-other', counts.other + ' aktiv', counts.other > 0);
+
+    var trainEl = document.getElementById('start-stat-training');
+    if (trainEl) {
+      if (counts.all > 0) {
+        var data = collectTrainingItems();
+        var keys = [];
+        ['hyongs', 'combos', 'sparring', 'basics'].forEach(function (k) {
+          (data.tkd[k] || []).forEach(function (it) { keys.push(it.key); });
+        });
+        ['forms', 'grundlagen', 'armhand', 'beine', 'weitere', 'weapon'].forEach(function (k) {
+          (data.wc[k] || []).forEach(function (it) { keys.push(it.key); });
+        });
+        ['kraft', 'boxen', 'sonstiges', 'kickboxen', 'animals'].forEach(function (k) {
+          (data.other[k] || []).forEach(function (it) { keys.push(it.key); });
+        });
+        var done = getDoneMap();
+        var finished = keys.filter(function (k) { return !!done[k]; }).length;
+        setStat('start-stat-training', finished + ' / ' + keys.length + ' erledigt', true);
+      } else {
+        setStat('start-stat-training', 'Noch kein Plan', false);
+      }
+    }
+
+    var roundsVal = parseInt((document.getElementById('timer-rounds') || {}).value, 10);
+    var workVal = parseInt((document.getElementById('timer-workSec') || {}).value, 10);
+    var rounds = (isFinite(roundsVal) && roundsVal >= 1) ? roundsVal : 30;
+    var workSec = (isFinite(workVal) && workVal >= 1) ? workVal : 2;
+    var modeText = (document.getElementById('timer-mode-text') || {}).checked ? 'Text' : 'Signal';
+    setStat('start-stat-timer', rounds + ' × ' + workSec + 's · ' + modeText, false);
+
+    var quizTotal = 0;
+    var banks = window.QUIZ_BANKS || {};
+    ['tkd', 'wc', 'ma', 'kraft'].forEach(function (k) {
+      if (Array.isArray(banks[k])) quizTotal += banks[k].length;
+    });
+    setStat('start-stat-quiz', (quizTotal || 700) + ' Fragen', false);
+  }
   function showView(name) {
     currentView = name;
     let _root = document.getElementById('appRoot');
-    if (_root) _root.setAttribute('data-theme', (name === 'tkd') ? 'tkd' : ((name === 'wc') ? 'wc' : 'neutral'));
-    ['tkd', 'wc', 'other', 'training', 'timer', 'quiz'].forEach(function (v) {
-      document.getElementById('view-' + v).classList.toggle('active', v === name);
+    if (_root) {
+      _root.setAttribute('data-view', name);
+      _root.setAttribute('data-theme', (name === 'tkd') ? 'tkd' : ((name === 'wc') ? 'wc' : 'neutral'));
+    }
+    allViews.forEach(function (v) {
+      var el = document.getElementById('view-' + v);
+      if (el) el.classList.toggle('active', v === name);
     });
-    if (name === 'tkd') setNavActive('navTKD');
-    if (name === 'wc') setNavActive('navWC');
-    if (name === 'other') setNavActive('navOTHER');
-    if (name === 'training') setNavActive('navTRAIN');
-    if (name === 'timer') setNavActive('navTIMER');
-    if (name === 'quiz') setNavActive('navQUIZ');
+    if (name === 'start') setNavActive(null);
+    else if (name === 'tkd') setNavActive('navTKD');
+    else if (name === 'wc') setNavActive('navWC');
+    else if (name === 'other') setNavActive('navOTHER');
+    else if (name === 'training') setNavActive('navTRAIN');
+    else if (name === 'timer') setNavActive('navTIMER');
+    else if (name === 'quiz') setNavActive('navQUIZ');
+    if (name === 'start') updateStartTiles();
     if (name === 'training') renderTraining();
     if (name === 'timer') timerUpdate();
     updateNavCurrentLabel(name);
     setBadge();
     try { window.scrollTo(0, 0); } catch (e) { }
   }
+  (function () {
+    const homeBtn = document.getElementById('brandHomeBtn');
+    if (homeBtn) homeBtn.addEventListener('click', () => { navGo('start'); });
+    Array.prototype.slice.call(document.querySelectorAll('#view-start [data-start-view]')).forEach(function (tile) {
+      tile.addEventListener('click', function () {
+        var target = tile.getAttribute('data-start-view');
+        if (target) navGo(target);
+      });
+    });
+  })();
   document.getElementById('navTKD').addEventListener('click', () => { showView('tkd'); });
   document.getElementById('navWC').addEventListener('click', () => { showView('wc'); });
   document.getElementById('navOTHER').addEventListener('click', () => { showView('other'); });
@@ -1521,12 +1587,14 @@ function escapeAttr(s) { return escapeHtml(s).replace(/"/g, '&quot;'); }
     return false;
   }
   function canSwipeStart(e) {
+    if (currentView === 'start') return false;
     let ae = document.activeElement;
     if (ae && ((ae.tagName || '').toLowerCase() === 'input' || (ae.tagName || '').toLowerCase() === 'textarea')) return false;
     if (isInteractiveTarget(e.target)) return false;
     return true;
   }
   function goNext(dir) {
+    if (currentView === 'start') return;
     let idx = viewOrder.indexOf(currentView);
     if (idx < 0) idx = 0;
     let next = idx + dir;
@@ -1570,6 +1638,7 @@ function escapeAttr(s) { return escapeHtml(s).replace(/"/g, '&quot;'); }
   }, { passive: true });
   const wheelLock = { last: 0 };
   document.addEventListener('wheel', function (e) {
+    if (currentView === 'start') return;
     if (Date.now() - wheelLock.last < 650) return;
     if (Math.abs(e.deltaX) < 70) return;
     if (Math.abs(e.deltaY) > 25) return;
@@ -1819,6 +1888,7 @@ function escapeAttr(s) { return escapeHtml(s).replace(/"/g, '&quot;'); }
     document.getElementById('kpi-other').textContent = String(counts.other);
     document.getElementById('kpi-all').textContent = String(total);
     document.getElementById('train-selectedCount').textContent = String(total); if (_changed) pulseSelectedBadge(); _lastBadgeTotal = total;
+    updateStartTiles();
   }
 
   // ========= TKD Tabs =========
@@ -2969,6 +3039,7 @@ function escapeAttr(s) { return escapeHtml(s).replace(/"/g, '&quot;'); }
         ttsWord: (document.getElementById('timer-ttsWord') || {}).value || 'Kick!'
       }));
     } catch (e) { }
+    updateStartTiles();
   }
 
   function timerUpdate() {
@@ -3279,7 +3350,7 @@ function escapeAttr(s) { return escapeHtml(s).replace(/"/g, '&quot;'); }
 
   // First render
   rerenderAll();
-  showView('tkd');
+  showView('start');
   setBadge();
   updateGhSyncUI();
   if (ghSyncConfig.token && (typeof navigator === 'undefined' || navigator.onLine !== false)) {
