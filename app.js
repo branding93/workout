@@ -1919,9 +1919,6 @@ function escapeAttr(s) { return escapeHtml(s).replace(/"/g, '&quot;'); }
       shown++;
 
       let sel = state.tkd.hyongs[h.id];
-      let chosen = [];
-      TKD_VARIATIONS.forEach(function (v) { if (sel.variations[v]) chosen.push(v); });
-      let active = chosen.length > 0;
       let belt = TKD_BELTS[h.belt];
 
       let el = document.createElement('div');
@@ -1933,15 +1930,6 @@ function escapeAttr(s) { return escapeHtml(s).replace(/"/g, '&quot;'); }
       <div class="title">${makeTermUI(`${h.id} ${h.name}`, 'Taekwondo', '')}</div>
       <span class="pill belt ${belt.cls || ''}">${belt.emoji} ${belt.label}</span>
       <span class="pill">${h.moves}x</span>
-      ${active ? `<span class=\"pill on\">aktiv</span>` : `<span class=\"pill\" style=\"color:#64748b\">aus</span>`}
-    </div>
-    <div class="desc" style="margin-top:4px">Varianten: ${chosen.length ? escapeHtml(chosen.join(' · ')) : '—'}</div>
-  </div>
-  <div class="meta">
-    <div class="miniBtns">
-      <button class="mini" data-act="onlyNormal" type="button">Normal</button>
-      <button class="mini" data-act="allOn" type="button">Alle</button>
-      <button class="mini" data-act="allOff" type="button">Aus</button>
     </div>
   </div>
 </div>
@@ -1963,19 +1951,6 @@ function escapeAttr(s) { return escapeHtml(s).replace(/"/g, '&quot;'); }
           setBadge();
         });
         chips.appendChild(c);
-      });
-
-      el.addEventListener('click', function (e) {
-        let t = e.target;
-        if (t && t.classList && t.classList.contains('mini')) {
-          let act = t.getAttribute('data-act');
-          if (act === 'onlyNormal') TKD_VARIATIONS.forEach(function (v) { sel.variations[v] = (v === 'normal'); });
-          else if (act === 'allOff') TKD_VARIATIONS.forEach(function (v) { sel.variations[v] = false; });
-          else TKD_VARIATIONS.forEach(function (v) { sel.variations[v] = true; });
-          save();
-          tkdRenderHyongs('');
-          setBadge();
-        }
       });
 
       host.appendChild(el);
@@ -2299,9 +2274,6 @@ function escapeAttr(s) { return escapeHtml(s).replace(/"/g, '&quot;'); }
       shown++;
 
       let sel = state.wc.forms[f.id];
-      let chosen = [];
-      WC_VARIATIONS.forEach(function (v) { if (sel.variations[v]) chosen.push(v); });
-      let active = chosen.length > 0;
       let lvl = WC_LEVELS[f.level];
 
       let el = document.createElement('div');
@@ -2314,16 +2286,8 @@ function escapeAttr(s) { return escapeHtml(s).replace(/"/g, '&quot;'); }
       <span class="pill">${escapeHtml(f.code)}</span>
       <span class="pill level ${lvl.cls || ''}">${lvl.emoji} ${lvl.label}</span>
       <span class="pill">${escapeHtml(f.parts)}</span>
-      ${active ? `<span class=\"pill on\">aktiv</span>` : `<span class=\"pill\" style=\"color:#64748b\">aus</span>`}
     </div>
-    <div class="desc" style="margin-top:4px">${escapeHtml(f.note)} · Varianten: ${chosen.length ? escapeHtml(chosen.join(' · ')) : '—'}</div>
-  </div>
-  <div class="meta">
-    <div class="miniBtns">
-      <button class="mini" data-act="onlyNormal" type="button">Normal</button>
-      <button class="mini" data-act="allOn" type="button">Alle</button>
-      <button class="mini" data-act="allOff" type="button">Aus</button>
-    </div>
+    <div class="desc" style="margin-top:4px">${escapeHtml(f.note)}</div>
   </div>
 </div>
 <div class="sep" style="margin:10px 0"></div>
@@ -2344,19 +2308,6 @@ function escapeAttr(s) { return escapeHtml(s).replace(/"/g, '&quot;'); }
           setBadge();
         });
         chips.appendChild(c);
-      });
-
-      el.addEventListener('click', function (e) {
-        let t = e.target;
-        if (t && t.classList && t.classList.contains('mini')) {
-          let act = t.getAttribute('data-act');
-          if (act === 'onlyNormal') WC_VARIATIONS.forEach(function (v) { sel.variations[v] = (v === 'normal'); });
-          else if (act === 'allOff') WC_VARIATIONS.forEach(function (v) { sel.variations[v] = false; });
-          else WC_VARIATIONS.forEach(function (v) { sel.variations[v] = true; });
-          save();
-          wcRenderForms('');
-          setBadge();
-        }
       });
 
       host.appendChild(el);

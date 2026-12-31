@@ -17,8 +17,8 @@ Ermöglicht das gezielte Zusammenstellen einer Taekwondo-Trainingseinheit über 
 | ID | Anforderung |
 | --- | --- |
 | `REQ-TKD-01` | **Fünf Unterbereiche:** Der Bereich **Taekwondo** gliedert sich in fünf Reiter: **Hyongs** (beim Öffnen standardmäßig aktiv), **Kombos**, **Einschrittkampf**, **Basics** und **Glossar**. |
-| `REQ-TKD-02` | **Hyongs mit Überblicksinformationen:** Alle 10 Hyongs (`I` Chon-Ji bis `X` Gwang-Gae) werden übersichtlich dargestellt – jeweils mit Gürtelstufe, Bewegungsanzahl, Aktiv-Status (*aktiv* / *aus*), Kurzfassung der gewählten Variationen sowie Zugang zum Detail-Popup und zur Eigeneinschätzung. |
-| `REQ-TKD-03` | **Hyong-Variationen & Schnellaktionen:** Für jede Hyong lassen sich sechs Trainingsvariationen (*normal*, *Rückwärts*, *gespiegelt*, *front*, *gesprungen*, *Gegenbewegung*) einzeln ein- oder ausschalten. Drei Schnellaktionen pro Hyong schalten direkt auf *nur normal*, *alle sechs Variationen aktiv* oder *alle aus*. |
+| `REQ-TKD-02` | **Hyongs mit Überblicksinformationen:** Alle 10 Hyongs (`I` Chon-Ji bis `X` Gwang-Gae) werden übersichtlich dargestellt – jeweils mit Gürtelstufe, Bewegungsanzahl sowie Zugang zum Detail-Popup und zur Eigeneinschätzung (ohne separates *aktiv*/*aus*-Badge und ohne separate Varianten-Hinweiszeile). |
+| `REQ-TKD-03` | **Hyong-Variationen:** Für jede Hyong lassen sich sechs Trainingsvariationen (*normal*, *Rückwärts*, *gespiegelt*, *front*, *gesprungen*, *Gegenbewegung*) direkt über die Variations-Chips einzeln ein- oder ausschalten; gewählte Variationen sind unmittelbar an den hervorgehobenen Chips erkennbar (ohne zusätzliche *Normal*/*Alle*/*Aus*-Schnellaktionen). |
 | `REQ-TKD-04` | **Kombinationen:** Alle sechs Kombinations-Drills lassen sich einzeln als Bestandteil des Trainingsplans an- oder abwählen. |
 | `REQ-TKD-05` | **Einschrittkampf (Ilbo):** Der Reiter zeigt zunächst den allgemeinen Einschrittkampf und darunter sechs thematische Obergruppen (*Stufe*, *Angriff*, *Zielhöhe*, *Verteidigung*, *Konter*, *Struktur* mit jeweils drei Unterpunkten). Jede Gruppe lässt sich einzeln oder gesammelt über *Alle* / *Keine* an- und abwählen. |
 | `REQ-TKD-06` | **Basics (Grundübungen):** Die Grundübungen sind in fünf Kategorien (*Überblick*, *Kicks*, *Blocks*, *Schläge/Handtechniken*, *Stände*) gruppiert. Jede Kategorie bietet eine Einzelauswahl pro Übung sowie *Alle*- und *Keine*-Aktionen für die gesamte Gruppe. |
@@ -27,8 +27,8 @@ Ermöglicht das gezielte Zusammenstellen einer Taekwondo-Trainingseinheit über 
 
 ## 3. Fachliche Akzeptanzkriterien
 - [ ] **AK-1:** Wenn ich zwischen den fünf Reitern im Bereich **TKD** wechsle, sehe ich ausschließlich die Inhalte des gewählten Reiters.
-- [ ] **AK-2:** Wenn ich bei einer Hyong eine oder mehrere Variationen aktiviere, wechselt ihr Status auf *aktiv* und der TKD-Zähler steigt um genau `1` (unabhängig davon, ob eine oder alle sechs Variationen gewählt sind).
-- [ ] **AK-3:** Wenn ich die Schnellaktionen (*Normal*, *Alle*, *Aus*) bei einer Hyong oder *Alle* / *Keine* im Einschrittkampf bzw. in den Basics nutze, aktualisieren sich alle betroffenen Einträge sofort und bleiben nach einem Neuladen erhalten.
+- [ ] **AK-2:** Wenn ich bei einer Hyong eine oder mehrere Variationen über die Chips aktiviere, werden diese Chips hervorgehoben und der TKD-Zähler steigt um genau `1` (unabhängig davon, ob eine oder alle sechs Variationen gewählt sind).
+- [ ] **AK-3:** Wenn ich *Alle* / *Keine* im Einschrittkampf bzw. in den Basics nutze oder Variations-Chips bei einer Hyong umschalte, aktualisieren sich alle betroffenen Einträge sofort und bleiben nach einem Neuladen erhalten.
 - [ ] **AK-4:** Wenn ich den Reiter **Glossar** öffne, kann ich alle sechs Kategorien einzeln auf- und zuklappen und Begriff, Übersetzung sowie Erklärung lesen.
 - [ ] **AK-5:** Wenn ich auf einen Fachbegriff oder dessen Info-Symbol tippe, öffnet sich das Detail-Popup mit den passenden Erklärungen.
 
@@ -46,7 +46,7 @@ Ermöglicht das gezielte Zusammenstellen einer Taekwondo-Trainingseinheit über 
 ## 5. Stabile DOM-IDs & UI-Hooks
 - **View & Tabs:** `#view-tkd`, Tab-Trigger `[data-tkd-tab]` (`hyongs`, `kombos`, `ilbo`, `basics`, `glossar`), Tab-Panels `#tkd-tab-hyongs`, `#tkd-tab-kombos`, `#tkd-tab-ilbo`, `#tkd-tab-basics`, `#tkd-tab-glossar`
 - **Listen-Container:** `#tkd-hyongList`, `#tkd-comboList`, `#tkd-ilboList`, `#tkd-basicsList`, `#tkd-glossarList`
-- **Interaktive Hooks:** `.chip` (Hyong-Variationen), `[data-act="onlyNormal" | "allOn" | "allOff"]`, `[data-gact]` (Einschrittkampf-Gruppenaktionen)
+- **Interaktive Hooks:** `.chip` (Hyong-Variationen), `[data-gact]` (Einschrittkampf-Gruppenaktionen)
 
 ## 6. Technische Details & Persistenz
 - **Flache Sparring-Map:** Alle Einschrittkampf-Auswahlen (sowohl allgemeine `SPARRING`-Einträge als auch Unterpunkte aus `TKD_SPARRING_GROUPS`) werden kompatibel als flache Boolean-Map in `state.tkd.sparring` abgelegt.

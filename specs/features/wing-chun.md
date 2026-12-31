@@ -17,15 +17,15 @@ Ermöglicht das gezielte Zusammenstellen einer Wing-Chun-Trainingseinheit über 
 | ID | Anforderung |
 | --- | --- |
 | `REQ-WC-01` | **Sechs Unterbereiche:** Der Bereich **Wing Chun** gliedert sich in sechs Reiter: **Formen** (beim Öffnen standardmäßig aktiv), **Grundlagen**, **Schutztechniken**, **Beine**, **Weiteres** und **Weapon Self Defence**. |
-| `REQ-WC-02` | **Formen mit Überblicksinformationen:** Alle drei Wing-Chun-Formen (`I` SNT / Siu Nim Tao, `II` CK / Chum Kiu, `III` BT / Biu Tze) werden mit Kürzel, Schwierigkeitsstufe (*Basis*, *Aufbau*, *Vertiefung*), Anzahl der Sätze/Teile, Kurzbeschreibung, Aktiv-Status (*aktiv* / *aus*) sowie Zugang zum Detail-Popup und zur Eigeneinschätzung dargestellt. |
-| `REQ-WC-03` | **Formen-Variationen & Schnellaktionen:** Für jede Form lassen sich sechs Trainingsvariationen (*normal*, *langsam*, *Struktur*, *Power*, *Mittellinie*, *Timing*) einzeln ein- oder ausschalten. Drei Schnellaktionen pro Form setzen direkt *Normal* (nur *normal*), *Alle* (alle sechs aktiv) oder *Aus* (alle deaktiviert). |
+| `REQ-WC-02` | **Formen mit Überblicksinformationen:** Alle drei Wing-Chun-Formen (`I` SNT / Siu Nim Tao, `II` CK / Chum Kiu, `III` BT / Biu Tze) werden mit Kürzel, Schwierigkeitsstufe (*Basis*, *Aufbau*, *Vertiefung*), Anzahl der Sätze/Teile, Kurzbeschreibung sowie Zugang zum Detail-Popup und zur Eigeneinschätzung dargestellt (ohne separates *aktiv*/*aus*-Badge und ohne separate Varianten-Hinweiszeile). |
+| `REQ-WC-03` | **Formen-Variationen:** Für jede Form lassen sich sechs Trainingsvariationen (*normal*, *langsam*, *Struktur*, *Power*, *Mittellinie*, *Timing*) direkt über die Variations-Chips einzeln ein- oder ausschalten; gewählte Variationen sind unmittelbar an den hervorgehobenen Chips erkennbar (ohne zusätzliche *Normal*/*Alle*/*Aus*-Schnellaktionen). |
 | `REQ-WC-04` | **Fünf Technik-Checklisten:** In den übrigen fünf Reitern werden die jeweiligen Übungen mit Kurzbeschreibung sowie Zugang zu Detail-Popup und Eigeneinschätzung als einzeln auswählbare Checklisten angeboten: **Grundlagen** (11 Einträge), **Schutztechniken** (9 Einträge), **Beine** (3 Einträge), **Weiteres** (5 Einträge) und **Weapon Self Defence** (4 Einträge). |
 | `REQ-WC-05` | **Sofortige Speicherung & Live-Zähler:** Jede Auswahländerung wird unmittelbar gespeichert und aktualisiert sofort den Wing-Chun-Zähler sowie die Gesamtzahl geplanter Übungen. Eine Form zählt als genau `1`, sobald mindestens eine Variation aktiv ist. |
 
 ## 3. Fachliche Akzeptanzkriterien
 - [ ] **AK-1:** Wenn ich den Bereich **Wing Chun** öffne, wechselt die App ins Wing-Chun-Farbschema und zeigt standardmäßig den Reiter **Formen**.
 - [ ] **AK-2:** Wenn ich zwischen allen sechs Reitern wechsle, sehe ich jeweils genau die zugehörige Übungsliste.
-- [ ] **AK-3:** Wenn ich bei einer Form eine oder mehrere Variationen aktiviere, wechselt ihr Status auf *aktiv* und der Wing-Chun-Zähler steigt um genau `1`.
+- [ ] **AK-3:** Wenn ich bei einer Form eine oder mehrere Variationen über die Chips aktiviere, werden diese Chips hervorgehoben und der Wing-Chun-Zähler steigt um genau `1`.
 - [ ] **AK-4:** Wenn ich Übungen in den Checklisten auswähle und die App neu lade, bleibt die Auswahl erhalten und erscheint gruppiert in der Ansicht **Training**.
 - [ ] **AK-5:** Wenn ich auf einen Technikbegriff oder dessen Info-Symbol tippe, öffnet sich das Detail-Popup im Wing-Chun-Kontext.
 

@@ -2046,10 +2046,10 @@ details.miniCard > .v{
 
 /* ===== Startbildschirm (Variante 1: Dojo Bento-Grid) ===== */
 #appRoot[data-view="start"] .navRail,
-#appRoot[data-view="start"] #kpiOverviewCard{
+#appRoot:not([data-view="training"]) #kpiOverviewCard{
   display: none;
 }
-#appRoot[data-view="start"] .grid{
+#appRoot:not([data-view="training"]) .grid{
   grid-template-columns: 1fr;
 }
 #appRoot[data-view="start"] .mainViewCard{
