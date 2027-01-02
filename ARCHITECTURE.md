@@ -50,7 +50,7 @@ Die App ist eine clientseitige Web-App (Vanilla HTML/CSS/JS) zur Unterstützung 
 
 ## 4. Popup-System (`#glossaryBack` & `#ghSyncBack`)
 - **Glossar-Popup (`#glossaryBack`, Variante B – Visual Hero & Tabs):**
-  - Visueller Hero-Kopfbereich (`.glossHero`) mit Erklärungsbild (`#glossImg`, Fallback `./pics/default.png`), Disziplin-Badge (`#glossSub`), Titel (`#glossTitle`), rundem Schließen-Button (`#glossClose`) und Disziplin-Theme (`data-ctx-theme="tkd"|"wc"|"kraft"`)
+  - Visueller Hero-Kopfbereich (`.glossHero`) mit Erklärungsbild (`#glossImg`, Fallback `./pics/default.png`), Klick-Vergrößerung (`#glossImgZoomBtn` → Vollbild-Lightbox `#glossLightboxBack` mit priorisiertem `Escape`), Disziplin-Badge (`#glossSub`), Titel (`#glossTitle`), rundem Schließen-Button (`#glossClose`) und Disziplin-Theme (`data-ctx-theme="tkd"|"wc"|"kraft"`)
   - Bedingte Audio-Steuerung im Hero-Kopfbereich (`#glossAudioWrap` / `#glossAudioToggle` / `#glossAudio` + Fortschrittslinie `#glossAudioTrack` / `#glossAudioProgress`, sichtbar erst nach `loadedmetadata`)
   - Optisch unveränderte aufklappbare Eigeneinschätzung (`#glossAssessDetails`, initial zugeklappt) direkt unter dem Hero-Kopf: Stufen `0`–`4` (`#glossAssessPicker`) + Speichern (`#glossAssessSave`)
   - 3 Inhalts-Reiter (`#glossTabs`: *Übersicht* mit `#glossT`/`#glossM`, *Ziel & Prinzip* mit `#glossZ`/`#glossP`, *Fehler & Coach* mit `#glossF`/`#glossC`), beim Öffnen immer auf *Übersicht* zurückgesetzt

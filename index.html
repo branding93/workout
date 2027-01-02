@@ -639,6 +639,10 @@
           <img id="glossImg" src="" alt="Erklärungsbild" loading="lazy" />
         </div>
         <div class="glossHeroScrim" aria-hidden="true"></div>
+        <button id="glossImgZoomBtn" class="glossHeroZoomBtn" type="button"
+          aria-label="Erklärungsbild vergrößern" title="Bild vergrößern">
+          <span class="glossZoomHint" aria-hidden="true">🔍</span>
+        </button>
         <div class="glossHeroTop">
           <span class="glossSubPill">
             <span class="glossSubDot" aria-hidden="true"></span>
@@ -812,6 +816,20 @@
           <button id="ghSyncSaveBtn" class="btn primary" type="button">Speichern &amp; Laden</button>
         </div>
       </div>
+    </div>
+  </div>
+
+  <div id="glossLightboxBack" class="modalBack glossLightboxBack" aria-hidden="true">
+    <div class="glossLightboxDialog" role="dialog" aria-modal="true" aria-labelledby="glossLightboxTitle">
+      <div class="glossLightboxHead">
+        <span id="glossLightboxTitle" class="glossLightboxTitle">Erklärungsbild</span>
+        <button id="glossLightboxClose" class="modalCloseBtn" type="button" aria-label="Bildansicht schließen"
+          title="Schließen">✕</button>
+      </div>
+      <div class="glossLightboxStage">
+        <img id="glossLightboxImg" src="" alt="Vergrößertes Erklärungsbild" />
+      </div>
+      <div class="glossLightboxFoot">Tippen oder <code>Esc</code> schließt die Großansicht</div>
     </div>
   </div>
 

@@ -1535,7 +1535,30 @@ function escapeAttr(s) { return escapeHtml(s).replace(/"/g, '&quot;'); }
     back.setAttribute('aria-hidden', 'false');
     glossary[canon] = entry;
   }
+  function openGlossLightbox() {
+    let lb = document.getElementById('glossLightboxBack');
+    let lbImg = document.getElementById('glossLightboxImg');
+    let lbTitle = document.getElementById('glossLightboxTitle');
+    let srcImg = document.getElementById('glossImg');
+    let titleEl = document.getElementById('glossTitle');
+    if (!lb || !lbImg || !srcImg) return;
+    let src = srcImg.currentSrc || srcImg.getAttribute('src') || DEFAULT_INFO_IMAGE;
+    let title = (titleEl && titleEl.textContent) ? titleEl.textContent : 'Erklärungsbild';
+    lbImg.onerror = function () { this.onerror = null; this.src = DEFAULT_INFO_IMAGE; };
+    lbImg.src = src;
+    lbImg.alt = 'Vergrößertes Erklärungsbild: ' + title;
+    if (lbTitle) lbTitle.textContent = title;
+    lb.classList.add('show');
+    lb.setAttribute('aria-hidden', 'false');
+  }
+  function closeGlossLightbox() {
+    let lb = document.getElementById('glossLightboxBack');
+    if (!lb) return;
+    lb.classList.remove('show');
+    lb.setAttribute('aria-hidden', 'true');
+  }
   function closeGlossary() {
+    closeGlossLightbox();
     resetGlossAudio();
     _glossAssessCanon = null;
     let back = document.getElementById('glossaryBack');
@@ -1545,8 +1568,29 @@ function escapeAttr(s) { return escapeHtml(s).replace(/"/g, '&quot;'); }
   document.getElementById('glossClose').addEventListener('click', closeGlossary);
   document.getElementById('glossOk').addEventListener('click', closeGlossary);
   document.getElementById('glossaryBack').addEventListener('click', function (e) { if (e.target === this) closeGlossary(); });
+  (function bindGlossLightbox() {
+    let zoomBtn = document.getElementById('glossImgZoomBtn');
+    let lb = document.getElementById('glossLightboxBack');
+    let lbClose = document.getElementById('glossLightboxClose');
+    let lbImg = document.getElementById('glossLightboxImg');
+    if (zoomBtn) zoomBtn.addEventListener('click', openGlossLightbox);
+    if (lbClose) lbClose.addEventListener('click', closeGlossLightbox);
+    if (lbImg) lbImg.addEventListener('click', closeGlossLightbox);
+    if (lb) {
+      lb.addEventListener('click', function (e) {
+        if (e.target === lb || (e.target && e.target.classList && e.target.classList.contains('glossLightboxStage'))) {
+          closeGlossLightbox();
+        }
+      });
+    }
+  })();
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Escape') {
+      let lb = document.getElementById('glossLightboxBack');
+      if (lb && lb.classList.contains('show')) {
+        closeGlossLightbox();
+        return;
+      }
       closeGlossary();
       closeGhSyncModal();
     }
