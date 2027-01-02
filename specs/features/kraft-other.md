@@ -27,7 +27,7 @@ Ermöglicht das Ergänzen des Kampfsporttrainings um Kraftübungen, Box-Drills, 
 - [ ] **AK-1:** Wenn ich den Reiter **Krafttraining** öffne, erscheinen die vier Zwischenüberschriften (*Oberkörper – Druck*, *Oberkörper – Zug & Griff*, *Core / Rumpf*, *Beine*) über den jeweiligen Übungen.
 - [ ] **AK-2:** Wenn ich den Reiter **Animal Movements** öffne, zeigt jede Bewegungsform ihr eigenes Tier-Symbol.
 - [ ] **AK-3:** Wenn ich Übungen aus beliebigen der fünf Reiter auswähle, erhöht sich der Kraft-Zähler entsprechend und die Übungen erscheinen in der Ansicht **Training** unter ihrer jeweiligen Unterkategorie.
-- [ ] **AK-4:** Wenn ich das Detail-Popup für *Kniebeuge*, *Liegestütz* oder *Get-Ups* öffne, sehe ich eine strukturierte Variantenliste; bei *Animal Movements* wird das passende Erklärungsbild (oder bei fehlendem Bild das Standardbild) angezeigt.
+- [ ] **AK-4:** Wenn ich das Detail-Popup für *Kniebeuge*, *Liegestütz*, *Klimmzüge* oder *Get-Ups* öffne, sehe ich eine strukturierte Variantenliste; bei *Animal Movements* wird das passende Erklärungsbild (oder bei fehlendem Bild das Standardbild) angezeigt.
 
 ---
 

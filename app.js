@@ -283,6 +283,7 @@ function escapeAttr(s) { return escapeHtml(s).replace(/"/g, '&quot;'); }
     'Farmers Carry': { f: 'Schultern hochgezogen oder einfallend; Oberkörper kippt oder rotiert; zu große/ungleichmäßige Schritte; Gewichte ungleich getragen; Luft angehalten.', c: 'Schultern aktiv tief, Rippen über dem Becken, Blick gerade. Kurze kontrollierte Schritte, gleichmäßig atmen. Steigerung über Distanz/Zeit, dann über Last.' },
     'Kniebeuge': { f: 'Knie kippen nach innen (Valgus); Fersen heben vom Boden ab; unterer Rücken rundet in der Tiefe; Oberkörper klappt zu stark nach vorn; zu schnelles Absinken ohne Spannung.', c: 'Gewicht gleichmäßig über den ganzen Fuß verteilen (Ferse, Groß- und Kleinzehenballen), Knie aktiv Richtung Zehen führen, Rumpf leicht anspannen. Varianten nach Tagesziel wählen (z. B. Sumo/Cossack für Mobilität, Jump für Explosivität, Pistol für einbeinige Kraft).' },
     'Liegestütz': { f: 'Hüfte hängt durch (Hohlkreuz) oder steht zu hoch; Ellenbogen stark nach außen abgespreizt (90°); halbe Bewegungsamplitude; Kopf fällt nach unten.', c: 'Bauch und Gesäß aktiv anspannen, Hände fest in den Boden schrauben und Brust kontrolliert absenken. Variante nach Trainingsziel wählen (z. B. Incline als Einstieg, Diamant für Trizeps, Explosive für Schnellkraft, Archer/Einarmig für Maximalkraft).' },
+    'Klimmzüge': { f: 'Schwung holen aus Hüfte oder Beinen; halbe Wiederholungen ohne volle Streckung unten; Schultern hochgezogen zu den Ohren; Kinn überstreckt nach vorn statt Brust zur Stange zu ziehen.', c: 'Jede Wiederholung aus dem aktiven Hängen starten, Ellenbogen Richtung Hüfte ziehen und langsam ablassen. Variante nach Trainingsziel wählen (z. B. Chin-ups/Neutral-Grip als Einstieg, L-Sit für Core, Chest-to-Bar für Schnellkraft, Archer/Einarmig für Maximalkraft).' },
     'Pistol Squat': { f: 'Ferse hebt ab oder das Knie kippt nach innen; das freie Bein sinkt ab; Schwung aus dem Oberkörper; das Standbein knickt ein; zu schnell in die Tiefe.', c: 'Mit Festhalten an einer Stange oder einem Türrahmen starten, das Standbein auf eine kleine Erhöhung stellen und die freie Ferse leicht anheben. Langsam ablassen (3–4 s), kurz unten halten, kontrolliert hochdrücken. Pro Seite 3–5 saubere Wiederholungen; bei Knieschmerzen abbrechen und eine Regression wählen.' },
     'Get-Ups': { f: 'Mit zu viel Schwung oder Ego arbeiten; zu schweres Level wählen; Bewegungen ruckartig statt flüssig ausführen; harte Unterlage ohne Knieschutz.', c: 'Im Sitzen (Beine gestreckt) das passende Level wählen: C (>1 Hand/Hilfe), B (1 Hand), A (ohne Hände). Für die Knie möglichst auf Teppich oder Gras üben.' },
   };
@@ -445,6 +446,25 @@ function escapeAttr(s) { return escapeHtml(s).replace(/"/g, '&quot;'); }
     ],
     z: 'Oberkörper-Druckkraft (Brust, Schultern, Trizeps), Rumpfspannung, Schnellkraft und Anti-Rotation.',
     p: 'Saubere Körperspannung von Kopf bis Ferse, Ellenbogen kontrolliert geführt (~45° statt stark abgespreizt) – Qualität vor Wiederholungszahl.'
+  });
+  addGloss('Klimmzüge', {
+    ctx: 'Weiteres',
+    t: 'Pull-up (Klimmzüge)',
+    m: 'Aus dem aktiven Hängen Schulterblätter nach unten-hinten ziehen, Brust Richtung Stange führen und kontrolliert bis in die volle Streckung absenken.',
+    variants: [
+      { name: 'Standard-Klimmzüge / Pull-ups', desc: 'Obergriff, schulterbreit+: Rückenbreite, Latissimus.' },
+      { name: 'Chin-ups', desc: 'Untergriff, schulterbreit: Bizeps, unterer/mittlerer Latissimus.' },
+      { name: 'Neutral-Grip Pull-ups', desc: 'Parallelgriff: gelenkschonend, Brachialis, Rücken.' },
+      { name: 'Weite Klimmzüge', desc: 'Starker Fokus: äußerer Latissimus, Teres major.' },
+      { name: 'Enge Klimmzüge', desc: 'Fokus: Arme, Rumpf, untere Fasern.' },
+      { name: 'Commando Pull-ups', desc: 'Seitlich zur Stange, wechselnde Seite: Anti-Rotation, Rücken/Arme.' },
+      { name: 'Archer Pull-ups', desc: 'Gewicht einseitig verlagern: Vorstufe zu einarmigen Klimmzügen.' },
+      { name: 'Explosive / Chest-to-Bar Pull-ups', desc: 'Brust an die Stange: Zugkraft, Schnellkraft.' },
+      { name: 'L-Sit Pull-ups', desc: 'Beine gestreckt vorn: Core, Hüftbeuger, Zugkraft.' },
+      { name: 'Einarmige Klimmzüge', desc: 'Maximalkraft, Rumpfspannung.' }
+    ],
+    z: 'Oberkörper-Zugkraft (Latissimus, oberer Rücken, Arme), Griffkraft, Schulterstabilität, Core und Schnellkraft.',
+    p: 'Schultern aktiv von den Ohren wegziehen, kein Schwung aus den Beinen, volle Bewegungsamplitude – Kontrolle vor Wiederholungszahl.'
   });
   addGloss('Pistol Squat', { ctx: 'Weiteres', t: 'Pistol Squat (einseitige Kniebeuge)', m: 'Auf einem Bein stehen und das andere Bein gestreckt nach vorn anheben. Kontrolliert in die tiefe Hocke auf dem Standbein absenken – die Ferse bleibt am Boden, das Knie folgt der Fußachse – und ohne Schwung wieder aufrichten. Das freie Bein bleibt möglichst gestreckt und dient als Gegengewicht.', z: 'Einbeinige Beinkraft, Balance und Knöchel-/Hüftmobilität; verbessert Knie- und Hüftstabilität sowie die Kontrolle über die Körpermitte.', p: 'Qualität vor Tiefe: Ferse am Boden, Knie über dem Fuß, Rumpf aufrecht. Erst mit Zielhilfe (Stange/Türrahmen) oder auf einer Erhöhung arbeiten, dann Tiefe und freie Ausführung steigern.' });
   addGloss('Get-Ups', {
