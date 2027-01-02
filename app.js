@@ -282,6 +282,7 @@ function escapeAttr(s) { return escapeHtml(s).replace(/"/g, '&quot;'); }
     'Compression-Slide (bridge, L-Sit, with heels on ground)': { f: 'Fersen verlieren Bodenkontakt; zu schnell und schwungvoll gleiten; Becken kippt unkontrolliert; Schultern einklappen, Atmung stockt.', c: 'Sehr langsam und bewusst arbeiten, Fersen kontinuierlich am Boden führen, Schultern aktiv halten. Kleine Wiederholungen mit Fokus auf Kompression aus der Hüfte.' },
     'Farmers Carry': { f: 'Schultern hochgezogen oder einfallend; Oberkörper kippt oder rotiert; zu große/ungleichmäßige Schritte; Gewichte ungleich getragen; Luft angehalten.', c: 'Schultern aktiv tief, Rippen über dem Becken, Blick gerade. Kurze kontrollierte Schritte, gleichmäßig atmen. Steigerung über Distanz/Zeit, dann über Last.' },
     'Kniebeuge': { f: 'Knie kippen nach innen (Valgus); Fersen heben vom Boden ab; unterer Rücken rundet in der Tiefe; Oberkörper klappt zu stark nach vorn; zu schnelles Absinken ohne Spannung.', c: 'Gewicht gleichmäßig über den ganzen Fuß verteilen (Ferse, Groß- und Kleinzehenballen), Knie aktiv Richtung Zehen führen, Rumpf leicht anspannen. Varianten nach Tagesziel wählen (z. B. Sumo/Cossack für Mobilität, Jump für Explosivität, Pistol für einbeinige Kraft).' },
+    'Liegestütz': { f: 'Hüfte hängt durch (Hohlkreuz) oder steht zu hoch; Ellenbogen stark nach außen abgespreizt (90°); halbe Bewegungsamplitude; Kopf fällt nach unten.', c: 'Bauch und Gesäß aktiv anspannen, Hände fest in den Boden schrauben und Brust kontrolliert absenken. Variante nach Trainingsziel wählen (z. B. Incline als Einstieg, Diamant für Trizeps, Explosive für Schnellkraft, Archer/Einarmig für Maximalkraft).' },
     'Pistol Squat': { f: 'Ferse hebt ab oder das Knie kippt nach innen; das freie Bein sinkt ab; Schwung aus dem Oberkörper; das Standbein knickt ein; zu schnell in die Tiefe.', c: 'Mit Festhalten an einer Stange oder einem Türrahmen starten, das Standbein auf eine kleine Erhöhung stellen und die freie Ferse leicht anheben. Langsam ablassen (3–4 s), kurz unten halten, kontrolliert hochdrücken. Pro Seite 3–5 saubere Wiederholungen; bei Knieschmerzen abbrechen und eine Regression wählen.' },
     'Get-Ups': { f: 'Mit zu viel Schwung oder Ego arbeiten; zu schweres Level wählen; Bewegungen ruckartig statt flüssig ausführen; harte Unterlage ohne Knieschutz.', c: 'Im Sitzen (Beine gestreckt) das passende Level wählen: C (>1 Hand/Hilfe), B (1 Hand), A (ohne Hände). Für die Knie möglichst auf Teppich oder Gras üben.' },
   };
@@ -426,6 +427,24 @@ function escapeAttr(s) { return escapeHtml(s).replace(/"/g, '&quot;'); }
     ],
     z: 'Beinkraft, Hüft-/Knöchelmobilität, Stabilität und Explosivität.',
     p: 'Beinachse stabil, Dreipunkt-Stand, neutraler Rücken – Qualität vor Tiefe.'
+  });
+  addGloss('Liegestütz', {
+    ctx: 'Weiteres',
+    t: 'Push-up (Liegestütz)',
+    m: 'Körper in einer geraden Linie, Rumpf und Gesäß aktiv; kontrolliert absenken und kraftvoll hochdrücken.',
+    variants: [
+      { name: 'Standard-Liegestütze', desc: 'Basis: Brust, Schulter, Trizeps.' },
+      { name: 'Breite Liegestütze', desc: 'Fokus: Brust.' },
+      { name: 'Diamant- / Enge Liegestütze', desc: 'Fokus: Trizeps, innere Brust.' },
+      { name: 'Incline Push-ups / Hände erhöht', desc: 'Leichter, untere Brust.' },
+      { name: 'Decline Push-ups / Füße erhöht', desc: 'Schwerer, obere Brust, vordere Schulter.' },
+      { name: 'Archer Push-ups', desc: 'Einarmige Vorstufe.' },
+      { name: 'Pseudo Planche Push-ups', desc: 'Schultern weit nach vorne, Rumpf.' },
+      { name: 'Explosive / Clap Push-ups', desc: 'Schnellkraft.' },
+      { name: 'Einarmige Liegestütze', desc: 'Kraft, Anti-Rotation.' }
+    ],
+    z: 'Oberkörper-Druckkraft (Brust, Schultern, Trizeps), Rumpfspannung, Schnellkraft und Anti-Rotation.',
+    p: 'Saubere Körperspannung von Kopf bis Ferse, Ellenbogen kontrolliert geführt (~45° statt stark abgespreizt) – Qualität vor Wiederholungszahl.'
   });
   addGloss('Pistol Squat', { ctx: 'Weiteres', t: 'Pistol Squat (einseitige Kniebeuge)', m: 'Auf einem Bein stehen und das andere Bein gestreckt nach vorn anheben. Kontrolliert in die tiefe Hocke auf dem Standbein absenken – die Ferse bleibt am Boden, das Knie folgt der Fußachse – und ohne Schwung wieder aufrichten. Das freie Bein bleibt möglichst gestreckt und dient als Gegengewicht.', z: 'Einbeinige Beinkraft, Balance und Knöchel-/Hüftmobilität; verbessert Knie- und Hüftstabilität sowie die Kontrolle über die Körpermitte.', p: 'Qualität vor Tiefe: Ferse am Boden, Knie über dem Fuß, Rumpf aufrecht. Erst mit Zielhilfe (Stange/Türrahmen) oder auf einer Erhöhung arbeiten, dann Tiefe und freie Ausführung steigern.' });
   addGloss('Get-Ups', {
