@@ -3124,4 +3124,430 @@ details.miniCard > .v{
   }
 }
 
+/* ===== TKD Glossar – Variante 1: Polierte Themen-Accordions ===== */
+#tkd-glossarList{
+  display: grid;
+  gap: 10px;
+}
+
+.tkdGlossToolbar{
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 2px 2px 4px;
+}
+
+.tkdGlossStats{
+  font-size: 12.5px;
+  color: var(--muted);
+  font-weight: 700;
+}
+
+.tkdGlossStats strong{
+  color: var(--text);
+  font-weight: 900;
+}
+
+.tkdGlossToggleBtn{
+  appearance: none;
+  border: 1px solid rgba(0, 95, 120, .24);
+  background: rgba(255, 255, 255, .92);
+  color: var(--brand-dark);
+  padding: 7px 13px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 900;
+  cursor: pointer;
+  transition: background-color .16s ease, border-color .16s ease, color .16s ease, box-shadow .16s ease;
+}
+
+.tkdGlossToggleBtn:hover{
+  background: var(--brand-tint);
+  border-color: rgba(0, 95, 120, .42);
+}
+
+.tkdGlossToggleBtn:focus-visible{
+  outline: 2px solid var(--brand);
+  outline-offset: 2px;
+}
+
+#tkd-glossarList details.miniCard.tkdGlossAcc{
+  margin: 0;
+  padding: 0;
+  border-radius: 18px;
+  border: 1px solid rgba(15, 23, 42, .10);
+  background: rgba(255, 255, 255, .86);
+  box-shadow: 0 8px 24px rgba(2, 6, 23, .05);
+  overflow: hidden;
+  transition: border-color .18s ease, background-color .18s ease, box-shadow .18s ease;
+}
+
+#tkd-glossarList details.miniCard.tkdGlossAcc:hover{
+  border-color: rgba(0, 95, 120, .28);
+}
+
+#tkd-glossarList details.miniCard.tkdGlossAcc[open]{
+  border-color: rgba(0, 95, 120, .36);
+  background: linear-gradient(180deg, rgba(234, 244, 247, .55) 0%, rgba(255, 255, 255, .92) 90px);
+  box-shadow: 0 14px 36px rgba(0, 95, 120, .10);
+}
+
+#tkd-glossarList details.miniCard.tkdGlossAcc > summary.k.tkdGlossHead{
+  padding: 13px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 14px;
+  color: var(--text);
+}
+
+/* Standard-Chevron von details.miniCard unterdrücken (eigenes SVG wird genutzt) */
+#tkd-glossarList details.miniCard.tkdGlossAcc > summary.k.tkdGlossHead::after{
+  content: none;
+}
+
+.tkdGlossHeadMain{
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.tkdGlossCatIcon{
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  background: var(--brand-tint);
+  border: 1px solid rgba(0, 95, 120, .22);
+  color: var(--brand);
+  transition: background-color .18s ease, color .18s ease, border-color .18s ease;
+}
+
+#tkd-glossarList details.miniCard.tkdGlossAcc[open] .tkdGlossCatIcon{
+  background: var(--brand);
+  border-color: var(--brand);
+  color: #ffffff;
+}
+
+.tkdGlossSvg{
+  width: 18px;
+  height: 18px;
+  display: block;
+}
+
+.tkdGlossCatMeta{
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.tkdGlossCatTitle{
+  font-size: 14px;
+  font-weight: 950;
+  color: var(--text);
+  line-height: 1.25;
+  letter-spacing: -.01em;
+}
+
+.tkdGlossCatSub{
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--muted);
+  line-height: 1.3;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tkdGlossHeadEnd{
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.tkdGlossCount{
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 26px;
+  padding: 3px 8px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+  background: #ffffff;
+  border: 1px solid rgba(15, 23, 42, .12);
+  color: var(--text);
+}
+
+#tkd-glossarList details.miniCard.tkdGlossAcc[open] .tkdGlossCount{
+  border-color: rgba(0, 95, 120, .28);
+  color: var(--brand-dark);
+}
+
+.tkdGlossChevron{
+  width: 18px;
+  height: 18px;
+  color: var(--muted);
+  transition: transform .18s ease, color .18s ease;
+}
+
+#tkd-glossarList details.miniCard.tkdGlossAcc[open] .tkdGlossChevron{
+  transform: rotate(180deg);
+  color: var(--brand);
+}
+
+#tkd-glossarList details.miniCard.tkdGlossAcc > .v.tkdGlossBody{
+  margin-top: 0;
+  padding: 12px 14px 14px;
+  border-top: 1px solid rgba(0, 95, 120, .14);
+}
+
+/* Standard Wortkarten-Raster (Kommandos, Personen, Techniken) */
+.tkdGlossCardGrid{
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.tkdGlossCard{
+  background: #ffffff;
+  border: 1px solid rgba(15, 23, 42, .10);
+  border-left: 3.5px solid var(--brand);
+  border-radius: 14px;
+  padding: 11px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  box-shadow: 0 2px 8px rgba(2, 6, 23, .03);
+}
+
+.tkdGlossCardTop{
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.tkdGlossTerm{
+  font-size: 14px;
+  font-weight: 950;
+  color: var(--text);
+  letter-spacing: -.01em;
+}
+
+.tkdGlossTransPill{
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 850;
+  background: var(--brand-tint);
+  border: 1px solid rgba(0, 95, 120, .24);
+  color: var(--brand-dark);
+}
+
+.tkdGlossDesc{
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: var(--muted);
+}
+
+/* Zahlen 1-10: Kompaktes Zahlen-Kachelgrid */
+.tkdGlossNumGrid{
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.tkdGlossNumTile{
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 9px 10px;
+  border-radius: 13px;
+  background: #ffffff;
+  border: 1px solid rgba(15, 23, 42, .10);
+  box-shadow: 0 2px 6px rgba(2, 6, 23, .03);
+  min-width: 0;
+}
+
+.tkdGlossNumBadge{
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font-size: 13px;
+  font-weight: 950;
+  font-variant-numeric: tabular-nums;
+  background: var(--brand-tint);
+  border: 1px solid rgba(0, 95, 120, .25);
+  color: var(--brand-dark);
+}
+
+.tkdGlossNumText{
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.tkdGlossNumTrans{
+  font-size: 11.5px;
+  font-weight: 650;
+  color: var(--muted);
+  line-height: 1.2;
+}
+
+.tkdGlossNumHint{
+  margin: 10px 2px 0;
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--muted);
+}
+
+/* Körperzonen (Kupso): 3-Stufen-Vertikalkarten mit Höhen-Indikator */
+.tkdGlossZoneList{
+  display: grid;
+  gap: 8px;
+}
+
+.tkdGlossZoneCard{
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 13px;
+  border-radius: 14px;
+  background: #ffffff;
+  border: 1px solid rgba(15, 23, 42, .10);
+  box-shadow: 0 2px 8px rgba(2, 6, 23, .03);
+}
+
+.tkdGlossZoneMeter{
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  flex-shrink: 0;
+  padding: 2px 0;
+}
+
+.tkdGlossZoneDot{
+  width: 9px;
+  height: 9px;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, .14);
+}
+
+.tkdGlossZoneDot.is-active{
+  background: var(--brand);
+  box-shadow: 0 0 0 3px rgba(0, 95, 120, .18);
+}
+
+.tkdGlossZoneContent{
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+/* Richtungen & Bewegungsarten: Karten mit Richtungs-Symbol */
+.tkdGlossDirGrid{
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.tkdGlossDirCard{
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  padding: 11px 12px;
+  border-radius: 14px;
+  background: #ffffff;
+  border: 1px solid rgba(15, 23, 42, .10);
+  box-shadow: 0 2px 8px rgba(2, 6, 23, .03);
+}
+
+.tkdGlossDirBadge{
+  width: 34px;
+  height: 34px;
+  border-radius: 11px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font-size: 16px;
+  font-weight: 950;
+  background: var(--brand-tint);
+  border: 1px solid rgba(0, 95, 120, .25);
+  color: var(--brand-dark);
+}
+
+.tkdGlossDirContent{
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.tkdGlossDirTrans{
+  font-size: 12px;
+  font-weight: 850;
+  color: var(--brand);
+}
+
+@media (max-width: 720px){
+  .tkdGlossNumGrid{
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .tkdGlossCardGrid,
+  .tkdGlossDirGrid{
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 480px){
+  #tkd-glossarList details.miniCard.tkdGlossAcc > summary.k.tkdGlossHead{
+    padding: 11px 12px;
+    gap: 10px;
+  }
+  .tkdGlossCatIcon{
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+  }
+  .tkdGlossCatSub{
+    white-space: normal;
+  }
+  #tkd-glossarList details.miniCard.tkdGlossAcc > .v.tkdGlossBody{
+    padding: 10px 11px 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce){
+  .tkdGlossToggleBtn,
+  #tkd-glossarList details.miniCard.tkdGlossAcc,
+  .tkdGlossCatIcon,
+  .tkdGlossChevron{
+    transition: none;
+  }
+}
+
+
 

@@ -29,9 +29,76 @@
       .replace(/'/g, '&#39;');
   }
   
-  // ========= TKD Glossar (sehr robust: global verfügbar, unabhängig von Scope/Hoisting) =========
+  // ========= TKD Glossar (Variante 1: Polierte Themen-Accordions, initial zugeklappt, ohne Live-Suche) =========
   // Rendert die Kategorien aus TKD_GLOSSAR in #tkd-glossarList.
-  // Funktioniert auch unter file:// (keine externen Loads erforderlich).
+  // Funktioniert auch unter file:// (reine Inline-SVGs, keine externen Loads).
+  function tkdGlossarIconSvg(name) {
+    var attrs = 'class="tkdGlossSvg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"';
+    if (name === 'megaphone') {
+      return '<svg ' + attrs + '><path d="M3 11v2a1 1 0 0 0 1 1h2l5 4V6L6 10H4a1 1 0 0 0-1 1z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 6a8.5 8.5 0 0 1 0 12"/></svg>';
+    }
+    if (name === 'users') {
+      return '<svg ' + attrs + '><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>';
+    }
+    if (name === 'hash') {
+      return '<svg ' + attrs + '><line x1="4" y1="9" x2="20" y2="9"/><line x1="4" y1="15" x2="20" y2="15"/><line x1="10" y1="3" x2="8" y2="21"/><line x1="16" y1="3" x2="14" y2="21"/></svg>';
+    }
+    if (name === 'body') {
+      return '<svg ' + attrs + '><circle cx="12" cy="5" r="2.2"/><path d="M7 10h10"/><path d="M12 10v5"/><path d="M9 21l3-6 3 6"/></svg>';
+    }
+    if (name === 'bolt') {
+      return '<svg ' + attrs + '><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>';
+    }
+    if (name === 'compass') {
+      return '<svg ' + attrs + '><circle cx="12" cy="12" r="9"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>';
+    }
+    return '<svg ' + attrs + '><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>';
+  }
+
+  function tkdGlossarMeta(catName) {
+    var c = String(catName || '').toLowerCase();
+    if (c.indexOf('zahlen') !== -1) {
+      return { icon: 'hash', sub: 'Koreanisches Zählen bei Techniken & Dehnen', layout: 'numbers' };
+    }
+    if (c.indexOf('kommandos') !== -1 || c.indexOf('kuryong') !== -1) {
+      return { icon: 'megaphone', sub: 'Dojang-Befehle für Beginn, Ablauf & Respekt', layout: 'cards' };
+    }
+    if (c.indexOf('personen') !== -1 || c.indexOf('ausrüstung') !== -1) {
+      return { icon: 'users', sub: 'Trainingshalle, Kleidung, Gürtel & Anreden', layout: 'cards' };
+    }
+    if (c.indexOf('körperzonen') !== -1 || c.indexOf('kupso') !== -1) {
+      return { icon: 'body', sub: 'Treffer- und Blockhöhen von Kopf bis Unterleib', layout: 'zones' };
+    }
+    if (c.indexOf('techniken') !== -1 || c.indexOf('disziplinen') !== -1) {
+      return { icon: 'bolt', sub: 'Kihap, Formenlauf, Freikampf & Grundtechniken', layout: 'cards' };
+    }
+    if (c.indexOf('richtungen') !== -1 || c.indexOf('bewegungsarten') !== -1) {
+      return { icon: 'compass', sub: 'Bewegungsachsen für Tritte, Blöcke & Stände', layout: 'directions' };
+    }
+    return { icon: 'book', sub: '', layout: 'cards' };
+  }
+
+  function tkdGlossarDirSvg(term) {
+    var t = String(term || '').toLowerCase().trim();
+    var attrs = 'class="tkdGlossSvg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"';
+    if (t === 'ap') {
+      return '<svg ' + attrs + '><path d="M12 19V5"/><path d="M6 11l6-6 6 6"/></svg>';
+    }
+    if (t === 'yop') {
+      return '<svg ' + attrs + '><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg>';
+    }
+    if (t === 'dwi') {
+      return '<svg ' + attrs + '><path d="M12 5v14"/><path d="M6 13l6 6 6-6"/></svg>';
+    }
+    if (t === 'naeryo') {
+      return '<svg ' + attrs + '><path d="M12 4v12"/><path d="M7 11l5 5 5-5"/><path d="M5 20h14"/></svg>';
+    }
+    if (t === 'dollyo') {
+      return '<svg ' + attrs + '><path d="M20 12a8 8 0 1 1-2.34-5.66"/><path d="M20 4v5h-5"/></svg>';
+    }
+    return '<svg ' + attrs + '><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg>';
+  }
+
   window.tkdRenderGlossar = function (filter) {
     try {
       var host = document.getElementById('tkd-glossarList');
@@ -39,7 +106,8 @@
       host.innerHTML = '';
       var q = String(filter || '').toLowerCase().trim();
       var data = (typeof TKD_GLOSSAR !== 'undefined' && TKD_GLOSSAR) ? TKD_GLOSSAR : [];
-      var anyShown = false;
+      var groups = [];
+      var totalItems = 0;
 
       function matchRow(row) {
         if (!q) return true;
@@ -51,46 +119,175 @@
         var items = (group && group.items) ? group.items.slice() : [];
         if (q) items = items.filter(matchRow);
         if (!items.length) return;
-        anyShown = true;
+        totalItems += items.length;
+        groups.push({ cat: String((group && group.cat) || 'Glossar'), items: items });
+      });
+
+      var anyShown = groups.length > 0;
+      var empty = document.getElementById('tkd-glossarEmpty');
+      if (empty) empty.classList.toggle('hidden', anyShown);
+      if (!anyShown) return;
+
+      // Kompakte Steuerleiste (ohne Live-Suche): Gesamtzähler + Alle auf-/zuklappen
+      var toolbar = document.createElement('div');
+      toolbar.className = 'tkdGlossToolbar';
+      toolbar.innerHTML = (
+        '<span class="tkdGlossStats">' +
+          '<strong>' + totalItems + '</strong> Begriffe · ' + groups.length + ' Kategorien' +
+        '</span>' +
+        '<button id="tkdGlossToggleAll" class="tkdGlossToggleBtn" type="button" aria-pressed="false">Alle aufklappen</button>'
+      );
+      host.appendChild(toolbar);
+
+      var accEls = [];
+      var toggleBtn = toolbar.querySelector('#tkdGlossToggleAll');
+
+      function syncToggleBtn() {
+        if (!toggleBtn) return;
+        var allOpen = accEls.length > 0 && accEls.every(function (d) { return d.open; });
+        toggleBtn.textContent = allOpen ? 'Alle zuklappen' : 'Alle aufklappen';
+        toggleBtn.setAttribute('aria-pressed', allOpen ? 'true' : 'false');
+      }
+
+      var chevronSvg = '<svg class="tkdGlossChevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
+
+      groups.forEach(function (group) {
+        var meta = tkdGlossarMeta(group.cat);
 
         // Kategorie als <details> (collapsible). Default: geschlossen.
         var det = document.createElement('details');
-        det.className = 'miniCard';
-        try { det.open = false; } catch(e){}
-        try { det.removeAttribute('open'); } catch(e){}
+        det.className = 'miniCard tkdGlossAcc';
+        try { det.open = false; } catch (e) {}
+        try { det.removeAttribute('open'); } catch (e) {}
 
         var sum = document.createElement('summary');
-        sum.className = 'k';
-        sum.innerHTML = '📚 ' + escapeHtml(String((group && group.cat) || 'Glossar')) +
-          ' <span class="menuHint">(' + items.length + ')</span>';
+        sum.className = 'k tkdGlossHead';
+        sum.innerHTML = (
+          '<span class="tkdGlossHeadMain">' +
+            '<span class="tkdGlossCatIcon">' + tkdGlossarIconSvg(meta.icon) + '</span>' +
+            '<span class="tkdGlossCatMeta">' +
+              '<span class="tkdGlossCatTitle">' + escapeHtml(group.cat) + '</span>' +
+              (meta.sub ? ('<span class="tkdGlossCatSub">' + escapeHtml(meta.sub) + '</span>') : '') +
+            '</span>' +
+          '</span>' +
+          '<span class="tkdGlossHeadEnd">' +
+            '<span class="tkdGlossCount">' + group.items.length + '</span>' +
+            chevronSvg +
+          '</span>'
+        );
         det.appendChild(sum);
 
         var body = document.createElement('div');
-        body.className = 'v';
-        var list = document.createElement('div');
-        list.className = 'list';
-        body.appendChild(list);
+        body.className = 'v tkdGlossBody';
 
-        items.forEach(function (row) {
-          var r = document.createElement('div');
-          r.className = 'summaryBox';
-          r.style.borderStyle = 'solid';
-          r.innerHTML = (
-            '<div class="row" style="gap:10px; align-items:center; flex-wrap:wrap">' +
-              '<div class="title" style="font-weight:1000">' + escapeHtml(String(row.k || '')) + '</div>' +
-              (row.u ? ('<span class="pill">' + escapeHtml(String(row.u)) + '</span>') : '') +
-            '</div>' +
-            (row.d ? ('<div class="desc" style="margin-top:6px">' + escapeHtml(String(row.d)) + '</div>') : '')
-          );
-          list.appendChild(r);
-        });
+        if (meta.layout === 'numbers' && !q) {
+          var numGrid = document.createElement('div');
+          numGrid.className = 'tkdGlossNumGrid';
+          var hintText = '';
+
+          group.items.forEach(function (row, idx) {
+            if (!hintText && row.d && String(row.d).indexOf('Zählwort für') !== 0) {
+              hintText = String(row.d);
+            }
+            var tile = document.createElement('div');
+            tile.className = 'tkdGlossNumTile';
+            tile.innerHTML = (
+              '<span class="tkdGlossNumBadge">' + (idx + 1) + '</span>' +
+              '<span class="tkdGlossNumText">' +
+                '<span class="tkdGlossTerm">' + escapeHtml(String(row.k || '')) + '</span>' +
+                (row.u ? ('<span class="tkdGlossNumTrans">' + escapeHtml(String(row.u)) + '</span>') : '') +
+              '</span>'
+            );
+            numGrid.appendChild(tile);
+          });
+          body.appendChild(numGrid);
+
+          if (hintText) {
+            var hintEl = document.createElement('p');
+            hintEl.className = 'tkdGlossNumHint';
+            hintEl.textContent = hintText;
+            body.appendChild(hintEl);
+          }
+        } else if (meta.layout === 'zones' && !q) {
+          var zoneList = document.createElement('div');
+          zoneList.className = 'tkdGlossZoneList';
+
+          group.items.forEach(function (row, idx) {
+            var kLow = String(row.k || '').toLowerCase();
+            var activeIdx = kLow.indexOf('olgul') !== -1 ? 0 : (kLow.indexOf('momtong') !== -1 ? 1 : (kLow.indexOf('arae') !== -1 ? 2 : Math.min(idx, 2)));
+            var dotsHtml = [0, 1, 2].map(function (pos) {
+              return '<span class="tkdGlossZoneDot' + (pos === activeIdx ? ' is-active' : '') + '"></span>';
+            }).join('');
+
+            var card = document.createElement('div');
+            card.className = 'tkdGlossZoneCard';
+            card.innerHTML = (
+              '<span class="tkdGlossZoneMeter" aria-hidden="true">' + dotsHtml + '</span>' +
+              '<div class="tkdGlossZoneContent">' +
+                '<div class="tkdGlossCardTop">' +
+                  '<span class="tkdGlossTerm">' + escapeHtml(String(row.k || '')) + '</span>' +
+                  (row.u ? ('<span class="tkdGlossTransPill">' + escapeHtml(String(row.u)) + '</span>') : '') +
+                '</div>' +
+                (row.d ? ('<p class="tkdGlossDesc">' + escapeHtml(String(row.d)) + '</p>') : '') +
+              '</div>'
+            );
+            zoneList.appendChild(card);
+          });
+          body.appendChild(zoneList);
+        } else if (meta.layout === 'directions' && !q) {
+          var dirGrid = document.createElement('div');
+          dirGrid.className = 'tkdGlossDirGrid';
+
+          group.items.forEach(function (row) {
+            var card = document.createElement('div');
+            card.className = 'tkdGlossDirCard';
+            card.innerHTML = (
+              '<span class="tkdGlossDirBadge" aria-hidden="true">' + tkdGlossarDirSvg(row.k) + '</span>' +
+              '<div class="tkdGlossDirContent">' +
+                '<div class="tkdGlossCardTop">' +
+                  '<span class="tkdGlossTerm">' + escapeHtml(String(row.k || '')) + '</span>' +
+                  (row.u ? ('<span class="tkdGlossDirTrans">' + escapeHtml(String(row.u)) + '</span>') : '') +
+                '</div>' +
+                (row.d ? ('<p class="tkdGlossDesc">' + escapeHtml(String(row.d)) + '</p>') : '') +
+              '</div>'
+            );
+            dirGrid.appendChild(card);
+          });
+          body.appendChild(dirGrid);
+        } else {
+          var cardGrid = document.createElement('div');
+          cardGrid.className = 'tkdGlossCardGrid';
+
+          group.items.forEach(function (row) {
+            var card = document.createElement('div');
+            card.className = 'tkdGlossCard';
+            card.innerHTML = (
+              '<div class="tkdGlossCardTop">' +
+                '<span class="tkdGlossTerm">' + escapeHtml(String(row.k || '')) + '</span>' +
+                (row.u ? ('<span class="tkdGlossTransPill">' + escapeHtml(String(row.u)) + '</span>') : '') +
+              '</div>' +
+              (row.d ? ('<p class="tkdGlossDesc">' + escapeHtml(String(row.d)) + '</p>') : '')
+            );
+            cardGrid.appendChild(card);
+          });
+          body.appendChild(cardGrid);
+        }
 
         det.appendChild(body);
+        det.addEventListener('toggle', syncToggleBtn);
+        accEls.push(det);
         host.appendChild(det);
       });
 
-      var empty = document.getElementById('tkd-glossarEmpty');
-      if (empty) empty.classList.toggle('hidden', anyShown);
+      if (toggleBtn) {
+        toggleBtn.addEventListener('click', function () {
+          var allOpen = accEls.length > 0 && accEls.every(function (d) { return d.open; });
+          var nextOpen = !allOpen;
+          accEls.forEach(function (d) { d.open = nextOpen; });
+          syncToggleBtn();
+        });
+      }
+      syncToggleBtn();
     } catch (e) {
       // nie crashen
     }
@@ -2415,71 +2612,15 @@ function escapeAttr(s) { return escapeHtml(s).replace(/"/g, '&quot;'); }
           items.forEach(function (i) { state.tkd.basics[i] = true; });
           save();
           tkdRenderBasics('');
-          tkdRenderGlossar('');
+          window.tkdRenderGlossar('');
           setBadge();
         }
-
-  function tkdRenderGlossar(filter) {
-    var host = document.getElementById('tkd-glossarList');
-    if (!host) return;
-    host.innerHTML = '';
-    var q = String(filter || '').toLowerCase().trim();
-    var data = (typeof TKD_GLOSSAR !== 'undefined' && TKD_GLOSSAR) ? TKD_GLOSSAR : [];
-    var anyShown = false;
-
-    function matchRow(row){
-      if (!q) return true;
-      var hay = [row.k, row.u, row.d].map(function(x){ return String(x||'').toLowerCase(); }).join(' ');
-      return hay.indexOf(q) !== -1;
-    }
-
-    (data || []).forEach(function(group){
-      var items = (group && group.items) ? group.items.slice() : [];
-      if (q) items = items.filter(matchRow);
-      if (!items.length) return;
-      anyShown = true;
-
-      var box = document.createElement('div');
-      box.className = 'item';
-      box.innerHTML = (
-        '<div class="groupHead">' +
-          '<div class="groupTitle">' +
-            '<span class="pill">📚</span>' +
-            escapeHtml(String(group.cat || 'Glossar')) +
-            ' <span class="pill">' + items.length + '</span>' +
-          '</div>' +
-        '</div>' +
-        '<div class="sep" style="margin:10px 0"></div>' +
-        '<div class="list" style="gap:10px"></div>'
-      );
-
-      var list = box.querySelector('.list');
-      items.forEach(function(row){
-        var r = document.createElement('div');
-        r.className = 'summaryBox';
-        r.style.borderStyle = 'solid';
-        r.innerHTML = (
-          '<div class="row" style="gap:10px; align-items:center; flex-wrap:wrap">' +
-            '<div class="title" style="font-weight:1000">' + escapeHtml(String(row.k || '')) + '</div>' +
-            (row.u ? ('<span class="pill">' + escapeHtml(String(row.u)) + '</span>') : '') +
-          '</div>' +
-          (row.d ? ('<div class="desc" style="margin-top:6px">' + escapeHtml(String(row.d)) + '</div>') : '')
-        );
-        list.appendChild(r);
-      });
-
-      host.appendChild(box);
-    });
-
-    var empty = document.getElementById('tkd-glossarEmpty');
-    if (empty) empty.classList.toggle('hidden', anyShown);
-  }
 
         if (gact === 'none') {
           items.forEach(function (i) { state.tkd.basics[i] = false; });
           save();
           tkdRenderBasics('');
-          tkdRenderGlossar('');
+          window.tkdRenderGlossar('');
           setBadge();
         }
       });

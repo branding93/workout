@@ -57,10 +57,9 @@ Die folgenden Punkte sind **aktuelles Ist-Verhalten im Code** und hier bewusst d
 ### Fachlich sichtbare Ist-Lücken
 1. **Quiz-Fortschrittsanzeige auf Ergebnisseite:** Nach der 10. Frage zeigt die Fortschrittsanzeige auf dem Ergebnisbildschirm aktuell `Frage 11 / 10` (Details siehe [quiz.md](./features/quiz.md)).
 2. **Training-Fortschrittsreset aktualisiert Optik verzögert:** Beim Zurücksetzen der Session-Häkchen verschwinden die Häkchen sofort, die optische Erledigt-Markierung einzelner Einträge jedoch erst beim nächsten Öffnen von **Training** (Details siehe [training-overview.md](./features/training-overview.md)).
-3. **TKD-Glossar nach Basics-Schnellaktion:** Ein Klick auf *Alle* / *Keine* in den TKD-Basics ersetzt vorübergehend die aufklappbaren Kategorien im TKD-Glossar-Reiter durch einfache Listenboxen, bis der Glossar-Reiter neu gewählt wird (Details siehe [tkd-training.md](./features/tkd-training.md)).
-4. **Fehlende Notiz-Eingabe & Suchfelder:** Notizen pro Disziplin werden intern unterstützt, können aber aktuell nicht in der Oberfläche bearbeitet werden; Suchfilter für Übungslisten sind derzeit nicht freigeschaltet (Details siehe [persistence.md](./features/persistence.md)).
+3. **Fehlende Notiz-Eingabe & Suchfelder:** Notizen pro Disziplin werden intern unterstützt, können aber aktuell nicht in der Oberfläche bearbeitet werden; Suchfilter für Übungslisten sind derzeit nicht freigeschaltet (Details siehe [persistence.md](./features/persistence.md)).
 
 ### Technische Ist-Details
-5. **PWA-Dateien fehlen im Repo:** Bedingte Hooks für `manifest.json` und `sw.js` existieren unter `http:`/`https:`, beide Dateien sind aber aktuell nicht im Repository enthalten (Details siehe [persistence.md](./features/persistence.md)).
-6. **Shadowboxing-Marker Animation-Offset:** In [style.css](../style.css) verschiebt `@keyframes shadowboxPulse` den Marker zusätzlich per `translateX(-50%)` trotz `margin-left: -14px` (Details siehe [timer.md](./features/timer.md)).
-7. **Statischer Default-Tonwert im HTML:** `#timer-volumeVal` startet im statischen HTML mit `25%` und wird beim Laden durch `timerLoad()` überschrieben (Details siehe [timer.md](./features/timer.md)).
+4. **PWA-Dateien fehlen im Repo:** Bedingte Hooks für `manifest.json` und `sw.js` existieren unter `http:`/`https:`, beide Dateien sind aber aktuell nicht im Repository enthalten (Details siehe [persistence.md](./features/persistence.md)).
+5. **Shadowboxing-Marker Animation-Offset:** In [style.css](../style.css) verschiebt `@keyframes shadowboxPulse` den Marker zusätzlich per `translateX(-50%)` trotz `margin-left: -14px` (Details siehe [timer.md](./features/timer.md)).
+6. **Statischer Default-Tonwert im HTML:** `#timer-volumeVal` startet im statischen HTML mit `25%` und wird beim Laden durch `timerLoad()` überschrieben (Details siehe [timer.md](./features/timer.md)).
