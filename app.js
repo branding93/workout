@@ -857,18 +857,39 @@ function escapeAttr(s) { return escapeHtml(s).replace(/"/g, '&quot;'); }
     let dot = document.getElementById('ghSyncDot');
     let btn = document.getElementById('ghSyncBtn');
     let statusEl = document.getElementById('ghSyncStatus');
+    let heroBadge = document.getElementById('ghSyncHeroBadge');
+    let heroDot = document.getElementById('ghSyncHeroDot');
+    let heroBadgeText = document.getElementById('ghSyncHeroBadgeText');
     let popupHint = document.getElementById('glossAssessSyncHint');
     let popupDot = document.getElementById('glossAssessStatusDot');
+    let mode = ghSyncState.mode || 'local';
+    let modeLabel = (mode === 'ok') ? 'Synchronisiert'
+      : (mode === 'busy') ? 'Sync läuft…'
+        : (mode === 'err') ? 'Sync-Fehler'
+          : 'Nur lokal';
 
     if (dot) {
       dot.classList.remove('is-local', 'is-ok', 'is-busy', 'is-err');
-      dot.classList.add('is-' + (ghSyncState.mode || 'local'));
+      dot.classList.add('is-' + mode);
+    }
+    if (heroDot) {
+      heroDot.classList.remove('is-local', 'is-ok', 'is-busy', 'is-err');
+      heroDot.classList.add('is-' + mode);
+    }
+    if (heroBadge) {
+      heroBadge.classList.remove('is-local', 'is-ok', 'is-busy', 'is-err');
+      heroBadge.classList.add('is-' + mode);
+    }
+    if (heroBadgeText) {
+      heroBadgeText.textContent = modeLabel;
     }
     if (btn) {
       btn.title = 'GitHub Sync: ' + ghSyncState.message;
     }
     if (statusEl) {
       statusEl.textContent = 'Status: ' + ghSyncState.message;
+      statusEl.classList.remove('is-local', 'is-ok', 'is-busy', 'is-err');
+      statusEl.classList.add('is-' + mode);
     }
     let savedLvl = _glossAssessCanon ? getAssessmentLevel(_glossAssessCanon) : _glossAssessDraft;
     let isDirty = !!_glossAssessCanon && (_glossAssessDraft !== savedLvl);
@@ -1071,6 +1092,18 @@ function escapeAttr(s) { return escapeHtml(s).replace(/"/g, '&quot;'); }
   }
 
   // ---- GitHub Sync Modal Bindings ----
+  function setGhTokenVisible(visible) {
+    let tok = document.getElementById('ghTokenInput');
+    let toggle = document.getElementById('ghTokenToggle');
+    let show = !!visible;
+    if (tok) tok.type = show ? 'text' : 'password';
+    if (toggle) {
+      toggle.textContent = show ? 'Verbergen' : 'Zeigen';
+      toggle.setAttribute('aria-pressed', show ? 'true' : 'false');
+      toggle.setAttribute('aria-label', show ? 'Token verbergen' : 'Token anzeigen');
+    }
+  }
+
   function openGhSyncModal() {
     let back = document.getElementById('ghSyncBack');
     if (!back) return;
@@ -1082,6 +1115,7 @@ function escapeAttr(s) { return escapeHtml(s).replace(/"/g, '&quot;'); }
     if (repo) repo.value = ghSyncConfig.repo || GH_SYNC_DEFAULTS.repo;
     if (br) br.value = ghSyncConfig.branch || GH_SYNC_DEFAULTS.branch;
     if (path) path.value = ghSyncConfig.path || GH_SYNC_DEFAULTS.path;
+    setGhTokenVisible(false);
     updateGhSyncUI();
     back.classList.add('show');
     back.setAttribute('aria-hidden', 'false');
@@ -1090,6 +1124,7 @@ function escapeAttr(s) { return escapeHtml(s).replace(/"/g, '&quot;'); }
   function closeGhSyncModal() {
     let back = document.getElementById('ghSyncBack');
     if (!back) return;
+    setGhTokenVisible(false);
     back.classList.remove('show');
     back.setAttribute('aria-hidden', 'true');
   }
@@ -1115,10 +1150,18 @@ function escapeAttr(s) { return escapeHtml(s).replace(/"/g, '&quot;'); }
     let saveBtn = document.getElementById('ghSyncSaveBtn');
     let nowBtn = document.getElementById('ghSyncNowBtn');
     let clearBtn = document.getElementById('ghSyncClearBtn');
+    let tokToggle = document.getElementById('ghTokenToggle');
 
     if (openBtn) openBtn.addEventListener('click', openGhSyncModal);
     if (closeBtn) closeBtn.addEventListener('click', closeGhSyncModal);
     if (back) back.addEventListener('click', function (e) { if (e.target === back) closeGhSyncModal(); });
+    if (tokToggle) {
+      tokToggle.addEventListener('click', function () {
+        let tok = document.getElementById('ghTokenInput');
+        let isHidden = !tok || tok.type === 'password';
+        setGhTokenVisible(isHidden);
+      });
+    }
 
     if (saveBtn) {
       saveBtn.addEventListener('click', function () {
@@ -1266,6 +1309,128 @@ function escapeAttr(s) { return escapeHtml(s).replace(/"/g, '&quot;'); }
     });
   })();
 
+  // ---- Glossar-Popup: Tabs, Disziplin-Theme & Hero-Audio ----
+  const GLOSS_TAB_ORDER = ['overview', 'tech', 'coach'];
+
+  function glossThemeForCtx(ctxLabel) {
+    let s = String(ctxLabel || '').toLowerCase();
+    if (s.indexOf('wing chun') !== -1 || s === 'wc') return 'wc';
+    if (s.indexOf('kraft') !== -1 || s.indexOf('weiteres') !== -1 || s.indexOf('boxen') !== -1 ||
+        s.indexOf('kickbox') !== -1 || s.indexOf('animal') !== -1 || s.indexOf('sonstig') !== -1) {
+      return 'kraft';
+    }
+    return 'tkd';
+  }
+
+  function setGlossaryTab(tabId) {
+    let target = (GLOSS_TAB_ORDER.indexOf(tabId) !== -1) ? tabId : 'overview';
+    let tabs = document.querySelectorAll('#glossTabs .glossTab');
+    tabs.forEach(function (btn) {
+      let active = btn.getAttribute('data-gloss-tab') === target;
+      btn.classList.toggle('active', active);
+      btn.setAttribute('aria-selected', active ? 'true' : 'false');
+      btn.setAttribute('tabindex', active ? '0' : '-1');
+    });
+    let panels = document.querySelectorAll('#glossaryBack .glossTabPanel');
+    panels.forEach(function (panel) {
+      let active = panel.getAttribute('data-gloss-panel') === target;
+      panel.classList.toggle('hidden', !active);
+    });
+  }
+
+  function formatGlossAudioTime(sec) {
+    let s = (typeof sec === 'number' && isFinite(sec) && sec > 0) ? Math.floor(sec) : 0;
+    let m = Math.floor(s / 60);
+    let r = s % 60;
+    return m + ':' + (r < 10 ? '0' + r : String(r));
+  }
+
+  function updateGlossAudioUI() {
+    let audioEl = document.getElementById('glossAudio');
+    let iconEl = document.getElementById('glossAudioIcon');
+    let timeEl = document.getElementById('glossAudioTime');
+    let toggleEl = document.getElementById('glossAudioToggle');
+    let progEl = document.getElementById('glossAudioProgress');
+    if (!audioEl) return;
+    let dur = (isFinite(audioEl.duration) && audioEl.duration > 0) ? audioEl.duration : 0;
+    let cur = (isFinite(audioEl.currentTime) && audioEl.currentTime > 0) ? audioEl.currentTime : 0;
+    let playing = !audioEl.paused && !audioEl.ended;
+    if (iconEl) iconEl.textContent = playing ? '⏸' : '▶';
+    if (toggleEl) toggleEl.setAttribute('aria-label', playing ? 'Audio pausieren' : 'Audio abspielen');
+    if (timeEl) timeEl.textContent = formatGlossAudioTime(cur) + ' / ' + formatGlossAudioTime(dur);
+    if (progEl) progEl.style.width = (dur > 0 ? Math.min(100, (cur / dur) * 100) : 0).toFixed(1) + '%';
+  }
+
+  function resetGlossAudio() {
+    try {
+      let aw = document.getElementById('glossAudioWrap');
+      let at = document.getElementById('glossAudioTrack');
+      let ae = document.getElementById('glossAudio');
+      let progEl = document.getElementById('glossAudioProgress');
+      if (ae) {
+        try { ae.onloadedmetadata = null; ae.onerror = null; } catch (e) {}
+        try { ae.pause(); } catch (e) {}
+        try { ae.currentTime = 0; } catch (e) {}
+        try { ae.removeAttribute('src'); if (ae.load) ae.load(); } catch (e) {}
+      }
+      if (aw) aw.style.display = 'none';
+      if (at) at.style.display = 'none';
+      if (progEl) progEl.style.width = '0%';
+      updateGlossAudioUI();
+    } catch (e) {}
+  }
+
+  (function bindGlossaryControls() {
+    let tabList = document.getElementById('glossTabs');
+    if (tabList) {
+      let tabs = Array.prototype.slice.call(tabList.querySelectorAll('.glossTab'));
+      tabs.forEach(function (btn, idx) {
+        btn.addEventListener('click', function () {
+          setGlossaryTab(btn.getAttribute('data-gloss-tab'));
+        });
+        btn.addEventListener('keydown', function (e) {
+          let nextIdx = null;
+          if (e.key === 'ArrowRight') nextIdx = (idx + 1) % tabs.length;
+          else if (e.key === 'ArrowLeft') nextIdx = (idx - 1 + tabs.length) % tabs.length;
+          else if (e.key === 'Home') nextIdx = 0;
+          else if (e.key === 'End') nextIdx = tabs.length - 1;
+          if (nextIdx !== null) {
+            e.preventDefault();
+            let targetBtn = tabs[nextIdx];
+            setGlossaryTab(targetBtn.getAttribute('data-gloss-tab'));
+            targetBtn.focus();
+          }
+        });
+      });
+    }
+
+    let audioEl = document.getElementById('glossAudio');
+    let toggleEl = document.getElementById('glossAudioToggle');
+    if (toggleEl && audioEl) {
+      toggleEl.addEventListener('click', function () {
+        if (!audioEl.getAttribute('src')) return;
+        if (audioEl.paused || audioEl.ended) {
+          if (audioEl.ended) {
+            try { audioEl.currentTime = 0; } catch (e) {}
+          }
+          let p = audioEl.play();
+          if (p && typeof p['catch'] === 'function') p['catch'](function () {});
+        } else {
+          audioEl.pause();
+        }
+      });
+    }
+    if (audioEl) {
+      audioEl.addEventListener('play', updateGlossAudioUI);
+      audioEl.addEventListener('pause', updateGlossAudioUI);
+      audioEl.addEventListener('timeupdate', updateGlossAudioUI);
+      audioEl.addEventListener('ended', function () {
+        try { audioEl.currentTime = 0; } catch (e) {}
+        updateGlossAudioUI();
+      });
+    }
+  })();
+
   function openGlossary(term, ctxHint) {
     let raw = normTermKey(term);
     if (!raw) return;
@@ -1284,9 +1449,18 @@ function escapeAttr(s) { return escapeHtml(s).replace(/"/g, '&quot;'); }
     renderPopupAssessment();
 
     let back = document.getElementById('glossaryBack');
+    let modalEl = back ? back.querySelector('.modal') : null;
+    let bodyEl = back ? back.querySelector('.modalBody') : null;
     document.getElementById('glossTitle').textContent = raw;
     const _ctxLabel = entry.ctx || ctxHint || '—';
-    document.getElementById('glossSub').textContent = 'Kontext: ' + (_ctxLabel === 'Weiteres' ? 'Kraft' : _ctxLabel);
+    const _ctxDisplay = (_ctxLabel === 'Weiteres' ? 'Kraft' : _ctxLabel);
+    document.getElementById('glossSub').textContent = 'Kontext: ' + _ctxDisplay;
+    if (modalEl) {
+      modalEl.setAttribute('data-ctx-theme', glossThemeForCtx(_ctxDisplay));
+    }
+    setGlossaryTab('overview');
+    if (bodyEl) bodyEl.scrollTop = 0;
+
     document.getElementById('glossT').textContent = entry.t || '—';
     const _mEl = document.getElementById('glossM');
     if (_mEl) {
@@ -1327,7 +1501,6 @@ function escapeAttr(s) { return escapeHtml(s).replace(/"/g, '&quot;'); }
     const _cEl = document.getElementById('glossC');
     if (_cEl) _cEl.textContent = entry.c || '—';
 
-
     // Erklärungsbild: Default oder pro Begriff überschreibbar
     const imgEl = document.getElementById('glossImg');
     if (imgEl) {
@@ -1336,29 +1509,26 @@ function escapeAttr(s) { return escapeHtml(s).replace(/"/g, '&quot;'); }
       imgEl.onerror = function () { this.onerror = null; this.src = DEFAULT_INFO_IMAGE; };
       imgEl.src = src;
       imgEl.alt = 'Erklärungsbild: ' + raw;
+    }
 
-    // Audio (optional): wenn ./audio/<slug>.mp3 existiert, im Popup als Player anzeigen
+    // Audio (optional): wenn ./audio/<slug>.mp3 existiert, im Hero-Header anzeigen
+    resetGlossAudio();
     const audioWrap = document.getElementById('glossAudioWrap');
+    const audioTrack = document.getElementById('glossAudioTrack');
     const audioEl = document.getElementById('glossAudio');
     if (audioWrap && audioEl) {
-      try { audioEl.pause(); } catch(e){}
-      try { audioEl.currentTime = 0; } catch(e){}
-      try { audioEl.onloadedmetadata = null; audioEl.onerror = null; } catch(e){}
-      audioWrap.style.display = 'none';
-      try { audioEl.removeAttribute('src'); if (audioEl.load) audioEl.load(); } catch(e){}
-
       const aSrc = termAudioUrl(raw);
       if (aSrc) {
-        audioEl.onloadedmetadata = function(){
-          try { audioWrap.style.display = ''; } catch(e){}
+        audioEl.onloadedmetadata = function () {
+          try { audioWrap.style.display = ''; } catch (e) {}
+          try { if (audioTrack) audioTrack.style.display = ''; } catch (e) {}
+          updateGlossAudioUI();
         };
-        audioEl.onerror = function(){
-          try { audioWrap.style.display = 'none'; } catch(e){}
-          try { audioEl.pause(); audioEl.currentTime = 0; audioEl.removeAttribute('src'); if (audioEl.load) audioEl.load(); } catch(e){}
+        audioEl.onerror = function () {
+          resetGlossAudio();
         };
-        try { audioEl.src = aSrc; if (audioEl.load) audioEl.load(); } catch(e){}
+        try { audioEl.src = aSrc; if (audioEl.load) audioEl.load(); } catch (e) {}
       }
-    }
     }
 
     back.classList.add('show');
@@ -1366,18 +1536,7 @@ function escapeAttr(s) { return escapeHtml(s).replace(/"/g, '&quot;'); }
     glossary[canon] = entry;
   }
   function closeGlossary() {
-    // stoppe Popup-Audio (falls vorhanden)
-    try {
-      const aw = document.getElementById('glossAudioWrap');
-      const ae = document.getElementById('glossAudio');
-      if (ae) {
-        try { ae.pause(); } catch(e){}
-        try { ae.currentTime = 0; } catch(e){}
-        try { ae.removeAttribute('src'); if (ae.load) ae.load(); } catch(e){}
-      }
-      if (aw) aw.style.display = 'none';
-    } catch(e){}
-
+    resetGlossAudio();
     _glossAssessCanon = null;
     let back = document.getElementById('glossaryBack');
     back.classList.remove('show');

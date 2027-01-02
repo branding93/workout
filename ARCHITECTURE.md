@@ -49,11 +49,14 @@ Die App ist eine clientseitige Web-App (Vanilla HTML/CSS/JS) zur Unterstützung 
 **Hinweis PWA-Hooks:** `index.html` bindet `manifest.json` und `app.js` registriert `sw.js` bedingt unter `http:`/`https:`. Beide Dateien sind aktuell nicht im Repository enthalten (siehe [specs/features/persistence.md](./specs/features/persistence.md)).
 
 ## 4. Popup-System (`#glossaryBack` & `#ghSyncBack`)
-- Aufklappbare Eigeneinschätzung (`#glossAssessDetails`, initial zugeklappt) ganz oben über den Erklärungen: Stufen `0`–`4` (`#glossAssessPicker`) + Speichern (`#glossAssessSave`)
-- 6 Accordion-Sektionen (`<details class="miniCard">`, Sektionen 1–2 initial offen)
-- Bedingtes Audio direkt über dem Bild (`#glossAudioWrap` / `#glossAudio`, sichtbar erst nach `loadedmetadata`)
-- Bild am Ende des Modals (`#glossImg`, Fallback `./pics/default.png`)
-- GitHub-Sync-Einstellungs-Modal (`#ghSyncBack`, Auslöser `#ghSyncBtn` im Header) für lokalen PAT, Repo/Branch/Pfad und manuellen Sync
+- **Glossar-Popup (`#glossaryBack`, Variante B – Visual Hero & Tabs):**
+  - Visueller Hero-Kopfbereich (`.glossHero`) mit Erklärungsbild (`#glossImg`, Fallback `./pics/default.png`), Disziplin-Badge (`#glossSub`), Titel (`#glossTitle`), rundem Schließen-Button (`#glossClose`) und Disziplin-Theme (`data-ctx-theme="tkd"|"wc"|"kraft"`)
+  - Bedingte Audio-Steuerung im Hero-Kopfbereich (`#glossAudioWrap` / `#glossAudioToggle` / `#glossAudio` + Fortschrittslinie `#glossAudioTrack` / `#glossAudioProgress`, sichtbar erst nach `loadedmetadata`)
+  - Optisch unveränderte aufklappbare Eigeneinschätzung (`#glossAssessDetails`, initial zugeklappt) direkt unter dem Hero-Kopf: Stufen `0`–`4` (`#glossAssessPicker`) + Speichern (`#glossAssessSave`)
+  - 3 Inhalts-Reiter (`#glossTabs`: *Übersicht* mit `#glossT`/`#glossM`, *Ziel & Prinzip* mit `#glossZ`/`#glossP`, *Fehler & Coach* mit `#glossF`/`#glossC`), beim Öffnen immer auf *Übersicht* zurückgesetzt
+- **GitHub-Sync-Einstellungs-Modal (`#ghSyncBack`, Auslöser `#ghSyncBtn` im Header):**
+  - Einheitlicher Hero-Kopfbereich (`.ghHero`) mit Live-Status-Badge (`#ghSyncHeroBadge`) und rundem Schließen-Button (`#ghSyncClose`)
+  - Gruppierte Karten (`.ghSectionCard`) für lokalen PAT (inkl. `#ghTokenToggle` zum Ein-/Ausblenden) und Ziel-Repository (`#ghRepoInput`, `#ghBranchInput`, `#ghPathInput`) sowie farbcodierter Status-Banner (`#ghSyncStatus`)
 
 ## 5. Audio- & Bild-Konzept
 - Glossar-Audio: `termAudioUrl(term)` → `./audio/<slug>.mp3`

@@ -633,14 +633,36 @@
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
   <div id="glossaryBack" class="modalBack" aria-hidden="true">
-    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="glossTitle">
-      <div class="modalHead">
-        <div>
-          <h3 id="glossTitle">Fachbegriff</h3>
-          <div id="glossSub" class="modalSub">—</div>
+    <div class="modal glossModal" role="dialog" aria-modal="true" aria-labelledby="glossTitle" data-ctx-theme="tkd">
+      <div class="glossHero">
+        <div class="glossMedia">
+          <img id="glossImg" src="" alt="Erklärungsbild" loading="lazy" />
         </div>
-        <button id="glossClose" class="btn" type="button">Schließen</button>
+        <div class="glossHeroScrim" aria-hidden="true"></div>
+        <div class="glossHeroTop">
+          <span class="glossSubPill">
+            <span class="glossSubDot" aria-hidden="true"></span>
+            <span id="glossSub">—</span>
+          </span>
+          <button id="glossClose" class="modalCloseBtn" type="button" aria-label="Schließen" title="Schließen">✕</button>
+        </div>
+        <div class="glossHeroBottom">
+          <h3 id="glossTitle">Fachbegriff</h3>
+          <div id="glossAudioWrap" class="glossAudioWrap" style="display:none">
+            <button id="glossAudioToggle" class="glossAudioBtn" type="button" aria-label="Audio abspielen">
+              <span id="glossAudioIcon" class="glossAudioIcon" aria-hidden="true">▶</span>
+              <span id="glossAudioTime" class="glossAudioTime">0:00 / 0:00</span>
+            </button>
+            <audio id="glossAudio" class="glossAudioNative" preload="metadata">
+              Ihr Browser unterstützt kein Audio.
+            </audio>
+          </div>
+        </div>
+        <div id="glossAudioTrack" class="glossAudioTrack" style="display:none" aria-hidden="true">
+          <div id="glossAudioProgress" class="glossAudioProgress"></div>
+        </div>
       </div>
+
       <div class="modalBody">
         <details id="glossAssessDetails" class="miniCard glossAssessCard">
           <summary class="k">
@@ -671,42 +693,54 @@
             </div>
           </div>
         </details>
-        <div class="grid2">
-          <details class="miniCard" open>
-            <summary class="k">1) Übersetzung</summary>
-            <div class="v" id="glossT">—</div>
-          </details>
-          <details class="miniCard" open>
-            <summary class="k">2) Bewegung</summary>
-            <div class="v" id="glossM">—</div>
-          </details>
-          <details class="miniCard">
-            <summary class="k">3) Ziel</summary>
-            <div class="v" id="glossZ">—</div>
-          </details>
-          <details class="miniCard">
-            <summary class="k">4) Prinzip</summary>
-            <div class="v" id="glossP">—</div>
-          </details>
-          <details class="miniCard">
-            <summary class="k">5) Häufige Fehler</summary>
-            <div class="v" id="glossF">—</div>
-          </details>
-          <details class="miniCard">
-            <summary class="k">6) Coach Hinweise</summary>
-            <div class="v" id="glossC">—</div>
-          </details>
+
+        <div id="glossTabs" class="glossTabs" role="tablist" aria-label="Erklärungs-Sektionen">
+          <button id="glossTabOverview" class="glossTab active" type="button" role="tab" aria-selected="true"
+            aria-controls="glossPanelOverview" data-gloss-tab="overview">Übersicht</button>
+          <button id="glossTabTech" class="glossTab" type="button" role="tab" aria-selected="false"
+            aria-controls="glossPanelTech" data-gloss-tab="tech">Ziel &amp; Prinzip</button>
+          <button id="glossTabCoach" class="glossTab" type="button" role="tab" aria-selected="false"
+            aria-controls="glossPanelCoach" data-gloss-tab="coach">Fehler &amp; Coach</button>
         </div>
-        <div id="glossAudioWrap" class="glossAudioWrap" style="display:none">
-          <audio id="glossAudio" controls preload="metadata" style="width:100%">
-            Ihr Browser unterstützt kein Audio.
-          </audio>
+
+        <div id="glossPanelOverview" class="glossTabPanel" role="tabpanel" aria-labelledby="glossTabOverview"
+          data-gloss-panel="overview">
+          <div class="glossCard glossCard--accent">
+            <div class="glossCardK">1) Übersetzung</div>
+            <div class="glossCardV" id="glossT">—</div>
+          </div>
+          <div class="glossCard">
+            <div class="glossCardK">2) Bewegung</div>
+            <div class="glossCardV" id="glossM">—</div>
+          </div>
         </div>
-        <div class="glossMedia">
-          <img id="glossImg" src="" alt="Erklärungsbild" loading="lazy" />
+
+        <div id="glossPanelTech" class="glossTabPanel hidden" role="tabpanel" aria-labelledby="glossTabTech"
+          data-gloss-panel="tech">
+          <div class="glossCard">
+            <div class="glossCardK">🎯 3) Ziel</div>
+            <div class="glossCardV" id="glossZ">—</div>
+          </div>
+          <div class="glossCard">
+            <div class="glossCardK">🧭 4) Prinzip</div>
+            <div class="glossCardV" id="glossP">—</div>
+          </div>
+        </div>
+
+        <div id="glossPanelCoach" class="glossTabPanel hidden" role="tabpanel" aria-labelledby="glossTabCoach"
+          data-gloss-panel="coach">
+          <div class="glossCard glossCard--mistake">
+            <div class="glossCardK">⚠️ 5) Häufige Fehler</div>
+            <div class="glossCardV" id="glossF">—</div>
+          </div>
+          <div class="glossCard glossCard--coach">
+            <div class="glossCardK">💡 6) Coach Hinweise</div>
+            <div class="glossCardV" id="glossC">—</div>
+          </div>
         </div>
       </div>
-      <div class="modalFoot">
+
+      <div class="modalFoot glossModalFoot">
         <span class="kbd"><code>Esc</code> schließt</span>
         <button id="glossOk" class="btn primary" type="button">OK</button>
       </div>
@@ -715,43 +749,65 @@
 
   <div id="ghSyncBack" class="modalBack" aria-hidden="true">
     <div class="modal ghSyncModal" role="dialog" aria-modal="true" aria-labelledby="ghSyncTitle">
-      <div class="modalHead">
-        <div>
-          <h3 id="ghSyncTitle">☁️ GitHub Sync (Eigeneinschätzungen)</h3>
-          <div class="modalSub">Synchronisiert deine Stufen (0–4) über eine JSON-Datei im Repository auf andere Geräte.</div>
+      <div class="ghHero">
+        <div class="ghHeroGlow" aria-hidden="true"></div>
+        <div class="ghHeroTop">
+          <span id="ghSyncHeroBadge" class="ghHeroBadge is-local">
+            <span id="ghSyncHeroDot" class="ghSyncDot is-local" aria-hidden="true"></span>
+            <span id="ghSyncHeroBadgeText">Nur lokal</span>
+          </span>
+          <button id="ghSyncClose" class="modalCloseBtn" type="button" aria-label="Schließen" title="Schließen">✕</button>
         </div>
-        <button id="ghSyncClose" class="btn" type="button">Schließen</button>
+        <div class="ghHeroText">
+          <h3 id="ghSyncTitle">☁️ GitHub Sync</h3>
+          <div class="ghHeroSub">Synchronisiert deine Eigeneinschätzungen (Stufen 0–4) geräteübergreifend über dein Repository.</div>
+        </div>
       </div>
       <div class="modalBody">
         <div class="ghSyncForm">
-          <label class="ghField">
-            <span class="ghLabel">GitHub Personal Access Token (Fine-Grained PAT mit <code>Contents: Read &amp; Write</code>)</span>
-            <input id="ghTokenInput" type="password" autocomplete="off" spellcheck="false"
-              placeholder="github_pat_… oder ghp_…" />
-            <small class="ghHint">Der Token wird ausschließlich lokal in diesem Browser gespeichert und niemals ins Repository übertragen.</small>
-          </label>
-          <div class="grid2">
+          <div class="ghSectionCard">
+            <div class="ghSectionHead">
+              <span class="ghSectionTitle">🔐 Zugang (nur lokal)</span>
+              <span class="ghSectionMeta">Contents: Read &amp; Write</span>
+            </div>
             <label class="ghField">
-              <span class="ghLabel">Repository (owner/repo)</span>
-              <input id="ghRepoInput" type="text" autocomplete="off" spellcheck="false" value="branding93/workout" />
-            </label>
-            <label class="ghField">
-              <span class="ghLabel">Branch</span>
-              <input id="ghBranchInput" type="text" autocomplete="off" spellcheck="false" value="main" />
+              <span class="ghLabel">GitHub Personal Access Token (Fine-Grained PAT)</span>
+              <span class="ghTokenWrap">
+                <input id="ghTokenInput" type="password" autocomplete="off" spellcheck="false"
+                  placeholder="github_pat_… oder ghp_…" />
+                <button id="ghTokenToggle" class="ghTokenToggle" type="button" aria-label="Token anzeigen"
+                  aria-pressed="false">Zeigen</button>
+              </span>
+              <small class="ghHint">Der Token wird ausschließlich lokal in diesem Browser gespeichert und niemals ins Repository übertragen.</small>
             </label>
           </div>
-          <label class="ghField">
-            <span class="ghLabel">Dateipfad im Repo</span>
-            <input id="ghPathInput" type="text" autocomplete="off" spellcheck="false" value="data/assessments.json" />
-          </label>
-          <div id="ghSyncStatus" class="summaryBox ghSyncStatus" role="status" aria-live="polite">
+          <div class="ghSectionCard">
+            <div class="ghSectionHead">
+              <span class="ghSectionTitle">📁 Ziel-Repository</span>
+            </div>
+            <div class="ghRepoGrid">
+              <label class="ghField">
+                <span class="ghLabel">Repository (owner/repo)</span>
+                <input id="ghRepoInput" type="text" autocomplete="off" spellcheck="false" value="branding93/workout" />
+              </label>
+              <label class="ghField">
+                <span class="ghLabel">Branch</span>
+                <input id="ghBranchInput" type="text" autocomplete="off" spellcheck="false" value="main" />
+              </label>
+            </div>
+            <label class="ghField">
+              <span class="ghLabel">Dateipfad im Repo</span>
+              <input id="ghPathInput" type="text" autocomplete="off" spellcheck="false" value="data/assessments.json" />
+            </label>
+          </div>
+          <div id="ghSyncStatus" class="ghSyncStatus is-local" role="status" aria-live="polite">
             Status: Nur lokal aktiv (noch kein GitHub-Token hinterlegt).
           </div>
         </div>
       </div>
       <div class="modalFoot ghSyncFoot">
-        <button id="ghSyncClearBtn" class="btn" type="button">Token entfernen</button>
-        <div class="row" style="gap:8px;margin-left:auto;">
+        <button id="ghSyncClearBtn" class="btn ghDangerBtn" type="button">Token entfernen</button>
+        <div class="row ghSyncFootActions">
           <button id="ghSyncNowBtn" class="btn" type="button">↻ Jetzt syncen</button>
           <button id="ghSyncSaveBtn" class="btn primary" type="button">Speichern &amp; Laden</button>
         </div>

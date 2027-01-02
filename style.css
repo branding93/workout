@@ -2383,3 +2383,593 @@ details.miniCard > .v{
   font-size: 14px;
   line-height: 1;
 }
+
+
+/* ===== Popup Redesign: Glossar (Variante B) & GitHub Sync ===== */
+@media (min-width: 641px){
+  #glossaryBack.modalBack,
+  #ghSyncBack.modalBack{
+    align-items: center;
+  }
+}
+
+#glossaryBack .modal.glossModal,
+#ghSyncBack .modal.ghSyncModal{
+  width: min(620px, 100%);
+  background: #ffffff;
+  border-radius: 24px;
+  border: 1px solid rgba(15, 23, 42, .12);
+  box-shadow: 0 28px 80px rgba(2, 6, 23, .26);
+  max-height: 90vh;
+}
+
+/* Disziplin-Theme für Glossar-Modal (unabhängig vom aktuellen View-Theme) */
+#glossaryBack .modal.glossModal[data-ctx-theme="tkd"]{
+  --gloss-accent: var(--brand);
+  --gloss-accent-dark: var(--brand-dark);
+  --gloss-accent-light: var(--brand-light);
+  --gloss-tint: rgba(0, 95, 120, .10);
+  --gloss-border: rgba(0, 95, 120, .24);
+}
+#glossaryBack .modal.glossModal[data-ctx-theme="wc"]{
+  --gloss-accent: var(--brand-yellow-dark);
+  --gloss-accent-dark: var(--bg-dark);
+  --gloss-accent-light: var(--brand-yellow);
+  --gloss-tint: rgba(249, 195, 1, .16);
+  --gloss-border: rgba(217, 165, 0, .40);
+}
+#glossaryBack .modal.glossModal[data-ctx-theme="kraft"]{
+  --gloss-accent: #1e293b;
+  --gloss-accent-dark: #0f172a;
+  --gloss-accent-light: #334155;
+  --gloss-tint: rgba(15, 23, 42, .07);
+  --gloss-border: rgba(15, 23, 42, .18);
+}
+
+/* Einheitlicher runder Schließen-Button im Hero-Header */
+.modalCloseBtn{
+  width: 34px;
+  height: 34px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, .20);
+  background: rgba(15, 23, 42, .56);
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 900;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex: 0 0 auto;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  transition: background-color .15s ease, transform .15s ease;
+}
+.modalCloseBtn:hover{
+  background: rgba(15, 23, 42, .78);
+}
+.modalCloseBtn:active{
+  transform: scale(.95);
+}
+.modalCloseBtn:focus-visible{
+  outline: 2px solid #ffffff;
+  outline-offset: 2px;
+}
+
+/* --- Glossar Hero-Banner --- */
+.glossHero{
+  position: relative;
+  height: 196px;
+  flex: 0 0 auto;
+  overflow: hidden;
+  background: #f1f5f9;
+  border-bottom: 1px solid rgba(15, 23, 42, .10);
+}
+.glossHero .glossMedia{
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  background: linear-gradient(180deg, #f8fafc 0%, #eef2f6 100%);
+}
+.glossHero .glossMedia img{
+  width: 100%;
+  height: 100%;
+  max-height: none;
+  object-fit: contain;
+  display: block;
+}
+.glossHeroScrim{
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    to top,
+    rgba(2, 6, 23, .82) 0%,
+    rgba(2, 6, 23, .26) 48%,
+    rgba(2, 6, 23, .12) 100%
+  );
+}
+.glossHeroTop{
+  position: absolute;
+  top: 12px;
+  left: 14px;
+  right: 14px;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.glossSubPill{
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .92);
+  border: 1px solid rgba(15, 23, 42, .10);
+  color: #0f172a;
+  font-size: 11.5px;
+  font-weight: 900;
+  box-shadow: 0 4px 14px rgba(2, 6, 23, .12);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  max-width: calc(100% - 46px);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.glossSubDot{
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  flex: 0 0 auto;
+  background: var(--gloss-accent, var(--brand));
+}
+.glossHeroBottom{
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  bottom: 13px;
+  z-index: 2;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 10px;
+}
+.glossHeroBottom h3{
+  margin: 0;
+  color: #ffffff;
+  font-size: 19px;
+  font-weight: 1000;
+  letter-spacing: -.02em;
+  line-height: 1.2;
+  text-shadow: 0 2px 10px rgba(2, 6, 23, .45);
+  min-width: 0;
+}
+
+/* Schwebende Audio-Steuerung im Hero */
+.glossHero .glossAudioWrap{
+  margin: 0;
+  flex: 0 0 auto;
+}
+.glossAudioNative{
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+.glossAudioBtn{
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, .45);
+  background: rgba(255, 255, 255, .95);
+  color: #0f172a;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 950;
+  cursor: pointer;
+  box-shadow: 0 8px 24px rgba(2, 6, 23, .24);
+  transition: transform .14s ease, background-color .14s ease;
+}
+.glossAudioBtn:hover{
+  background: #ffffff;
+}
+.glossAudioBtn:active{
+  transform: scale(.97);
+}
+.glossAudioBtn:focus-visible{
+  outline: 2px solid #ffffff;
+  outline-offset: 2px;
+}
+.glossAudioIcon{
+  font-size: 11px;
+  line-height: 1;
+  color: var(--gloss-accent, var(--brand));
+}
+.glossAudioTime{
+  font-variant-numeric: tabular-nums;
+  font-size: 11.5px;
+  font-weight: 850;
+  color: #334155;
+  white-space: nowrap;
+}
+.glossAudioTrack{
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 4px;
+  background: rgba(255, 255, 255, .24);
+  z-index: 3;
+}
+.glossAudioProgress{
+  height: 100%;
+  width: 0%;
+  background: var(--gloss-accent-light, #38bdf8);
+  transition: width .15s linear;
+}
+
+/* --- Glossar Body, 3 Tabs & Inhalts-Karten --- */
+#glossaryBack .modal.glossModal .modalBody{
+  padding: 14px 16px 16px;
+  background: #ffffff;
+  flex: 1 1 auto;
+}
+#glossaryBack .modal.glossModal .glossAssessCard{
+  margin-bottom: 12px;
+}
+.glossTabs{
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 4px;
+  padding: 4px;
+  border-radius: 16px;
+  background: #f1f5f9;
+  border: 1px solid rgba(15, 23, 42, .08);
+  margin-bottom: 12px;
+}
+.glossTab{
+  border: 0;
+  border-radius: 12px;
+  padding: 8px 8px;
+  background: transparent;
+  color: #64748b;
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 900;
+  cursor: pointer;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition: background-color .15s ease, color .15s ease, box-shadow .15s ease;
+}
+.glossTab:hover{
+  color: #0f172a;
+}
+.glossTab.active{
+  background: #ffffff;
+  color: #0f172a;
+  box-shadow: 0 2px 8px rgba(2, 6, 23, .08);
+}
+.glossTab:focus-visible{
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.glossTabPanel{
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.glossTabPanel.hidden{
+  display: none;
+}
+
+.glossCard{
+  border-radius: 16px;
+  padding: 13px 14px;
+  background: rgba(248, 250, 252, .92);
+  border: 1px solid rgba(15, 23, 42, .09);
+}
+.glossCard--accent{
+  background: var(--gloss-tint, rgba(0, 95, 120, .09));
+  border-color: var(--gloss-border, rgba(0, 95, 120, .22));
+}
+.glossCard--mistake{
+  background: rgba(254, 242, 242, .85);
+  border-color: rgba(254, 202, 202, .95);
+}
+.glossCard--coach{
+  background: rgba(236, 253, 245, .85);
+  border-color: rgba(167, 243, 208, .95);
+}
+.glossCardK{
+  font-size: 11.5px;
+  font-weight: 1000;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  color: #475569;
+  margin-bottom: 6px;
+}
+.glossCard--accent .glossCardK{
+  color: var(--gloss-accent, var(--brand));
+}
+.glossCard--mistake .glossCardK{
+  color: #9f1239;
+}
+.glossCard--coach .glossCardK{
+  color: #065f46;
+}
+.glossCardV{
+  font-size: 13.5px;
+  line-height: 1.48;
+  color: #1e293b;
+}
+.glossCard--accent .glossCardV{
+  font-weight: 650;
+  color: #0f172a;
+}
+.glossCard--mistake .glossCardV{
+  color: #4c0519;
+}
+.glossCard--coach .glossCardV{
+  color: #064e3b;
+}
+
+.glossModalFoot{
+  background: rgba(248, 250, 252, .88);
+  justify-content: space-between;
+  align-items: center;
+  padding: 11px 16px;
+}
+.glossModalFoot #glossOk{
+  margin-left: auto;
+  min-width: 78px;
+}
+
+/* --- GitHub-Sync-Modal Redesign (gleiche Design-Sprache) --- */
+.ghHero{
+  position: relative;
+  padding: 14px 18px 16px;
+  color: #ffffff;
+  flex: 0 0 auto;
+  overflow: hidden;
+  background: linear-gradient(135deg, #0f172a 0%, #004C60 62%, #005F78 100%);
+}
+.ghHeroGlow{
+  position: absolute;
+  top: -48px;
+  right: -48px;
+  width: 176px;
+  height: 176px;
+  border-radius: 999px;
+  pointer-events: none;
+  background: radial-gradient(circle, rgba(56, 189, 248, .35) 0%, transparent 70%);
+}
+.ghHeroTop{
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+.ghHeroBadge{
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 11px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .15);
+  border: 1px solid rgba(255, 255, 255, .24);
+  color: #ffffff;
+  font-size: 11.5px;
+  font-weight: 900;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+.ghHero .modalCloseBtn{
+  background: rgba(255, 255, 255, .16);
+  border-color: rgba(255, 255, 255, .24);
+}
+.ghHero .modalCloseBtn:hover{
+  background: rgba(255, 255, 255, .26);
+}
+.ghHeroText{
+  position: relative;
+  z-index: 1;
+}
+.ghHeroText h3{
+  margin: 0;
+  font-size: 18px;
+  font-weight: 1000;
+  letter-spacing: -.02em;
+  color: #ffffff;
+}
+.ghHeroSub{
+  margin-top: 4px;
+  font-size: 12.5px;
+  line-height: 1.4;
+  color: rgba(226, 232, 240, .92);
+}
+
+#ghSyncBack .modal.ghSyncModal .modalBody{
+  padding: 16px 18px;
+  background: #ffffff;
+  flex: 1 1 auto;
+}
+.ghSectionCard{
+  padding: 13px 14px;
+  border-radius: 16px;
+  background: rgba(248, 250, 252, .92);
+  border: 1px solid rgba(15, 23, 42, .09);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.ghSectionHead{
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.ghSectionTitle{
+  font-size: 11px;
+  font-weight: 1000;
+  letter-spacing: .05em;
+  text-transform: uppercase;
+  color: #64748b;
+}
+.ghSectionMeta{
+  font-size: 11px;
+  font-weight: 800;
+  color: #64748b;
+  background: #ffffff;
+  border: 1px solid rgba(15, 23, 42, .08);
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+.ghTokenWrap{
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+.ghTokenWrap input{
+  padding-right: 84px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 12.5px;
+}
+.ghTokenToggle{
+  position: absolute;
+  right: 6px;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  color: #475569;
+  font-family: inherit;
+  font-size: 11.5px;
+  font-weight: 900;
+  padding: 5px 9px;
+  cursor: pointer;
+  transition: background-color .14s ease, color .14s ease;
+}
+.ghTokenToggle:hover{
+  background: rgba(15, 23, 42, .06);
+  color: #0f172a;
+}
+.ghTokenToggle:focus-visible{
+  outline: 2px solid var(--focus);
+  outline-offset: 1px;
+}
+.ghRepoGrid{
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 10px;
+}
+#ghSyncStatus.ghSyncStatus{
+  border-radius: 14px;
+  padding: 11px 13px;
+  border: 1px solid #e2e8f0;
+  background: #f8fafc;
+  color: #334155;
+  font-size: 12.5px;
+  font-weight: 800;
+  line-height: 1.4;
+  box-shadow: none;
+}
+#ghSyncStatus.ghSyncStatus.is-ok{
+  background: rgba(236, 253, 245, .88);
+  border-color: rgba(167, 243, 208, .95);
+  color: #065f46;
+}
+#ghSyncStatus.ghSyncStatus.is-busy{
+  background: rgba(255, 251, 235, .92);
+  border-color: rgba(253, 230, 138, .95);
+  color: #92400e;
+}
+#ghSyncStatus.ghSyncStatus.is-err{
+  background: rgba(254, 242, 242, .92);
+  border-color: rgba(254, 202, 202, .95);
+  color: #9f1239;
+}
+
+.ghSyncFoot{
+  background: rgba(248, 250, 252, .88);
+  padding: 12px 18px;
+}
+.ghSyncFootActions{
+  gap: 8px;
+  margin-left: auto;
+}
+.btn.ghDangerBtn{
+  color: #b91c1c;
+  border-color: rgba(239, 68, 68, .26);
+  background: rgba(254, 242, 242, .75);
+}
+.btn.ghDangerBtn:hover{
+  background: rgba(254, 226, 226, .95);
+}
+
+@media (max-width: 640px){
+  #glossaryBack.modalBack,
+  #ghSyncBack.modalBack{
+    padding: 10px 10px calc(10px + env(safe-area-inset-bottom));
+  }
+  #glossaryBack .modal.glossModal,
+  #ghSyncBack .modal.ghSyncModal{
+    width: 100%;
+    max-height: 89vh;
+    border-radius: 24px 24px 18px 18px;
+  }
+  .glossHero{
+    height: 172px;
+  }
+  .glossHeroBottom h3{
+    font-size: 17px;
+  }
+  #glossaryBack .modal.glossModal .modalBody,
+  #ghSyncBack .modal.ghSyncModal .modalBody{
+    padding: 12px 14px 14px;
+  }
+  .glossTabs{
+    grid-template-columns: 0.88fr 1fr 1.12fr;
+  }
+  .glossTab{
+    font-size: 11px;
+    padding: 8px 3px;
+  }
+  .glossModalFoot .kbd{
+    display: none;
+  }
+  .ghRepoGrid{
+    grid-template-columns: 1fr;
+  }
+  .ghSyncFoot{
+    padding: 11px 14px;
+  }
+  .ghSyncFootActions{
+    width: 100%;
+    justify-content: flex-end;
+  }
+}
+
+@media (prefers-reduced-motion: reduce){
+  .modalCloseBtn,
+  .glossAudioBtn,
+  .glossAudioProgress,
+  .glossTab,
+  .ghTokenToggle{
+    transition: none;
+  }
+}
+
